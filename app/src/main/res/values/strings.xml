@@ -1,0 +1,117 @@
+<resources>
+    <string name="app_name" translatable="false">Filmemo PRO</string>
+
+    <string name="navigation_drawer_open" translatable="false">Open navigation drawer</string>
+    <string name="navigation_drawer_close" translatable="false">Close navigation drawer</string>
+
+    <string name="action_settings">Settings</string>
+
+    <string name="my_cameras">My Cameras</string>
+    <string name="my_lenses">My Lenses</string>
+    <string name="my_filters">My Filters</string>
+    <string name="my_films">My Films</string>
+    <string name="add_camera">Add New Camera</string>
+    <string name="add_filter">Add New Filter</string>
+    <string name="add_lens">Add New Lens</string>
+    <string name="label_title">Title:</string>
+    <string name="label_description">Description:</string>
+    <string name="label_notes">Notes:</string>
+    <string name="label_save">Save</string>
+    <string name="label_remove">Remove</string>
+    <string name="label_zoom">Zoom</string>
+    <string name="label_focus">Focal Length:</string>
+    <string name="label_aperture">Aperture:</string>
+    <string name="label_shutter">Shutter Speed:</string>
+    <string name="label_model">Model</string>
+    <string name="edit_camera">Edit Camera</string>
+    <string name="edit_filter">Edit Filter</string>
+    <string name="edit_lens">Edit Lens</string>
+    <string name="error_empty_field">Field is required</string>
+    <string name="error_value_exists">Value already exists</string>
+    <string name="error_lens_title_exists">Lens with such name already exists. You should make this string unique
+    </string>
+    <string name="mess_data_saved">Data successfully saved</string>
+    <string name="menu_view">View</string>
+    <string name="menu_edit">Edit</string>
+    <string name="menu_remove">Remove</string>
+    <string name="edit_frame">Edit Frame</string>
+    <string name="film_list">Film List</string>
+    <string name="label_film_brand">Film Brand:</string>
+    <string name="label_iso" translatable="false">ISO:</string>
+    <string name="label_exposed_as">Used ISO:</string>
+    <string name="label_type">Type:</string>
+    <string name="label_camera">Camera:</string>
+    <string name="label_brand">Brand:</string>
+    <string name="title_activity_edit_film_roll">Film Info</string>
+    <string name="dlg_remove_film">Remove film?</string>
+    <string name="dlg_remove_film_msg">Film and all frame data will be lost</string>
+    <string name="dlg_remove_camera">Remove selected camera?</string>
+    <string name="dlg_remove_filter">Remove selected filter?</string>
+    <string name="dlg_remove_lens">Remove selected lens?</string>
+    <string name="dlg_error">Error</string>
+    <string name="dlg_frame_undefined">Frame data is undefined</string>
+    <string name="no_title">No title</string>
+    <string name="no_brand">No brand</string>
+    <string name="no_description">No description</string>
+    <string name="no_notes">No notes</string>
+    <string name="title_activity_camera_view">Camera Details</string>
+    <string name="title_activity_film_view">Film Details</string>
+    <string name="title_activity_filter_view">Filter Details</string>
+    <string name="title_activity_lens_view">Lens Details</string>
+    <string name="title_activity_frame_list">Frame List</string>
+    <string name="title_activity_frame_view">Frame Details</string>
+    <string name="title_activity_about_app">About App</string>
+    <string name="unkown">unknown</string>
+    <string name="dlg_please_wait">Please wait</string>
+    <string name="label_lens">Lens:</string>
+    <string name="label_filter">Filter:</string>
+    <string name="menu_view_frames">View Frames</string>
+    <string name="menu_edit_frames">Edit Frames</string>
+    <string name="label_frame_num">Frame #</string>
+    <string name="hint_focal_len">millimeters</string>
+    <string name="hint_shutter">1/200, 2\':30\" etc.</string>
+    <string name="about_created_by">Created by film geeks for film geeks</string>
+    <string name="select">Select</string>
+    <string name="h_m_s">H:M:S</string>
+    <string name="h__m__s">H : M : S</string>
+    <string name="s_1_s">1/S</string>
+    <string name="bp_service_start_message">Backup is in progress</string>
+    <string name="title_activity_settings">Settings</string>
+    <string name="title_activity_backup">Backup</string>
+    <string name="label_storage_type">File storage</string>
+    <string name="status_channel_name">Status messages</string>
+    <string name="notif_backup_completed">Backup completed</string>
+    <string name="action_create_backup">Create backup</string>
+    <string name="action_flush_backups">Remove all backups</string>
+    <string name="dlg_new_backup">Create new backup?</string>
+    <string name="dlg_flush_backups">Remove all backups?</string>
+    <string name="menu_import_backup">Import</string>
+    <string name="dlg_failed_load_file_list">Failed to load file list</string>
+    <string name="notif_backup_failed">Backup failed</string>
+    <string name="error_storage_not_writable">Storage is not writable</string>
+    <string name="dlg_remove_file">Remove file?</string>
+    <string name="error_rm_file_failed">Cannot remove file</string>
+    <string name="menu_show_in_folder">Show in folder</string>
+    <string name="error_file_explorer_not_found">File explorer is not found on device</string>
+    <string name="dlg_restore_backup">Restore backup</string>
+    <string name="dlg_restore_backup_msg">Existent data will be preserved. New data will be imported.</string>
+    <string name="notif_restore_completed">Data successfully imported</string>
+    <string name="notif_restore_failed">Data import failed</string>
+    <string name="error_file_not_found">File not found</string>
+    <string name="bp_import_service_start_message">Data import is in progress</string>
+    <string name="never">Never</string>
+    <string name="not_now">Not Now</string>
+    <string name="rate_message">Awesome? Awful? Reate our app.</string>
+    <string name="hint_film_title">Title (location, model name etc.)</string>
+    <string name="label_date">Date:</string>
+    <string name="error_date_format">Date format: YYYY-MM-DD HH:MM</string>
+    <string name="menu_send">Send</string>
+    <string name="dlg_title_send_file">Send File</string>
+    <string name="mess_data_save_error">Failed to save data</string>
+
+    <!-- Preference Titles -->
+
+    <!-- Messages Preferences -->
+
+    <!-- Sync Preferences -->
+</resources>

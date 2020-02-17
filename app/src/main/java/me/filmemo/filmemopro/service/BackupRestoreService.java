@@ -1,0 +1,175 @@
+package me.filmemo.filmemopro.service;
+
+import android.content.Intent;
+
+import androidx.annotation.NonNull;
+
+import com.google.gson.Gson;
+import com.google.gson.stream.JsonReader;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+
+import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.db.Camera;
+import me.filmemo.filmemopro.db.CameraDao;
+import me.filmemo.filmemopro.db.DB;
+import me.filmemo.filmemopro.db.FilmRoll;
+import me.filmemo.filmemopro.db.FilmRollDao;
+import me.filmemo.filmemopro.db.Filter;
+import me.filmemo.filmemopro.db.FilterDao;
+import me.filmemo.filmemopro.db.Frame;
+import me.filmemo.filmemopro.db.FrameDao;
+import me.filmemo.filmemopro.db.Lens;
+import me.filmemo.filmemopro.db.LensDao;
+import me.filmemo.filmemopro.util.StorageUtil;
+import me.filmemo.filmemopro.util.ZipManager;
+
+/**
+ * Background service for data import from backup file.
+ */
+public class BackupRestoreService extends AbstractBackupService {
+
+    public static final String BROADCAST_ACTION = "me.filmemo.filmemopro.service.BACKUP_RESTORE_RESULT";
+
+    private Gson gson = new Gson();
+    private DB database = DB.getDatabase(this);
+
+    @Override
+    protected String getBroadcastAction() {
+        return BROADCAST_ACTION;
+    }
+
+    @Override
+    protected String getSuccessNotificationTitle() {
+        return getResources().getString(R.string.notif_restore_completed);
+    }
+
+    @Override
+    protected String getFailedNotificationTitle() {
+        return getResources().getString(R.string.notif_restore_failed);
+    }
+
+    @Override
+    protected void doWork(@NonNull Intent workIntent) throws Exception {
+        String filePath = workIntent.getStringExtra(EXTRA_BACKUP_FILE_PATH);
+        File zipFile = new File(filePath);
+        if(!zipFile.exists()) {
+            throw new FileNotFoundException();
+        }
+        String name = zipFile.getName();
+        flushTmpDir();
+        ZipManager.unzip(filePath, StorageUtil.getBackupTempDirPath());
+        String jsonFileName = name.replace(".zip", ".json");
+        File jsonFile = new File(StorageUtil.getBackupTempDirPath() + "/" + jsonFileName);
+        if(!jsonFile.exists()) {
+            throw new FileNotFoundException();
+        }
+        readJsonData(jsonFile);
+    }
+
+    private void readJsonData(File file) throws IOException {
+        try (InputStream inputStream = new FileInputStream(file)) {
+            try(JsonReader reader = new JsonReader(new InputStreamReader(inputStream))) {
+                reader.beginObject();
+                while (reader.hasNext()) {
+                    String name = reader.nextName();
+                    switch (name) {
+                        case JsonProperties.FILMS:
+                            readFilms(reader);
+                            break;
+                        case JsonProperties.CAMERAS:
+                            readCameras(reader);
+                            break;
+                        case JsonProperties.LENSES:
+                            readLenses(reader);
+                            break;
+                        case JsonProperties.FILTERS:
+                            readFilters(reader);
+                            break;
+                        default:
+                            reader.skipValue();
+                    }
+                }
+                reader.endObject();
+            }
+        }
+    }
+
+    private void readFilms(JsonReader reader) throws IOException {
+        FilmRollDao filmRollDao = database.filmRollDao();
+        reader.beginArray();
+        while (reader.hasNext()) {
+            reader.beginObject();
+            while (reader.hasNext()) {
+                String name = reader.nextName();
+                if ("film".equals(name)) {
+                    FilmRoll film = gson.fromJson(reader, FilmRoll.class);
+                    FilmRoll existent = filmRollDao.loadByIdSync(film.getId());
+                    if (existent == null) {
+                        filmRollDao.insert(film);
+                    }
+                } else if ("frames".equals(name)) {
+                    readFrames(reader);
+                } else {
+                    reader.skipValue();
+                }
+            }
+            reader.endObject();
+        }
+        reader.endArray();
+    }
+
+    private void readFrames(JsonReader reader) throws IOException {
+        FrameDao frameDao = database.frameDao();
+        reader.beginArray();
+        while (reader.hasNext()) {
+            Frame frame = gson.fromJson(reader, Frame.class);
+            if(frameDao.loadByIdSync(frame.getId()) == null) {
+                frameDao.insert(frame);
+            }
+        }
+        reader.endArray();
+    }
+
+    private void readCameras(JsonReader reader) throws IOException {
+        CameraDao cameraDao = database.cameraDao();
+        reader.beginArray();
+        while (reader.hasNext()) {
+            Camera camera = gson.fromJson(reader, Camera.class);
+            if(cameraDao.loadByIdSync(camera.getId()) == null) {
+                cameraDao.insert(camera);
+            }
+        }
+        reader.endArray();
+    }
+
+    private void readLenses(JsonReader reader) throws IOException {
+        LensDao dao = database.lensDao();
+        reader.beginArray();
+        while (reader.hasNext()) {
+            Lens lens = gson.fromJson(reader, Lens.class);
+            if(dao.loadByIdSync(lens.getId()) == null) {
+                dao.insert(lens);
+            }
+        }
+        reader.endArray();
+    }
+
+    private void readFilters(JsonReader reader) throws IOException {
+        FilterDao dao = database.filterDao();
+        reader.beginArray();
+        while (reader.hasNext()) {
+            Filter filter = gson.fromJson(reader, Filter.class);
+            if(dao.loadByIdSync(filter.getId()) == null) {
+                dao.insert(filter);
+            }
+        }
+        reader.endArray();
+    }
+
+}

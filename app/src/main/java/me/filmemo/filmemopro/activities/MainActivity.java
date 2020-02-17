@@ -1,0 +1,288 @@
+package me.filmemo.filmemopro.activities;
+
+import android.Manifest;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.res.Resources;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.PopupMenu;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.codemybrainsout.ratingdialog.RatingDialog;
+
+import java.util.ArrayList;
+
+import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.db.FilmRoll;
+import me.filmemo.filmemopro.model.FilmListViewModel;
+import me.filmemo.filmemopro.view.FilmListRecyclerAdapter;
+
+public class MainActivity extends AbstractTogglePlaceholderActivity implements View.OnClickListener {
+
+    public static String STATUS_CHANNEL = "status_messages";
+    private static boolean CHANNELS_CREATED = false;
+    private static boolean RATE_DIALOG_SHOWN = false;
+    private static boolean PERMISSIONS_CHECKED = false;
+    private static final int PERM_REQ_CODE_WRITE_STORAGE = 1;
+    private static final int PERM_REQ_CODE_WAKE_LOCK = 2;
+
+    private FilmListRecyclerAdapter recyclerViewAdapter;
+    private FilmListViewModel viewModel;
+    private ImageView background;
+    private RecyclerView recyclerView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setTitle(R.string.my_films);
+        createChannels();
+
+        getLayoutInflater().inflate(R.layout.content_main, getContentFrame());
+
+        background = findViewById(R.id.background);
+
+        getFab().setOnClickListener(view -> {
+            Intent intent = new Intent(this, EditFilmRollActivity.class);
+            if (intent.resolveActivity(getPackageManager()) != null) {
+                startActivityForResult(intent, StdExtras.CREATE_ENTITY_REQ_CODE);
+            }
+        });
+        getFab().show();
+
+        recyclerView = findViewById(R.id.filmList);
+        recyclerViewAdapter = new FilmListRecyclerAdapter(new ArrayList<>(), this);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.setAdapter(recyclerViewAdapter);
+
+        viewModel = new ViewModelProvider(this).get(FilmListViewModel.class);
+        viewModel.getList().observe(this, films -> {
+            recyclerViewAdapter.setItems(films);
+            toggleContentView(!films.isEmpty());
+        });
+
+        initRatingDialog();
+        checkPermissions();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        getNavigationView().setCheckedItem(R.id.nav_film_rolls);
+    }
+
+    public void showPopup(View v) {
+        FilmRoll tag = (FilmRoll) v.getTag();
+        PopupMenu popup = new PopupMenu(this, v);
+        popup.setOnMenuItemClickListener(item -> {
+            switch (item.getItemId()) {
+                case R.id.view:
+                    viewFilm(tag);
+                    return true;
+                case R.id.edit:
+                    editFilm(tag);
+                    return true;
+                case R.id.remove:
+                    confirmAndRemove(tag);
+                    return true;
+                case R.id.viewFrames:
+                    showFrameList(tag);
+                    return true;
+                case R.id.editFrames:
+                    editFrames(tag);
+                    return true;
+                default:
+                    return false;
+            }
+        });
+        MenuInflater inflater = popup.getMenuInflater();
+        inflater.inflate(R.menu.menu_film_list_item, popup.getMenu());
+        popup.show();
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        // Inflate the menu; this adds items to the action bar if it is present.
+        //todo Put it back when date will be editable
+//        getMenuInflater().inflate(R.menu.main, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.action_settings) {
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    /**
+     * Called when a view has been clicked.
+     *
+     * @param v The view that was clicked.
+     */
+    @Override
+    public void onClick(View v) {
+        FilmRoll film = (FilmRoll) v.getTag();
+        showFrameList(film);
+    }
+
+    @Override
+    protected View getPlaceholderView() {
+        return background;
+    }
+
+    @Override
+    protected View getContentView() {
+        return recyclerView;
+    }
+
+    /**
+     * Dispatch incoming result to the correct fragment.
+     *
+     * @param requestCode Request code
+     * @param resultCode Result code
+     * @param data Intent data
+     */
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if(resultCode == RESULT_OK) {
+            Toast.makeText(
+                    getApplicationContext(),
+                    R.string.mess_data_saved,
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void showFrameList(FilmRoll film) {
+        Intent intent = new Intent(MainActivity.this, FrameListActivity.class);
+        intent.putExtra(FrameListActivity.EXTRA_FILM_ID, film.getId());
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivity(intent);
+        }
+    }
+
+    private void viewFilm(FilmRoll film) {
+        Intent intent = new Intent(MainActivity.this, FilmViewActivity.class);
+        intent.putExtra(StdExtras.EXTRA_ID, film.getId());
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivity(intent);
+        }
+    }
+
+    private void editFilm(FilmRoll film) {
+        Intent intent = new Intent(MainActivity.this, EditFilmRollActivity.class);
+        intent.putExtra(StdExtras.EXTRA_ID, film.getId());
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);
+        }
+    }
+
+    private void editFrames(FilmRoll film) {
+        Intent intent = new Intent(MainActivity.this, EditFramesActivity.class);
+        intent.putExtra(EditFramesActivity.EXTRA_FILM_ID, film.getId());
+        intent.putExtra(EditFramesActivity.EXTRA_DEFAULT_CAMERA, film.getCamera());
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivity(intent);
+        }
+    }
+
+    private void confirmAndRemove(FilmRoll film) {
+        Resources resources = getResources();
+        new AlertDialog.Builder(this)
+                .setTitle(resources.getString(R.string.dlg_remove_film))
+                .setMessage(resources.getString(R.string.dlg_remove_film_msg))
+                .setIcon(android.R.drawable.ic_dialog_alert)
+                .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> viewModel.delete(film))
+                .setNegativeButton(android.R.string.no, null).show();
+    }
+
+    /**
+     * Registers required notification channels.
+     */
+    private void createChannels() {
+        if(!CHANNELS_CREATED) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                CharSequence name = getString(R.string.status_channel_name);
+//                String description = getString(R.string.channel_description);
+                int importance = NotificationManager.IMPORTANCE_DEFAULT;
+                NotificationChannel channel = new NotificationChannel(STATUS_CHANNEL, name, importance);
+//                channel.setDescription(description);
+                NotificationManager notificationManager = getSystemService(NotificationManager.class);
+                if(notificationManager != null) {
+                    notificationManager.createNotificationChannel(channel);
+                }
+            }
+            CHANNELS_CREATED = true;
+        }
+    }
+
+    private void initRatingDialog() {
+        if(!RATE_DIALOG_SHOWN) {
+            final RatingDialog ratingDialog = new RatingDialog.Builder(this)
+//                .threshold(3)
+                    .session(5)
+                    .title(getResources().getString(R.string.rate_message))
+                    .positiveButtonText(getResources().getString(R.string.not_now))
+                    .negativeButtonText(getResources().getString(R.string.never))
+//                .onRatingBarFormSumbit(feedback -> { })
+                    .build();
+            ratingDialog.show();
+            RATE_DIALOG_SHOWN = true;
+        }
+    }
+
+    private void checkPermissions() {
+        if(!PERMISSIONS_CHECKED) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                    != PackageManager.PERMISSION_GRANTED)
+            {
+                ActivityCompat.requestPermissions(this,
+                        new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},
+                        PERM_REQ_CODE_WRITE_STORAGE);
+            }
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.WAKE_LOCK)
+                    != PackageManager.PERMISSION_GRANTED)
+            {
+                ActivityCompat.requestPermissions(this,
+                        new String[]{Manifest.permission.WAKE_LOCK},
+                        PERM_REQ_CODE_WAKE_LOCK);
+            }
+            PERMISSIONS_CHECKED = true;
+        }
+    }
+
+//    @Override
+//    public void onRequestPermissionsResult(int requestCode,
+//                                           String[] permissions, int[] grantResults) {
+//        switch (requestCode) {
+//            case PERM_REQ_CODE_WRITE_STORAGE: {
+//                // If request is cancelled, the result arrays are empty.
+//                if (grantResults.length > 0
+//                        && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+//
+//                } else {
+//
+//                }
+//                return;
+//            }
+//        }
+//    }
+
+}

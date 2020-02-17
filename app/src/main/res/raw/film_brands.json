@@ -1,0 +1,478 @@
+{
+  "ADOX": [
+    {
+      "name": "CHS 100 II",
+      "iso": 100
+    },
+    {
+      "name": "CMS 20 II",
+      "iso": 20
+    },
+    {
+      "name": "HR-50",
+      "iso": 50
+    },
+    {
+      "name": "SCALA 160",
+      "iso": 160
+    },
+    {
+      "name": "SILVERMAX",
+      "iso": 100
+    }
+  ],
+  "AGFA": [
+    {
+      "name": "APX 100",
+      "iso": 100
+    },
+    {
+      "name": "APX 400",
+      "iso": 400
+    },
+    {
+      "name": "AVIPHOT PAN 20",
+      "iso": 20
+    },
+    {
+      "name": "AVIPHOT PAN 40",
+      "iso": 40
+    },
+    {
+      "name": "AVIPHOT PAN 80",
+      "iso": 80
+    },
+    {
+      "name": "AVIPHOT PAN 200",
+      "iso": 200
+    }
+  ],
+  "Arista": [
+    {
+      "name": "ULTRA 100",
+      "iso": 100
+    },
+    {
+      "name": "ULTRA 200",
+      "iso": 200
+    },
+    {
+      "name": "ULTRA 400",
+      "iso": 400
+    }
+  ],
+  "Bergger": [
+    {
+      "name": "Pancro400",
+      "iso": 400
+    }
+  ],
+  "CineStill": [
+    {
+      "name": "50D",
+      "iso": 50
+    },
+    {
+      "name": "800T",
+      "iso": 800
+    },
+    {
+      "name": "BWXX",
+      "iso": 250
+    }
+  ],
+  "Dubblefilm": [
+    {
+      "name": "APOLLO",
+      "iso": 200
+    },
+    {
+      "name": "BUBBLEGUM",
+      "iso": 200
+    },
+    {
+      "name": "JELLY",
+      "iso": 200
+    },
+    {
+      "name": "PACIFIC",
+      "iso": 200
+    },
+    {
+      "name": "SOLAR",
+      "iso": 200
+    },
+    {
+      "name": "STEREO",
+      "iso": 200
+    }
+  ],
+  "Ferrania": [
+    {
+      "name": "P30",
+      "iso": 80
+    }
+  ],
+  "Film Washi": [
+    {
+      "name": "A",
+      "iso": 12
+    },
+    {
+      "name": "D",
+      "iso": 500
+    },
+    {
+      "name": "F",
+      "iso": 100
+    },
+    {
+      "name": "S",
+      "iso": 50
+    },
+    {
+      "name": "V",
+      "iso": 100
+    },
+    {
+      "name": "W",
+      "iso": 25
+    },
+    {
+      "name": "Z",
+      "iso": 400
+    }
+  ],
+  "Foma": [
+    {
+      "name": "FOMAPAN 100",
+      "iso": 100
+    },
+    {
+      "name": "FOMAPAN 200",
+      "iso": 200
+    },
+    {
+      "name": "FOMAPAN 400",
+      "iso": 400
+    },
+    {
+      "name": "FOMAPAN R100",
+      "iso": 100
+    },
+    {
+      "name": "RETROPAN 320",
+      "iso": 320
+    }
+  ],
+  "Fuji": [
+    {
+      "name": "ACROS 100II",
+      "iso": 100
+    },
+    {
+      "name": "PRO 400H",
+      "iso": 400
+    },
+    {
+      "name": "PROVIA 100F",
+      "iso": 100
+    },
+    {
+      "name": "VELVIA 50",
+      "iso": 50
+    },
+    {
+      "name": "VELVIA 100",
+      "iso": 100
+    },
+    {
+      "name": "FUJICOLOR C200",
+      "iso": 200
+    },
+    {
+      "name": "SUPERIA X-TRA400",
+      "iso": 400
+    }
+  ],
+  "Ilford": [
+    {
+      "name": "FP4",
+      "iso": 125
+    },
+    {
+      "name": "HP5",
+      "iso": 400
+    },
+    {
+      "name": "ORTHO+",
+      "iso": 80
+    },
+    {
+      "name": "PAN F",
+      "iso": 50
+    },
+    {
+      "name": "DELTA 100",
+      "iso": 100
+    },
+    {
+      "name": "DELTA 400",
+      "iso": 400
+    },
+    {
+      "name": "DELTA 3200",
+      "iso": 1000
+    },
+    {
+      "name": "SFX",
+      "iso": 200
+    },
+    {
+      "name": "XP2",
+      "iso": 400
+    }
+  ],
+  "Kentmere": [
+    {
+      "name": "PAN 100",
+      "iso": 100
+    },
+    {
+      "name": "PAN 400",
+      "iso": 400
+    }
+  ],
+  "Kodak": [
+    {
+      "name": "EKTACHROME E100",
+      "iso": 100
+    },
+    {
+      "name": "EKTAR 100",
+      "iso": 100
+    },
+    {
+      "name": "GOLD 200",
+      "iso": 200
+    },
+    {
+      "name": "PORTRA 160",
+      "iso": 160
+    },
+    {
+      "name": "PORTRA 400",
+      "iso": 400
+    },
+    {
+      "name": "PORTRA 800",
+      "iso": 800
+    },
+    {
+      "name": "T-MAX 100",
+      "iso": 100
+    },
+    {
+      "name": "T-MAX 400",
+      "iso": 400
+    },
+    {
+      "name": "T-MAX P3200",
+      "iso": 800
+    },
+    {
+      "name": "TRI-X 320",
+      "iso": 320
+    },
+    {
+      "name": "TRI-X 400",
+      "iso": 400
+    },
+    {
+      "name": "ULTRA MAX 400",
+      "iso": 400
+    }
+  ],
+  "KONO!": [
+    {
+      "name": "CANDY",
+      "iso": 200
+    },
+    {
+      "name": "DONAU",
+      "iso": 6
+    },
+    {
+      "name": "GALAXY",
+      "iso": 200
+    },
+    {
+      "name": "KOLORIT 400T",
+      "iso": 400
+    },
+    {
+      "name": "MIRAGE",
+      "iso": 200
+    },
+    {
+      "name": "MONOLIT 64",
+      "iso": 64
+    },
+    {
+      "name": "MONOLIT 400",
+      "iso": 400
+    },
+    {
+      "name": "MONSOON",
+      "iso": 200
+    },
+    {
+      "name": "MOONSTRUCK",
+      "iso": 200
+    },
+    {
+      "name": "REKORDER",
+      "iso": 100
+    },
+    {
+      "name": "ROTWILD",
+      "iso": 400
+    },
+    {
+      "name": "ROTWILD #2",
+      "iso": 200
+    },
+    {
+      "name": "SUNSTROKE",
+      "iso": 200
+    }
+  ],
+  "Kosmo Photo": [
+    {
+      "name": "Mono 100",
+      "iso": 100
+    }
+  ],
+  "ORWO": [
+    {
+      "name": "N74+",
+      "iso": 400
+    },
+    {
+      "name": "UN54",
+      "iso": 100
+    },
+    {
+      "name": "PF2",
+      "iso": 50
+    },
+    {
+      "name": "TF12D",
+      "iso": 50
+    }
+  ],
+  "Rollei": [
+    {
+      "name": "CROSSBIRD",
+      "iso": 200
+    },
+    {
+      "name": "INFRARED",
+      "iso": 400
+    },
+    {
+      "name": "ORTHO 25",
+      "iso": 25
+    },
+    {
+      "name": "RETRO 80S",
+      "iso": 80
+    },
+    {
+      "name": "RETRO 400S",
+      "iso": 400
+    },
+    {
+      "name": "RPX 25",
+      "iso": 25
+    },
+    {
+      "name": "RPX 100",
+      "iso": 100
+    },
+    {
+      "name": "RPX 400",
+      "iso": 400
+    },
+    {
+      "name": "SUPERPAN 200",
+      "iso": 200
+    }
+  ],
+  "Silberra": [
+    {
+      "name": "CINEMA 54UN",
+      "iso": 100
+    },
+    {
+      "name": "CINEMA 74N+",
+      "iso": 400
+    },
+    {
+      "name": "CINEMA 52XX",
+      "iso": 200
+    },
+    {
+      "name": "COLOR100",
+      "iso": 100
+    },
+    {
+      "name": "ORTA50",
+      "iso": 50
+    },
+    {
+      "name": "PAN50",
+      "iso": 50
+    },
+    {
+      "name": "PAN100",
+      "iso": 100
+    },
+    {
+      "name": "PAN160",
+      "iso": 160
+    },
+    {
+      "name": "PAN200",
+      "iso": 200
+    },
+    {
+      "name": "S25",
+      "iso": 25
+    },
+    {
+      "name": "ULTIMA 50",
+      "iso": 50
+    },
+    {
+      "name": "ULTIMA 100",
+      "iso": 100
+    },
+    {
+      "name": "ULTIMA 160",
+      "iso": 160
+    },
+    {
+      "name": "ULTIMA 200",
+      "iso": 200
+    },
+    {
+      "name": "U200",
+      "iso": 200
+    },
+    {
+      "name": "U400",
+      "iso": 400
+    }
+  ]
+}

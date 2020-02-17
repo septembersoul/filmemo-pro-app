@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:tools="http://schemas.android.com/tools"
+      tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+        <item
+                android:id="@+id/nav_film_rolls"
+                android:icon="@drawable/ic_film_roll_24dp"
+                android:name="Film Rolls"
+                android:title="@string/my_films"/>
+        <item
+                android:id="@+id/nav_cameras"
+                android:icon="@drawable/ic_camera_24dp"
+                android:name="@string/my_cameras"
+                android:title="@string/my_cameras"/>
+        <item
+                android:id="@+id/nav_lenses"
+                android:icon="@drawable/ic_focal_len_24dp"
+                android:name="@string/my_lenses"
+                android:title="@string/my_lenses"/>
+        <item
+                android:id="@+id/nav_filters"
+                android:icon="@drawable/ic_photo_filter_24dp"
+                android:name="@string/my_filters"
+                android:title="@string/my_filters"/>
+    </group>
+
+    <group android:id="@+id/nav_secondary" android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/nav_backup"
+            android:icon="@drawable/ic_backup_box_96dp"
+            android:name="@string/title_activity_backup"
+            android:title="@string/title_activity_backup"/>
+
+<!--        <item-->
+<!--            android:id="@+id/nav_settings"-->
+<!--            android:icon="@drawable/ic_settings_24dp"-->
+<!--            android:name="@string/title_activity_settings"-->
+<!--            android:title="@string/title_activity_settings"/>-->
+
+        <item
+            android:id="@+id/nav_about"
+            android:icon="@drawable/ic_info"
+            android:name="@string/title_activity_about_app"
+            android:title="@string/title_activity_about_app"/>
+
+    </group>
+</menu>

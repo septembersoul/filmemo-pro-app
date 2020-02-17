@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="apertures">
+        <item>0.5</item>
+        <item>0.7</item>
+        <item>0.95</item>
+        <item>1</item>
+        <item>1.1</item>
+        <item>1.2</item>
+        <item>1.4</item>
+        <item>1.7</item>
+        <item>1.8</item>
+        <item>2</item>
+        <item>2.2</item>
+        <item>2.4</item>
+        <item>2.5</item>
+        <item>2.8</item>
+        <item>3.5</item>
+        <item>3.8</item>
+        <item>4</item>
+        <item>4.5</item>
+        <item>5.6</item>
+        <item>6.3</item>
+        <item>6.7</item>
+        <item>8</item>
+        <item>9.5</item>
+        <item>11</item>
+        <item>13</item>
+        <item>16</item>
+        <item>19</item>
+        <item>22</item>
+        <item>27</item>
+        <item>32</item>
+        <item>38</item>
+        <item>45</item>
+    </string-array>
+</resources>
