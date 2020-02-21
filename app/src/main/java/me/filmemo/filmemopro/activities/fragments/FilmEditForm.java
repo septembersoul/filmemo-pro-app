@@ -122,7 +122,7 @@ public class FilmEditForm extends FragmentWithDatePicker {
             mListener = (OnFormSubmitListener) context;
         } else {
             throw new RuntimeException(context.toString()
-                    + " must implement OnFragmentInteractionListener");
+                    + " must implement OnFormSubmitListener");
         }
     }
 

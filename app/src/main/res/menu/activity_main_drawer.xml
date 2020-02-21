@@ -24,6 +24,11 @@
                 android:icon="@drawable/ic_photo_filter_24dp"
                 android:name="@string/my_filters"
                 android:title="@string/my_filters"/>
+        <item
+            android:id="@+id/nav_chemistry"
+            android:icon="@drawable/ic_kolba_24dp"
+            android:name="@string/my_chemistry"
+            android:title="@string/my_chemistry"/>
     </group>
 
     <group android:id="@+id/nav_secondary" android:checkableBehavior="single">

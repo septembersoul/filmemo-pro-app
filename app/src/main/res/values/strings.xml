@@ -6,10 +6,10 @@
 
     <string name="action_settings">Settings</string>
 
-    <string name="my_cameras">My Cameras</string>
-    <string name="my_lenses">My Lenses</string>
-    <string name="my_filters">My Filters</string>
-    <string name="my_films">My Films</string>
+    <string name="my_cameras">Cameras</string>
+    <string name="my_lenses">Lenses</string>
+    <string name="my_filters">Filters</string>
+    <string name="my_films">Films</string>
     <string name="add_camera">Add New Camera</string>
     <string name="add_filter">Add New Filter</string>
     <string name="add_lens">Add New Lens</string>
@@ -108,6 +108,11 @@
     <string name="menu_send">Send</string>
     <string name="dlg_title_send_file">Send File</string>
     <string name="mess_data_save_error">Failed to save data</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="my_chemistry">Chemistry</string>
+    <string name="title_activity_chemistry_list">Chemistry</string>
+    <string name="dlg_remove_entry">Remove this entry?</string>
 
     <!-- Preference Titles -->
 

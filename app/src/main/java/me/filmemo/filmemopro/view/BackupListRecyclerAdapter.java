@@ -21,7 +21,7 @@ import me.filmemo.filmemopro.util.StorageUtil;
 public class BackupListRecyclerAdapter extends RecyclerView.Adapter<BackupListRecyclerAdapter.BackupFileViewHolder>  {
 
     private List<File> files;
-    private View.OnClickListener clickListener;
+    private final View.OnClickListener clickListener;
 
     public BackupListRecyclerAdapter(List<File> files, View.OnClickListener clickListener) {
         this.files = files;
@@ -67,8 +67,8 @@ public class BackupListRecyclerAdapter extends RecyclerView.Adapter<BackupListRe
 
         BackupFileViewHolder(View itemView) {
             super(itemView);
-            fileDate = itemView.findViewById(R.id.fileDate);
-            fileSize = itemView.findViewById(R.id.fileSize);
+            fileDate = itemView.findViewById(R.id.brand);
+            fileSize = itemView.findViewById(R.id.type);
             menuButton = itemView.findViewById(R.id.menuButton);
         }
 

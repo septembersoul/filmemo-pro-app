@@ -97,6 +97,8 @@ public abstract class BaseDrawerActivity extends BaseActivity
             intent = new Intent(this, MainActivity.class);
         } else if(id == R.id.nav_about) {
             intent = new Intent(this, AboutApp.class);
+        } else if(id == R.id.nav_chemistry) {
+            intent = new Intent(this, ChemistryListActivity.class);
         }
 //        else if(id == R.id.nav_settings) {
 //            intent = new Intent(this, SettingsActivity.class);

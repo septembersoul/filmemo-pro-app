@@ -18,7 +18,9 @@ import androidx.room.RoomDatabase;
                 Lens.class,
                 Filter.class,
                 FilmRoll.class,
-                Frame.class
+                Frame.class,
+                DevelopmentInfo.class,
+                Chemistry.class
         },
         version = 1
 )
@@ -45,6 +47,10 @@ public abstract class DB extends RoomDatabase {
     public abstract FilmRollDao filmRollDao();
 
     public abstract FrameDao frameDao();
+
+    public abstract DevelopmentInfoDao developmentInfoDao();
+
+    public abstract ChemistryDao chemistryDao();
 
 //    private static final Migration MIGRATION_9_10 = new Migration(9, 10) {
 //        @Override

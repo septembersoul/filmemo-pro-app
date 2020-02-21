@@ -18,9 +18,6 @@ public interface FrameDao extends ICUDDao<Frame> {
     @Query("SELECT * FROM frames WHERE filmId=:filmId ORDER BY number ASC")
     LiveData<List<Frame>> framesForFilm(final String filmId);
 
-//    @Query("SELECT COUNT(id) FROM frames WHERE filmId=:filmId")
-//    int countFilmFrames(final int filmId);
-
     @Query("SELECT * FROM frames WHERE 1 ORDER BY id ASC")
     LiveData<List<Frame>> allFrames();
 

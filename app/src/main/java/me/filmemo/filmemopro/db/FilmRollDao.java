@@ -9,9 +9,6 @@ import androidx.room.Query;
 
 import java.util.List;
 
-/**
- * @author OneDX LLC
- */
 @Dao
 public interface FilmRollDao extends ICUDDao<FilmRoll> {
 

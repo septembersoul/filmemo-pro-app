@@ -25,7 +25,7 @@
                     android:id="@+id/toolbar"
                     android:layout_width="match_parent"
                     android:layout_height="?attr/actionBarSize"
-                    android:background="@color/ic_launcher2_background"
+                    android:background="@color/colorPrimary"
                     app:popupTheme="@style/AppTheme.PopupOverlay"/>
 
         </com.google.android.material.appbar.AppBarLayout>
@@ -43,7 +43,7 @@
                 android:layout_gravity="bottom|end"
                 android:layout_margin="@dimen/fab_margin"
                 app:srcCompat="@drawable/ic_add"
-                app:backgroundTint="@color/ic_launcher2_background"/>
+                app:backgroundTint="@color/colorPrimary"/>
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 

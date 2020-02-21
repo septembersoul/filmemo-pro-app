@@ -12,10 +12,13 @@ import java.io.Serializable;
 
 /**
  * Represents film roll
- *
- * @author The New Medical Product Server LLC
  */
-@Entity(tableName = "film_rolls", indices = {@Index("camera"), @Index("created")})
+@Entity(tableName = "film_rolls",
+        indices = {
+                @Index(value="camera"),
+                @Index(value="created"),
+                @Index(value="name"),
+})
 public class FilmRoll implements Serializable {
 
     @PrimaryKey @NonNull

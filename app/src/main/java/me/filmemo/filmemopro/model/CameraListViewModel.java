@@ -17,7 +17,7 @@ import me.filmemo.filmemopro.db.CameraCUDTask;
 import me.filmemo.filmemopro.db.DB;
 
 /**
- * @author The New Medical Product Server LLC
+ * View model for camera list activity
  */
 public class CameraListViewModel extends AndroidViewModel {
 

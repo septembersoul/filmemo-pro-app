@@ -18,7 +18,7 @@
         android:background="?android:attr/selectableItemBackground">
 
         <TextView
-            android:id="@+id/fileDate"
+            android:id="@+id/brand"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
@@ -30,13 +30,13 @@
             android:textSize="@dimen/txt_large"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/fileSize"
+            app:layout_constraintEnd_toStartOf="@+id/type"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             card_view:text="2019-10-01 22:23" />
 
         <TextView
-            android:id="@+id/fileSize"
+            android:id="@+id/type"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"

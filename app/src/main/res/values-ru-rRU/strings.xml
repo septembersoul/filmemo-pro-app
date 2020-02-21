@@ -101,4 +101,7 @@
     <string name="menu_send">Отправить</string>
     <string name="dlg_title_send_file">Отправить файл</string>
     <string name="mess_data_save_error">Не удалось сохранить данные</string>
+    <string name="my_chemistry">Химия</string>
+    <string name="dlg_remove_entry">Удалить эту запись?</string>
+    <string name="title_activity_chemistry_list">Химия</string>
 </resources>

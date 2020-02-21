@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "327df335685c13227c3d1c0566568751",
+    "identityHash": "96d023338d585790191530d4b78a610c",
     "entities": [
       {
         "tableName": "cameras",
@@ -250,6 +250,14 @@
               "created"
             ],
             "createSql": "CREATE INDEX IF NOT EXISTS `index_film_rolls_created` ON `${TABLE_NAME}` (`created`)"
+          },
+          {
+            "name": "index_film_rolls_name",
+            "unique": false,
+            "columnNames": [
+              "name"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_film_rolls_name` ON `${TABLE_NAME}` (`name`)"
           }
         ],
         "foreignKeys": []
@@ -380,12 +388,231 @@
             ]
           }
         ]
+      },
+      {
+        "tableName": "film_development",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `filmId` TEXT, `iso` INTEGER NOT NULL, `developer` TEXT, `dilution` TEXT, `develTime` TEXT, `develTemp` REAL NOT NULL, `stopBath` TEXT, `stopTime` TEXT, `fixer` TEXT, `fixTime` TEXT, `fixRemovalTime` TEXT, `finalWashTime` TEXT, `rinseAidTime` TEXT, `agitationStart` TEXT, `agitationFurther` TEXT, `agitationRepeat` TEXT, `notes` TEXT, `created` INTEGER NOT NULL, `timeZoneId` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`filmId`) REFERENCES `film_rolls`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "filmId",
+            "columnName": "filmId",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "iso",
+            "columnName": "iso",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "developer",
+            "columnName": "developer",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "dilution",
+            "columnName": "dilution",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "develTime",
+            "columnName": "develTime",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "develTemp",
+            "columnName": "develTemp",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stopBath",
+            "columnName": "stopBath",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "stopTime",
+            "columnName": "stopTime",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fixer",
+            "columnName": "fixer",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fixTime",
+            "columnName": "fixTime",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fixRemovalTime",
+            "columnName": "fixRemovalTime",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "finalWashTime",
+            "columnName": "finalWashTime",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "rinseAidTime",
+            "columnName": "rinseAidTime",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "agitationStart",
+            "columnName": "agitationStart",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "agitationFurther",
+            "columnName": "agitationFurther",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "agitationRepeat",
+            "columnName": "agitationRepeat",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "created",
+            "columnName": "created",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timeZoneId",
+            "columnName": "timeZoneId",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "id"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [
+          {
+            "name": "index_film_development_filmId",
+            "unique": false,
+            "columnNames": [
+              "filmId"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_film_development_filmId` ON `${TABLE_NAME}` (`filmId`)"
+          },
+          {
+            "name": "index_film_development_created",
+            "unique": false,
+            "columnNames": [
+              "created"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_film_development_created` ON `${TABLE_NAME}` (`created`)"
+          },
+          {
+            "name": "index_film_development_developer",
+            "unique": false,
+            "columnNames": [
+              "developer"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_film_development_developer` ON `${TABLE_NAME}` (`developer`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "film_rolls",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "filmId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "chemistry",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `brand` TEXT, `type` TEXT, `notes` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "brand",
+            "columnName": "brand",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "columnNames": [
+            "id"
+          ],
+          "autoGenerate": false
+        },
+        "indices": [
+          {
+            "name": "brand_type",
+            "unique": false,
+            "columnNames": [
+              "brand",
+              "type"
+            ],
+            "createSql": "CREATE INDEX IF NOT EXISTS `brand_type` ON `${TABLE_NAME}` (`brand`, `type`)"
+          }
+        ],
+        "foreignKeys": []
       }
     ],
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '327df335685c13227c3d1c0566568751')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '96d023338d585790191530d4b78a610c')"
     ]
   }
 }
