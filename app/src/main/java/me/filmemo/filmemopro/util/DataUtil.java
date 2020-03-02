@@ -3,14 +3,18 @@ package me.filmemo.filmemopro.util;
  * Created by Taras Kortunov on 2019-01-11.
  */
 
+import android.content.res.Resources;
+
 import java.util.ArrayList;
 import java.util.List;
 
 import me.filmemo.filmemopro.HasTitle;
+import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.db.Chemistry;
 import me.filmemo.filmemopro.db.Lens;
 
 /**
- * @author OneDX LLC
+ *
  */
 public class DataUtil {
 
@@ -32,6 +36,18 @@ public class DataUtil {
             }
         }
         return Optional.ofNullable(lens);
+    }
+
+    public static String chemistryTypeString(String machineType, Resources resources) {
+        switch (machineType) {
+            case Chemistry.TYPE_DEVELOPER:
+                return resources.getString(R.string.type_developer);
+            case Chemistry.TYPE_FIXER:
+                return resources.getString(R.string.type_fixer);
+            case Chemistry.TYPE_STOP_BATH:
+                return resources.getString(R.string.type_stop_bath);
+        }
+        return "";
     }
 
 //    public static List<String> collectSavedCameras(List<Frame> frames) {

@@ -104,4 +104,8 @@
     <string name="my_chemistry">Химия</string>
     <string name="dlg_remove_entry">Удалить эту запись?</string>
     <string name="title_activity_chemistry_list">Химия</string>
+    <string name="title_activity_edit_chemistry">Химия</string>
+    <string name="type_fixer">Фиксаж</string>
+    <string name="type_developer">Проявитель</string>
+    <string name="type_stop_bath">Стоп-ванна</string>
 </resources>
