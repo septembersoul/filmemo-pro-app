@@ -25,15 +25,15 @@ public class Chemistry {
     /**
      * Brand name (Kodak XTOL, Ilford ID11 etc.)
      */
-    private String brand;
+    private String brand = "";
     /**
      * Chemistry type (developer, fixer etc)
      */
-    private String type;
+    private String type = "";
     /**
      * Notes
      */
-    private String notes;
+    private String notes = "";
 
     public Chemistry() {
     }

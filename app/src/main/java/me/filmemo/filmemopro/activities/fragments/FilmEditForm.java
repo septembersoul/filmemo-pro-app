@@ -76,7 +76,10 @@ public class FilmEditForm extends FragmentWithDatePicker {
                              Bundle savedInstanceState) {
         FragmentFilmEditFormBinding binding = DataBindingUtil.inflate(inflater, R.layout.fragment_film_edit_form, container, false);
         binding.setLifecycleOwner(getActivity());
-        binding.setModel(viewModel);
+        // Set model only when film is loaded.
+        // Otherwise spinner selection is not properly populated.
+        viewModel.getLiveFilm().observe(getViewLifecycleOwner(), filmRoll -> binding.setModel(viewModel));
+//        binding.setModel(viewModel);
         View view = binding.getRoot();
         dateText = view.findViewById(R.id.dateTimeText);
         isoText = view.findViewById(R.id.editIso);
@@ -94,9 +97,7 @@ public class FilmEditForm extends FragmentWithDatePicker {
             newFragment.show(getChildFragmentManager(), "filmSelect");
         });
 
-//        cameraSelect.setAdapter(new DataIsLoadingAdapter(getContext(), android.R.layout.simple_spinner_item));
-
-        viewModel.getCameraList().observe(this, cameras -> {
+        viewModel.getCameraList().observe(getViewLifecycleOwner(), cameras -> {
             ArrayAdapter<String> cameraSpinAdapter = new ArrayAdapter<>(
                     getContext(),
                     android.R.layout.simple_spinner_item,

@@ -16,6 +16,7 @@ import java.util.List;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.db.Chemistry;
+import me.filmemo.filmemopro.util.DataUtil;
 
 public class ChemistryListRecyclerAdapter extends RecyclerView.Adapter<ChemistryListRecyclerAdapter.ChemistryViewHolder> {
 
@@ -54,6 +55,7 @@ public class ChemistryListRecyclerAdapter extends RecyclerView.Adapter<Chemistry
 
     public void setList(List<Chemistry> list) {
         this.list = list;
+        notifyDataSetChanged();
     }
 
     static class ChemistryViewHolder extends RecyclerView.ViewHolder {
@@ -72,8 +74,7 @@ public class ChemistryListRecyclerAdapter extends RecyclerView.Adapter<Chemistry
         void updateUI () {
             Chemistry object = (Chemistry) itemView.getTag();
             brand.setText(object.getBrand());
-            //todo Transform brand string
-            type.setText(object.getType());
+            type.setText(DataUtil.chemistryTypeString(object.getType(), itemView.getResources()));
         }
 
         ImageButton getMenuButton() {

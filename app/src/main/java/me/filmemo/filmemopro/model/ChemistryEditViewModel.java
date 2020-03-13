@@ -10,6 +10,8 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import java.util.List;
+
 import me.filmemo.filmemopro.db.AbstractCUDAsyncTask;
 import me.filmemo.filmemopro.db.Chemistry;
 import me.filmemo.filmemopro.db.ChemistryCUDTask;
@@ -25,6 +27,15 @@ public class ChemistryEditViewModel extends AndroidViewModel {
     private final DB database;
     private LiveData<Chemistry> chemistry;
 
+    /**
+     * List of translated string representations of chemistry types.
+     */
+    private List<String> typeValues;
+    /**
+     * List of chemistry type keys stored to DB.
+     */
+    private List<String> typeKeys;
+
     public ChemistryEditViewModel(@NonNull Application application) {
         super(application);
         database = DB.getDatabase(getApplication());
@@ -39,6 +50,30 @@ public class ChemistryEditViewModel extends AndroidViewModel {
             } else {
                 chemistry = database.chemistryDao().loadById(entryId);
             }
+        }
+    }
+
+    public void setTypeKeys(List<String> typeKeys) {
+        this.typeKeys = typeKeys;
+    }
+
+    public int getTypeSelection() {
+        Chemistry object = chemistry.getValue();
+        if(object != null && !StringUtil.isBlank(object.getType()) ) {
+            int index = typeKeys.indexOf(object.getType());
+            return index > -1 ? index : 0;
+        }
+        return 0;
+    }
+
+    public void setTypeSelection(int index) {
+        Chemistry object = chemistry.getValue();
+        String selected = typeKeys.get(index);
+        if(object != null) {
+            if (object.getType().equals(selected)) {
+                return;
+            }
+            object.setType(selected);
         }
     }
 

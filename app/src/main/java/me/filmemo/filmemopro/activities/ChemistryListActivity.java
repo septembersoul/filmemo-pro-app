@@ -36,7 +36,7 @@ public class ChemistryListActivity extends AbstractTogglePlaceholderActivity imp
         background = findViewById(R.id.background);
 
         getFab().setOnClickListener(view -> {
-            Intent intent = new Intent(ChemistryListActivity.this, EditCameraActivity.class);
+            Intent intent = new Intent(ChemistryListActivity.this, EditChemistryActivity.class);
             if (intent.resolveActivity(getPackageManager()) != null) {
                 startActivityForResult(intent, StdExtras.CREATE_ENTITY_REQ_CODE);
             }
@@ -109,7 +109,7 @@ public class ChemistryListActivity extends AbstractTogglePlaceholderActivity imp
     }
 
     private void editChemistry(Chemistry item) {
-        Intent intent = new Intent(ChemistryListActivity.this, EditCameraActivity.class);
+        Intent intent = new Intent(ChemistryListActivity.this, EditChemistryActivity.class);
         intent.putExtra(StdExtras.EXTRA_ID, item.getId());
         if (intent.resolveActivity(getPackageManager()) != null) {
             startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);

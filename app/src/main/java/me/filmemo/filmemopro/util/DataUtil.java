@@ -6,6 +6,7 @@ package me.filmemo.filmemopro.util;
 import android.content.res.Resources;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import me.filmemo.filmemopro.HasTitle;
@@ -48,6 +49,31 @@ public class DataUtil {
                 return resources.getString(R.string.type_stop_bath);
         }
         return "";
+    }
+
+    /**
+     * Returns list of available chemistry types (for DB storage).
+     * @return List of strings
+     */
+    public static List<String> chemistryTypes() {
+        return Arrays.asList(
+                Chemistry.TYPE_DEVELOPER,
+                Chemistry.TYPE_FIXER,
+                Chemistry.TYPE_STOP_BATH
+        );
+    }
+
+    /**
+     * Returns list of translated chemistry types.
+     * @param resources Resources
+     * @return List of strings
+     */
+    public static List<String> chemistryTypeStrings(Resources resources) {
+        List<String> translated = new ArrayList<>();
+        for (String type: chemistryTypes()) {
+            translated.add(chemistryTypeString(type, resources));
+        }
+        return translated;
     }
 
 //    public static List<String> collectSavedCameras(List<Frame> frames) {

@@ -1,21 +1,26 @@
 package me.filmemo.filmemopro.activities.fragments;
 
 import android.content.Context;
-import android.net.Uri;
+import android.content.res.Resources;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.EditText;
+import android.widget.Spinner;
 
+import androidx.databinding.DataBindingUtil;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.activities.StdExtras;
+import me.filmemo.filmemopro.databinding.FragmentChemistryEditFormBinding;
 import me.filmemo.filmemopro.db.Chemistry;
 import me.filmemo.filmemopro.model.ChemistryEditViewModel;
+import me.filmemo.filmemopro.util.DataUtil;
+import me.filmemo.filmemopro.util.StringUtil;
 
 /**
  * Edit form for chemistry items.<br/>
@@ -27,8 +32,9 @@ public class ChemistryEditForm extends Fragment {
 
 
     private OnFormSubmitListener mListener;
-
     private ChemistryEditViewModel viewModel;
+    private String chemistryId;
+    private EditText brandText;
 
     public ChemistryEditForm() {
         // Required empty public constructor
@@ -37,23 +43,38 @@ public class ChemistryEditForm extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        List<String> chemistryTypes = new ArrayList<>();
+        extractExtra();
         viewModel = new ViewModelProvider(this).get(ChemistryEditViewModel.class);
-//        viewModel.init();
+        viewModel.setTypeKeys(DataUtil.chemistryTypes());
+        viewModel.init(chemistryId);
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_chemistry_edit_form, container, false);
-    }
+        Resources resources = getResources();
+        FragmentChemistryEditFormBinding binding =
+                DataBindingUtil.inflate(inflater, R.layout.fragment_chemistry_edit_form, container, false);
+        binding.setLifecycleOwner(getActivity());
+        // Set model only when object is loaded from DB.
+        // Otherwise spinner selection is not properly populated.
+        viewModel.getChemistry().observe(getViewLifecycleOwner(), chemistry -> binding.setModel(viewModel));
+//        binding.setModel(viewModel);
+        View view = binding.getRoot();
+        brandText = view.findViewById(R.id.brand);
+        Spinner typeSelect = view.findViewById(R.id.typeSelect);
+        view.findViewById(R.id.saveButton).setOnClickListener(viewObj -> onSave());
 
-    // TODO: Rename method, update argument and hook method into UI event
-    public void onButtonPressed(Uri uri) {
-        if (mListener != null) {
-//            mListener.onFragmentInteraction(uri);
-        }
+        ArrayAdapter<String> typeSpinAdapter = new ArrayAdapter<>(
+                getContext(),
+                android.R.layout.simple_spinner_item,
+                DataUtil.chemistryTypeStrings(resources)
+        );
+        typeSpinAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        typeSelect.setAdapter(typeSpinAdapter);
+
+
+        return view;
     }
 
     @Override
@@ -71,6 +92,30 @@ public class ChemistryEditForm extends Fragment {
     public void onDetach() {
         super.onDetach();
         mListener = null;
+    }
+
+    private synchronized void onSave() {
+        if(validate()) {
+            viewModel.save();
+            if (mListener != null) {
+                mListener.onFormSubmit(viewModel.getChemistry().getValue());
+            }
+        }
+    }
+
+    private void extractExtra() {
+        Bundle extras = getActivity().getIntent().getExtras();
+        if (extras != null) {
+            chemistryId = getActivity().getIntent().getStringExtra(StdExtras.EXTRA_ID);
+        }
+    }
+
+    private boolean validate() {
+        if (StringUtil.isBlank(brandText.getText())) {
+            brandText.setError(getString(R.string.error_empty_field));
+            return false;
+        }
+        return true;
     }
 
     /**
