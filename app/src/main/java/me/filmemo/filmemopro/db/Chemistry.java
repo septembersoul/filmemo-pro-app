@@ -8,12 +8,14 @@ import androidx.room.Entity;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
+import java.io.Serializable;
+
 @Entity(tableName = "chemistry",
         indices = {
                 @Index(name = "brand_type", value = {"brand", "type"}),
 
         })
-public class Chemistry {
+public class Chemistry implements Serializable {
 
     public static final String TYPE_DEVELOPER = "developer";
     public static final String TYPE_FIXER = "fixer";

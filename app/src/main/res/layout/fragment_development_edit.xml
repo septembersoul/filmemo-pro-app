@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:card_view="http://schemas.android.com/tools">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/card_accord_margin_horiz"
+                android:layout_marginTop="@dimen/card_accord_margin_vert"
+                android:layout_marginEnd="@dimen/card_accord_margin_horiz"
+                app:cardCornerRadius="@dimen/card_accord_corner_radius"
+                app:cardElevation="@dimen/card_accord_elevation"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                card_view:cardBackgroundColor="@android:color/white">
+
+                <com.riyagayasen.easyaccordion.AccordionView
+                    android:id="@+id/accord1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="visible"
+                    app:heading="@string/accord_head_development"
+                    app:isAnimated="true"
+                    app:isExpanded="true"
+                    app:isPartitioned="false">
+
+                    <include layout="@layout/development_form"/>
+
+                </com.riyagayasen.easyaccordion.AccordionView>
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/card_accord_margin_horiz"
+                android:layout_marginTop="@dimen/card_accord_margin_vert"
+                android:layout_marginEnd="@dimen/card_accord_margin_horiz"
+                app:cardCornerRadius="@dimen/card_accord_corner_radius"
+                app:cardElevation="@dimen/card_accord_elevation"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card1"
+                card_view:cardBackgroundColor="@android:color/white">
+
+                <com.riyagayasen.easyaccordion.AccordionView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="visible"
+                    app:heading="@string/accord_head_fixing"
+                    app:isAnimated="true"
+                    app:isExpanded="false"
+                    app:isPartitioned="false">
+
+                    <include layout="@layout/development_fixing_form" />
+
+                </com.riyagayasen.easyaccordion.AccordionView>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/card_accord_margin_horiz"
+                android:layout_marginTop="@dimen/card_accord_margin_vert"
+                android:layout_marginEnd="@dimen/card_accord_margin_horiz"
+                app:cardCornerRadius="@dimen/card_accord_corner_radius"
+                app:cardElevation="@dimen/card_accord_elevation"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card2"
+                card_view:cardBackgroundColor="@android:color/white">
+
+                <com.riyagayasen.easyaccordion.AccordionView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="visible"
+                    app:heading="@string/accord_head_wash"
+                    app:isAnimated="true"
+                    app:isExpanded="false"
+                    app:isPartitioned="false">
+
+                    <include layout="@layout/development_wash_form"/>
+
+                </com.riyagayasen.easyaccordion.AccordionView>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/card_accord_margin_horiz"
+                android:layout_marginTop="@dimen/card_accord_margin_vert"
+                android:layout_marginEnd="@dimen/card_accord_margin_horiz"
+                android:layout_marginBottom="@dimen/card_accord_margin_vert"
+                app:cardCornerRadius="@dimen/card_accord_corner_radius"
+                app:cardElevation="@dimen/card_accord_elevation"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card3"
+                card_view:cardBackgroundColor="@android:color/white">
+
+                <com.riyagayasen.easyaccordion.AccordionView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="visible"
+                    app:heading="@string/accord_head_agitation"
+                    app:isAnimated="true"
+                    app:isExpanded="false"
+                    app:isPartitioned="false">
+
+                    <include layout="@layout/development_agitation_form"/>
+
+                </com.riyagayasen.easyaccordion.AccordionView>
+
+            </androidx.cardview.widget.CardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
+
+</layout>

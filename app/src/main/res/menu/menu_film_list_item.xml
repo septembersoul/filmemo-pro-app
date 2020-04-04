@@ -6,5 +6,6 @@
     <item android:title="@string/menu_remove" android:id="@+id/remove"/>
     <item android:title="@string/menu_view_frames" android:id="@+id/viewFrames"/>
     <item android:title="@string/menu_edit_frames" android:id="@+id/editFrames"/>
+    <item android:title="@string/menu_development" android:id="@+id/editDevelopment"/>
 
 </menu>

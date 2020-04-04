@@ -90,7 +90,7 @@ public class ShutterLongDialogFragment extends AbstractShutterPickerDialogFragme
             listener = (ShutterLongDialogListener) context;
         } catch (ClassCastException e) {
             throw new ClassCastException(getActivity().toString()
-                    + " must implement ShutterShortDialogListener");
+                    + " must implement ShutterLongDialogListener");
         }
     }
 

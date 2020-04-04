@@ -76,9 +76,11 @@ public class FrameEditForm extends FragmentWithDatePicker
         FragmentFrameEditFormBinding binding = DataBindingUtil.inflate(
                 inflater, R.layout.fragment_frame_edit_form, container, false
         );
-        binding.setModel(viewModel);
         // Required to updateCurrentFilm UI with LiveData
         binding.setLifecycleOwner(getActivity());
+        // Set model only when object is loaded.
+        // Otherwise spinner selection is not properly populated.
+        viewModel.getLiveFrame().observe(getViewLifecycleOwner(), object -> binding.setModel(viewModel));
 
         root = binding.getRoot();
         shutterSpeed = root.findViewById(R.id.textShutter);

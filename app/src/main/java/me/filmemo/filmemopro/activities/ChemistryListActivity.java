@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.activities.fragments.ChemistryViewFragment;
 import me.filmemo.filmemopro.db.Chemistry;
 import me.filmemo.filmemopro.model.ChemistryListViewModel;
 import me.filmemo.filmemopro.view.ChemistryListRecyclerAdapter;
@@ -101,11 +102,8 @@ public class ChemistryListActivity extends AbstractTogglePlaceholderActivity imp
     }
 
     private void openChemistry(Chemistry item) {
-        Intent intent = new Intent(ChemistryListActivity.this, CameraViewActivity.class);
-        intent.putExtra(StdExtras.EXTRA_ID, item.getId());
-        if (intent.resolveActivity(getPackageManager()) != null) {
-            startActivity(intent);
-        }
+        ChemistryViewFragment newFragment = ChemistryViewFragment.newInstance(item);
+        newFragment.show(getSupportFragmentManager(), "chemistryView");
     }
 
     private void editChemistry(Chemistry item) {

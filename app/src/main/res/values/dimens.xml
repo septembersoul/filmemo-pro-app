@@ -9,8 +9,15 @@
 
     <dimen name="icon_large">40dp</dimen>
 
+    <dimen name="dialog_manual_height">400dp</dimen>
+
     <dimen name="card_list_margin_horiz">-3dp</dimen>
     <dimen name="card_list_margin_vert">3dp</dimen>
+
+    <dimen name="card_accord_margin_horiz">8dp</dimen>
+    <dimen name="card_accord_margin_vert">16dp</dimen>
+    <dimen name="card_accord_corner_radius">6dp</dimen>
+    <dimen name="card_accord_elevation">2dp</dimen>
 
     <dimen name="txt_xsmall">12sp</dimen>
     <dimen name="txt_small">14sp</dimen>

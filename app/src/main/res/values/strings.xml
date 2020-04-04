@@ -22,7 +22,22 @@
     <string name="label_focus">Focal Length:</string>
     <string name="label_aperture">Aperture:</string>
     <string name="label_shutter">Shutter Speed:</string>
-    <string name="label_model">Model</string>
+    <string name="label_model">Model:</string>
+    <string name="label_date">Date:</string>
+    <string name="label_developer">Developer:</string>
+    <string name="label_dilution">Dilution:</string>
+    <string name="label_bath">Stop Bath:</string>
+    <string name="label_fixer">Fixer:</string>
+    <string name="label_time">Time:</string>
+    <string name="label_time_a">Time A:</string>
+    <string name="label_time_b">Time B:</string>
+    <string name="label_temperature">Temperature:</string>
+    <string name="label_final_wash">Final Wash:</string>
+    <string name="label_fix_removal">Fix Removal:</string>
+    <string name="label_rinse_aid">Rinse Aid:</string>
+    <string name="label_start">Start:</string>
+    <string name="label_further">Further:</string>
+    <string name="label_repeat">Repeat:</string>
     <string name="edit_camera">Edit Camera</string>
     <string name="edit_filter">Edit Filter</string>
     <string name="edit_lens">Edit Lens</string>
@@ -63,6 +78,7 @@
     <string name="title_activity_about_app">About App</string>
     <string name="title_activity_edit_chemistry">Chemistry</string>
     <string name="title_activity_chemistry_list">Chemistry</string>
+    <string name="title_activity_edit_development">Development Info</string>
     <string name="title_activity_settings">Settings</string>
     <string name="title_activity_backup">Backup</string>
     <string name="unkown">unknown</string>
@@ -78,6 +94,7 @@
     <string name="select">Select</string>
     <string name="h_m_s">H:M:S</string>
     <string name="h__m__s">H : M : S</string>
+    <string name="m__s">MIN : SEC</string>
     <string name="s_1_s">1/S</string>
     <string name="bp_service_start_message">Backup is in progress</string>
     <string name="label_storage_type">File storage</string>
@@ -105,7 +122,6 @@
     <string name="not_now">Not Now</string>
     <string name="rate_message">Awesome? Awful? Reate our app.</string>
     <string name="hint_film_title">Title (location, model name etc.)</string>
-    <string name="label_date">Date:</string>
     <string name="error_date_format">Date format: YYYY-MM-DD HH:MM</string>
     <string name="menu_send">Send</string>
     <string name="dlg_title_send_file">Send File</string>
@@ -115,5 +131,10 @@
     <string name="type_fixer">Fixer</string>
     <string name="type_developer">Developer</string>
     <string name="type_stop_bath">Stop Bath</string>
-
+    <string name="close">Close</string>
+    <string name="menu_development">Development</string>
+    <string name="accord_head_development">Development</string>
+    <string name="accord_head_fixing">Stop Bath / Fixing</string>
+    <string name="accord_head_wash">Final Wash</string>
+    <string name="accord_head_agitation">Agitation Scheme</string>
 </resources>

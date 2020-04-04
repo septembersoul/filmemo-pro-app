@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideCenter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <TextView
+        android:id="@+id/labelBath"
+        style="@style/FormLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:text="@string/label_bath"
+        app:layout_constraintEnd_toStartOf="@+id/guideCenter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Spinner
+        android:id="@+id/spinnerBath"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintEnd_toStartOf="@+id/guideCenter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/labelBath" />
+
+    <EditText
+        android:id="@+id/bathTimeText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:ems="10"
+        android:hint="@string/label_time"
+        android:inputType="time"
+        android:text=""
+        app:layout_constraintEnd_toStartOf="@+id/timePickerButton"
+        app:layout_constraintStart_toStartOf="@+id/guideCenter"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
+        android:id="@+id/timePickerButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:text=""
+        app:layout_constraintBottom_toBottomOf="@+id/bathTimeText"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/bathTimeText"
+        app:srcCompat="@drawable/ic_timer_24dp" />
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/underStopBath"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="spinnerBath,labelBath,bathTimeText,timePickerButton"
+        tools:layout_editor_absoluteY="731dp" />
+
+    <TextView
+        android:id="@+id/labelFixer"
+        style="@style/FormLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:text="@string/label_fixer"
+        app:layout_constraintEnd_toStartOf="@+id/guideCenter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/underStopBath" />
+
+    <Spinner
+        android:id="@+id/spinnerFixer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintEnd_toStartOf="@+id/guideCenter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/labelFixer" />
+
+    <EditText
+        android:id="@+id/fixTimeAText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:ems="10"
+        android:hint="@string/label_time_a"
+        android:inputType="time"
+        android:text=""
+        app:layout_constraintEnd_toStartOf="@+id/fixTimeAPickerButton"
+        app:layout_constraintStart_toStartOf="@+id/guideCenter"
+        app:layout_constraintTop_toTopOf="@+id/underStopBath" />
+
+    <ImageButton
+        android:id="@+id/fixTimeAPickerButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:text=""
+        app:layout_constraintBottom_toBottomOf="@+id/fixTimeAText"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/fixTimeAText"
+        app:srcCompat="@drawable/ic_timer_24dp" />
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/underFixer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="fixTimeAPickerButton,fixTimeAText"
+        tools:layout_editor_absoluteY="731dp" />
+
+    <EditText
+        android:id="@+id/fixTimeBText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:ems="10"
+        android:hint="@string/label_time_b"
+        android:inputType="time"
+        android:text=""
+        app:layout_constraintEnd_toStartOf="@+id/fixTimeAPickerButton"
+        app:layout_constraintStart_toStartOf="@+id/guideCenter"
+        app:layout_constraintTop_toTopOf="@+id/underFixer" />
+
+    <ImageButton
+        android:id="@+id/fixTimeBPickerButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:text=""
+        app:layout_constraintBottom_toBottomOf="@+id/fixTimeBText"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/fixTimeBText"
+        app:srcCompat="@drawable/ic_timer_24dp" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -108,4 +108,26 @@
     <string name="type_fixer">Фиксаж</string>
     <string name="type_developer">Проявитель</string>
     <string name="type_stop_bath">Стоп-ванна</string>
+    <string name="close">Закрыть</string>
+    <string name="menu_development">Проявка</string>
+    <string name="title_activity_edit_development">Данные проявки</string>
+    <string name="accord_head_development">Проявка</string>
+    <string name="accord_head_fixing">Стоп-ванна / Фиксирование</string>
+    <string name="accord_head_wash">Финальная промывка</string>
+    <string name="accord_head_agitation">Схема агитации</string>
+    <string name="label_developer">Проявитель:</string>
+    <string name="label_dilution">Разведение:</string>
+    <string name="label_time">Время:</string>
+    <string name="label_temperature">Температура:</string>
+    <string name="label_bath">Стоп-ванна:</string>
+    <string name="label_fixer">Фиксаж:</string>
+    <string name="label_time_a">Время А:</string>
+    <string name="label_time_b">Время Б:</string>
+    <string name="label_final_wash">Финальная прмывка:</string>
+    <string name="label_fix_removal">Удаление фиксажа:</string>
+    <string name="label_rinse_aid">Ополаскиватель:</string>
+    <string name="label_start">Сначала:</string>
+    <string name="label_further">Далее:</string>
+    <string name="label_repeat">Повтор:</string>
+    <string name="m__s">МИН : СЕК</string>
 </resources>

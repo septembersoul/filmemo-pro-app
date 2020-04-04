@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideCenter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="20dp"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <EditText
+        android:id="@+id/startTimeText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:ems="10"
+        android:hint="@string/label_time"
+        android:inputType="time"
+        android:text=""
+        app:layout_constraintEnd_toStartOf="@+id/startTimeButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/labelStart" />
+
+    <ImageButton
+        android:id="@+id/startTimeButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="8dp"
+        android:text=""
+        app:layout_constraintBottom_toBottomOf="@+id/startTimeText"
+        app:layout_constraintEnd_toStartOf="@+id/guideCenter"
+        app:layout_constraintTop_toTopOf="@+id/startTimeText"
+        app:srcCompat="@drawable/ic_timer_24dp" />
+
+    <EditText
+        android:id="@+id/furtherTimeText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:ems="10"
+        android:hint="@string/label_time"
+        android:inputType="time"
+        android:text=""
+        app:layout_constraintEnd_toStartOf="@+id/furtherTimeButton"
+        app:layout_constraintStart_toStartOf="@+id/guideCenter"
+        app:layout_constraintTop_toBottomOf="@+id/labelFurther" />
+
+    <ImageButton
+        android:id="@+id/furtherTimeButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:text=""
+        app:layout_constraintBottom_toBottomOf="@+id/bathTimeText"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/furtherTimeText"
+        app:srcCompat="@drawable/ic_timer_24dp" />
+
+    <TextView
+        android:id="@+id/labelStart"
+        style="@style/FormLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:text="@string/label_fix_removal"
+        app:layout_constraintEnd_toStartOf="@+id/guideCenter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/labelFurther"
+        style="@style/FormLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/label_final_wash"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/guideCenter"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/barrierLevel1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="labelStart,startTimeButton,labelFurther,furtherTimeButton,startTimeText,furtherTimeText"
+        tools:layout_editor_absoluteY="731dp" />
+
+    <TextView
+        android:id="@+id/labelRepeat"
+        style="@style/FormLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:text="@string/label_rinse_aid"
+        app:layout_constraintEnd_toStartOf="@+id/guideCenter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/barrierLevel1" />
+
+    <EditText
+        android:id="@+id/repeatTimeText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:ems="10"
+        android:hint="@string/label_time"
+        android:inputType="time"
+        android:text=""
+        app:layout_constraintEnd_toStartOf="@+id/repeatTimeButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/labelRepeat" />
+
+    <ImageButton
+        android:id="@+id/repeatTimeButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="8dp"
+        android:text=""
+        app:layout_constraintBottom_toBottomOf="@+id/repeatTimeText"
+        app:layout_constraintEnd_toEndOf="@id/guideCenter"
+        app:layout_constraintTop_toTopOf="@+id/repeatTimeText"
+        app:srcCompat="@drawable/ic_timer_24dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
