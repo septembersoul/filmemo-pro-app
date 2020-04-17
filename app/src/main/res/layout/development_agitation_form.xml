@@ -57,7 +57,7 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:text=""
-        app:layout_constraintBottom_toBottomOf="@+id/bathTimeText"
+        app:layout_constraintBottom_toBottomOf="@+id/stopBathTimeText"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/furtherTimeText"
         app:srcCompat="@drawable/ic_timer_24dp" />

@@ -36,7 +36,7 @@
         app:layout_constraintTop_toBottomOf="@+id/labelBath" />
 
     <EditText
-        android:id="@+id/bathTimeText"
+        android:id="@+id/stopBathTimeText"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
@@ -46,18 +46,18 @@
         android:hint="@string/label_time"
         android:inputType="time"
         android:text=""
-        app:layout_constraintEnd_toStartOf="@+id/timePickerButton"
+        app:layout_constraintEnd_toStartOf="@+id/stopTimePickerButton"
         app:layout_constraintStart_toStartOf="@+id/guideCenter"
         app:layout_constraintTop_toTopOf="parent" />
 
     <ImageButton
-        android:id="@+id/timePickerButton"
+        android:id="@+id/stopTimePickerButton"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:text=""
-        app:layout_constraintBottom_toBottomOf="@+id/bathTimeText"
+        app:layout_constraintBottom_toBottomOf="@+id/stopBathTimeText"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/bathTimeText"
+        app:layout_constraintTop_toTopOf="@+id/stopBathTimeText"
         app:srcCompat="@drawable/ic_timer_24dp" />
 
     <androidx.constraintlayout.widget.Barrier
@@ -65,7 +65,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:barrierDirection="bottom"
-        app:constraint_referenced_ids="spinnerBath,labelBath,bathTimeText,timePickerButton"
+        app:constraint_referenced_ids="spinnerBath,labelBath,stopBathTimeText,stopTimePickerButton"
         tools:layout_editor_absoluteY="731dp" />
 
     <TextView
@@ -120,7 +120,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:barrierDirection="bottom"
-        app:constraint_referenced_ids="fixTimeAPickerButton,fixTimeAText"
+        app:constraint_referenced_ids="fixTimeAPickerButton,fixTimeAText,spinnerFixer"
         tools:layout_editor_absoluteY="731dp" />
 
     <EditText

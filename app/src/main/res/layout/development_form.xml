@@ -130,14 +130,14 @@
         android:layout_marginEnd="8dp"
         android:ems="10"
         android:hint="@string/label_time"
-        android:inputType="datetime"
+        android:inputType="time"
         android:text=""
-        app:layout_constraintEnd_toStartOf="@+id/timePickerButton"
+        app:layout_constraintEnd_toStartOf="@+id/develTimePickerButton"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/underIso" />
 
     <ImageButton
-        android:id="@+id/timePickerButton"
+        android:id="@+id/develTimePickerButton"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:layout_marginEnd="8dp"
@@ -156,7 +156,7 @@
         android:layout_marginEnd="8dp"
         android:ems="10"
         android:hint="@string/label_temperature"
-        android:inputType="datetime"
+        android:inputType="numberDecimal"
         android:text=""
         app:layout_constraintEnd_toStartOf="@+id/temperaturePickerButton"
         app:layout_constraintStart_toStartOf="@+id/guideCenter"
@@ -177,7 +177,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:barrierDirection="bottom"
-        app:constraint_referenced_ids="develTimeText,timePickerButton,temperaturePickerButton,temperatureText"
+        app:constraint_referenced_ids="develTimeText,develTimePickerButton,temperaturePickerButton,temperatureText"
         tools:layout_editor_absoluteY="246dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

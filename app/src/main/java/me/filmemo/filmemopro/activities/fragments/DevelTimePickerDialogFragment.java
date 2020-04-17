@@ -23,11 +23,13 @@ import me.filmemo.filmemopro.util.StringUtil;
 
 public class DevelTimePickerDialogFragment extends DialogFragment {
 
-    static String ARG_TIME = "time";
+    private static String ARG_TIME = "time";
+    private static String ARG_BUTTON = "buttonId";
     private static final String TIME_DELIMITER = ":";
 
     private NumberPicker minutePicker;
     private NumberPicker secondPicker;
+    private int buttonId = -1;
     private DevelTimePickerDialogListener listener;
 
     private final List<String> timeValues = new ArrayList<>();
@@ -38,21 +40,19 @@ public class DevelTimePickerDialogFragment extends DialogFragment {
      * Each method passes the DialogFragment in case the host needs to query it.
      */
     public interface DevelTimePickerDialogListener {
-        void onTimeSelected(String value);
+        void onTimeSelected(String time, int buttonId);
     }
 
-    static Bundle createArgs(String selectedTime) {
-        if(!StringUtil.isBlank(selectedTime)) {
-            Bundle args = new Bundle();
-            args.putString(ARG_TIME, selectedTime);
-            return args;
-        }
-        return null;
+    static Bundle createArgs(String selectedTime, int buttonId) {
+        Bundle args = new Bundle();
+        args.putString(ARG_TIME, selectedTime);
+        args.putInt(ARG_BUTTON, buttonId);
+        return args;
     }
 
-    public static DevelTimePickerDialogFragment getInstance(String selectedTime) {
+    public static DevelTimePickerDialogFragment getInstance(String selectedTime, int buttonId) {
         DevelTimePickerDialogFragment instance = new DevelTimePickerDialogFragment();
-        instance.setArguments(createArgs(selectedTime));
+        instance.setArguments(createArgs(selectedTime, buttonId));
         return instance;
     }
 
@@ -80,7 +80,7 @@ public class DevelTimePickerDialogFragment extends DialogFragment {
 
 //        final DevelTimePickerDialogFragment tthis = this;
         builder.setView(view)
-                .setPositiveButton(R.string.select, (dialog, id) -> listener.onTimeSelected(selectedTime()))
+                .setPositiveButton(R.string.select, (dialog, id) -> listener.onTimeSelected(selectedTime(), buttonId))
                 .setNegativeButton(android.R.string.cancel, (dialog, id) -> dismiss());
         return builder.create();
     }
@@ -104,7 +104,7 @@ public class DevelTimePickerDialogFragment extends DialogFragment {
     public String selectedTime() {
         String time = "";
         int minutesIndex = minutePicker.getValue();
-        if(!StringUtil.isBlank(time) || minutesIndex > 0) {
+        if(!StringUtil.isBlank(time) || minutesIndex > -1) {
             time += timeValues.get(minutesIndex) + TIME_DELIMITER;
         }
         time += timeValues.get(secondPicker.getValue());
@@ -125,6 +125,7 @@ public class DevelTimePickerDialogFragment extends DialogFragment {
         if(bundle != null) {
             String selectedValue = bundle.getString(ARG_TIME);
             setTime(selectedValue);
+            buttonId = bundle.getInt(ARG_BUTTON);
         }
     }
 
