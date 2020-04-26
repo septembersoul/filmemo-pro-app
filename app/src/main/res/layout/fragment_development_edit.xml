@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:card_view="http://schemas.android.com/tools">
+    xmlns:card_view="http://schemas.android.com/tools"
+    xmlns:bind="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable name="model" type="me.filmemo.filmemopro.model.DevelopmentEditViewModel"/>
+<!--        <import type="me.filmemo.filmemopro.model.StdDateTimestampConverter" />-->
+    </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -35,19 +41,10 @@
                     app:layout_constraintTop_toTopOf="parent"
                     card_view:cardBackgroundColor="@android:color/white">
 
-                    <com.riyagayasen.easyaccordion.AccordionView
-                        android:id="@+id/accord1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:visibility="visible"
-                        app:heading="@string/accord_head_development"
-                        app:isAnimated="true"
-                        app:isExpanded="true"
-                        app:isPartitioned="false">
+                    <include
+                        layout="@layout/development_form"
+                        bind:model="@{model}" />
 
-                        <include layout="@layout/development_form" />
-
-                    </com.riyagayasen.easyaccordion.AccordionView>
                 </androidx.cardview.widget.CardView>
 
                 <androidx.cardview.widget.CardView
@@ -64,18 +61,7 @@
                     app:layout_constraintTop_toBottomOf="@id/card1"
                     card_view:cardBackgroundColor="@android:color/white">
 
-                    <com.riyagayasen.easyaccordion.AccordionView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:visibility="visible"
-                        app:heading="@string/accord_head_fixing"
-                        app:isAnimated="true"
-                        app:isExpanded="false"
-                        app:isPartitioned="false">
-
-                        <include layout="@layout/development_fixing_form" />
-
-                    </com.riyagayasen.easyaccordion.AccordionView>
+                        <include layout="@layout/development_fixing_form" bind:model="@{model}" />
 
                 </androidx.cardview.widget.CardView>
 
@@ -93,18 +79,7 @@
                     app:layout_constraintTop_toBottomOf="@id/card2"
                     card_view:cardBackgroundColor="@android:color/white">
 
-                    <com.riyagayasen.easyaccordion.AccordionView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:visibility="visible"
-                        app:heading="@string/accord_head_wash"
-                        app:isAnimated="true"
-                        app:isExpanded="false"
-                        app:isPartitioned="false">
-
-                        <include layout="@layout/development_wash_form" />
-
-                    </com.riyagayasen.easyaccordion.AccordionView>
+                        <include layout="@layout/development_wash_form" bind:model="@{model}" />
 
                 </androidx.cardview.widget.CardView>
 
@@ -124,18 +99,7 @@
                     app:layout_constraintTop_toBottomOf="@id/card3"
                     card_view:cardBackgroundColor="@android:color/white">
 
-                    <com.riyagayasen.easyaccordion.AccordionView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:visibility="visible"
-                        app:heading="@string/accord_head_agitation"
-                        app:isAnimated="true"
-                        app:isExpanded="false"
-                        app:isPartitioned="false">
-
-                        <include layout="@layout/development_agitation_form" />
-
-                    </com.riyagayasen.easyaccordion.AccordionView>
+                        <include layout="@layout/development_agitation_form" bind:model="@{model}" />
 
                 </androidx.cardview.widget.CardView>
 

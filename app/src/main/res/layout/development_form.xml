@@ -1,183 +1,198 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <data>
+        <variable
+            name="model"
+            type="me.filmemo.filmemopro.model.DevelopmentEditViewModel" />
 
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideCenter"
-        android:layout_width="wrap_content"
+        <import type="me.filmemo.filmemopro.model.StdDateTimestampConverter" />
+    </data>
+
+    <com.riyagayasen.easyaccordion.AccordionView
+        android:id="@+id/accord1"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.5" />
+        android:visibility="visible"
+        app:heading="@string/accord_head_development"
+        app:isAnimated="true"
+        app:isExpanded="true"
+        app:isPartitioned="false">
 
-    <EditText
-        android:id="@+id/dateTimeText"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="8dp"
-        android:ems="10"
-        android:hint="@string/label_date"
-        android:inputType="datetime"
-        android:text="@={StdDateTimestampConverter.toString(dateTimeText, model.liveFilm.created, model.liveFilm.timeZoneId, model.liveFilm.created)}"
-        app:layout_constraintEnd_toStartOf="@+id/datePickerButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <ImageButton
-        android:id="@+id/datePickerButton"
-        android:layout_width="65dp"
-        android:layout_height="48dp"
-        android:text=""
-        app:layout_constraintBottom_toBottomOf="@+id/dateTimeText"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/dateTimeText"
-        app:srcCompat="@drawable/ic_calendar1_24dp" />
+        <androidx.constraintlayout.widget.ConstraintLayout xmlns:tools="http://schemas.android.com/tools"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
 
-    <TextView
-        android:id="@+id/labelDevel"
-        style="@style/FormLabel"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:text="@string/label_developer"
-        app:layout_constraintEnd_toStartOf="@+id/guideCenter"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/dateTimeText" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideCenter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.5" />
 
-    <Spinner
-        android:id="@+id/spinnerDevel"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        app:layout_constraintEnd_toStartOf="@+id/guideCenter"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/labelDevel" />
+            <EditText
+                android:id="@+id/dateTimeText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="8dp"
+                android:ems="10"
+                android:hint="@string/label_date"
+                android:inputType="datetime"
+                android:text="@={StdDateTimestampConverter.toString(dateTimeText, model.liveDevelopmentInfo.created, model.liveDevelopmentInfo.timeZoneId, model.liveDevelopmentInfo.created)}"
+                app:layout_constraintEnd_toStartOf="@+id/datePickerButton"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/labelDilution"
-        style="@style/FormLabel"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        android:text="@string/label_dilution"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="@+id/guideCenter"
-        app:layout_constraintTop_toBottomOf="@+id/dateTimeText" />
+            <ImageButton
+                android:id="@+id/datePickerButton"
+                android:layout_width="65dp"
+                android:layout_height="48dp"
+                android:text=""
+                app:layout_constraintBottom_toBottomOf="@+id/dateTimeText"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/dateTimeText"
+                app:srcCompat="@drawable/ic_calendar1_24dp" />
 
-    <Spinner
-        android:id="@+id/spinnerDilution"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="@+id/guideCenter"
-        app:layout_constraintTop_toBottomOf="@+id/labelDilution" />
 
-    <androidx.constraintlayout.widget.Barrier
-        android:id="@+id/underDeveloper"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:barrierDirection="bottom"
-        app:constraint_referenced_ids="spinnerDevel,labelDilution,spinnerDilution,labelDevel"
-        tools:layout_editor_absoluteY="122dp" />
+            <TextView
+                android:id="@+id/labelDevel"
+                style="@style/FormLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
+                android:text="@string/label_developer"
+                app:layout_constraintEnd_toStartOf="@+id/guideCenter"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/dateTimeText" />
 
-    <TextView
-        android:id="@+id/labelIso"
-        style="@style/FormLabel"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:text="@string/label_iso"
-        app:layout_constraintEnd_toEndOf="@+id/guideCenter"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/underDeveloper" />
+            <Spinner
+                android:id="@+id/spinnerDevel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
+                app:layout_constraintEnd_toStartOf="@+id/guideCenter"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/labelDevel" />
 
-    <Spinner
-        android:id="@+id/spinnerIso"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        app:layout_constraintEnd_toEndOf="@+id/guideCenter"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/labelIso" />
+            <TextView
+                android:id="@+id/labelDilution"
+                style="@style/FormLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/label_dilution"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideCenter"
+                app:layout_constraintTop_toBottomOf="@+id/dateTimeText" />
 
-    <androidx.constraintlayout.widget.Barrier
-        android:id="@+id/underIso"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:barrierDirection="bottom"
-        app:constraint_referenced_ids="labelIso,spinnerIso"
-        tools:layout_editor_absoluteY="184dp" />
+            <Spinner
+                android:id="@+id/spinnerDilution"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideCenter"
+                app:layout_constraintTop_toBottomOf="@+id/labelDilution" />
 
-    <EditText
-        android:id="@+id/develTimeText"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:ems="10"
-        android:hint="@string/label_time"
-        android:inputType="time"
-        android:text=""
-        app:layout_constraintEnd_toStartOf="@+id/develTimePickerButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/underIso" />
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/underDeveloper"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="spinnerDevel,labelDilution,spinnerDilution,labelDevel"
+                tools:layout_editor_absoluteY="122dp" />
 
-    <ImageButton
-        android:id="@+id/develTimePickerButton"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginEnd="8dp"
-        android:text=""
-        app:layout_constraintBottom_toBottomOf="@+id/develTimeText"
-        app:layout_constraintEnd_toStartOf="@+id/guideCenter"
-        app:layout_constraintTop_toTopOf="@+id/develTimeText"
-        app:srcCompat="@drawable/ic_timer_24dp" />
+            <EditText
+                android:id="@+id/isoText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="8dp"
+                android:ems="10"
+                android:hint="@string/label_iso"
+                android:inputType="numberDecimal"
+                android:text="@={model.liveDevelopmentInfo.iso}"
+                app:layout_constraintEnd_toStartOf="@+id/guideCenter"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/underDeveloper" />
 
-    <EditText
-        android:id="@+id/temperatureText"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:ems="10"
-        android:hint="@string/label_temperature"
-        android:inputType="numberDecimal"
-        android:text=""
-        app:layout_constraintEnd_toStartOf="@+id/temperaturePickerButton"
-        app:layout_constraintStart_toStartOf="@+id/guideCenter"
-        app:layout_constraintTop_toBottomOf="@id/underIso" />
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/underIso"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="isoText"
+                tools:layout_editor_absoluteY="184dp" />
 
-    <ImageButton
-        android:id="@+id/temperaturePickerButton"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:text=""
-        app:layout_constraintBottom_toBottomOf="@+id/temperatureText"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/temperatureText"
-        app:srcCompat="@drawable/ic_timer_24dp" />
+            <EditText
+                android:id="@+id/develTimeText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
+                android:ems="10"
+                android:hint="@string/label_time"
+                android:inputType="time"
+                android:text="@={model.liveDevelopmentInfo.develTime}"
+                app:layout_constraintEnd_toStartOf="@+id/develTimePickerButton"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/underIso" />
 
-    <androidx.constraintlayout.widget.Barrier
-        android:id="@+id/underTime"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:barrierDirection="bottom"
-        app:constraint_referenced_ids="develTimeText,develTimePickerButton,temperaturePickerButton,temperatureText"
-        tools:layout_editor_absoluteY="246dp" />
+            <ImageButton
+                android:id="@+id/develTimePickerButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="8dp"
+                android:text=""
+                app:layout_constraintBottom_toBottomOf="@+id/develTimeText"
+                app:layout_constraintEnd_toStartOf="@+id/guideCenter"
+                app:layout_constraintTop_toTopOf="@+id/develTimeText"
+                app:srcCompat="@drawable/ic_timer_24dp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+            <EditText
+                android:id="@+id/temperatureText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
+                android:ems="10"
+                android:hint="@string/label_temperature"
+                android:inputType="numberDecimal"
+                android:text="@={model.liveDevelopmentInfo.develTemp}"
+                app:layout_constraintEnd_toStartOf="@+id/temperaturePickerButton"
+                app:layout_constraintStart_toStartOf="@+id/guideCenter"
+                app:layout_constraintTop_toBottomOf="@id/underIso" />
+
+            <ImageButton
+                android:id="@+id/temperaturePickerButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:text=""
+                app:layout_constraintBottom_toBottomOf="@+id/temperatureText"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/temperatureText"
+                app:srcCompat="@drawable/ic_timer_24dp" />
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/underTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="develTimeText,develTimePickerButton,temperaturePickerButton,temperatureText"
+                tools:layout_editor_absoluteY="246dp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.riyagayasen.easyaccordion.AccordionView>
+
+</layout>

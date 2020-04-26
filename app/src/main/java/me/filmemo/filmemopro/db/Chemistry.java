@@ -5,17 +5,20 @@ package me.filmemo.filmemopro.db;
 
 import androidx.annotation.NonNull;
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
 import java.io.Serializable;
+
+import me.filmemo.filmemopro.HasTitle;
 
 @Entity(tableName = "chemistry",
         indices = {
                 @Index(name = "brand_type", value = {"brand", "type"}),
 
         })
-public class Chemistry implements Serializable {
+public class Chemistry implements Serializable, HasTitle {
 
     public static final String TYPE_DEVELOPER = "developer";
     public static final String TYPE_FIXER = "fixer";
@@ -71,5 +74,11 @@ public class Chemistry implements Serializable {
 
     public void setNotes(String notes) {
         this.notes = notes;
+    }
+
+    @Ignore
+    @Override
+    public String getTitle() {
+        return brand;
     }
 }

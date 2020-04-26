@@ -7,14 +7,25 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.Spinner;
 
 import androidx.annotation.Nullable;
+import androidx.databinding.DataBindingUtil;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.activities.EditDevelopmentActivity;
 import me.filmemo.filmemopro.activities.StdExtras;
+import me.filmemo.filmemopro.databinding.FragmentDevelopmentEditBinding;
 import me.filmemo.filmemopro.db.DevelopmentInfo;
+import me.filmemo.filmemopro.model.DevelopmentEditViewModel;
+import me.filmemo.filmemopro.util.DataUtil;
 
 /**
  * Edit form for film development information.<br/>
@@ -39,7 +50,16 @@ public class DevelopmentEditFragment extends Fragment implements DevelTimePicker
     }
 
     private OnFormSubmitListener mListener;
-    private String entryId;
+
+    private DevelopmentEditViewModel viewModel;
+
+    private String filmId;
+    private String defaultIso;
+
+    private Spinner developerSpinner;
+    private Spinner fixerSpinner;
+    private Spinner stopBathSpinner;
+    private Spinner dilutionSpinner;
 
     private EditText develTimeText;
     private EditText temperatureText;
@@ -63,12 +83,30 @@ public class DevelopmentEditFragment extends Fragment implements DevelTimePicker
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         extractExtra();
+
+        viewModel = new ViewModelProvider(this).get(DevelopmentEditViewModel.class);
+        viewModel.init(filmId, defaultIso);
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_development_edit, container, false);
+                             Bundle savedInstanceState)
+    {
+        FragmentDevelopmentEditBinding binding = DataBindingUtil
+                .inflate(inflater, R.layout.fragment_development_edit, container, false);
+        binding.setLifecycleOwner(getActivity());
+        // Set model only when film is loaded.
+        // Otherwise spinner selection is not properly populated.
+//        viewModel.getLiveFilm().observe(getViewLifecycleOwner(), filmRoll -> binding.setModel(viewModel));
+        binding.setModel(viewModel);
+        View view = binding.getRoot();
+
+//        View view = inflater.inflate(R.layout.fragment_development_edit, null);
+
+        developerSpinner = view.findViewById(R.id.spinnerDevel);
+        fixerSpinner = view.findViewById(R.id.spinnerFixer);
+        stopBathSpinner = view.findViewById(R.id.spinnerBath);
+        dilutionSpinner = view.findViewById(R.id.spinnerDilution);
 
         develTimeText = view.findViewById(R.id.develTimeText);
         temperatureText = view.findViewById(R.id.temperatureText);
@@ -85,6 +123,50 @@ public class DevelopmentEditFragment extends Fragment implements DevelTimePicker
         agitationFurtherTimeText = view.findViewById(R.id.furtherTimeText);
         agitationRepeatTimeText = view.findViewById(R.id.repeatTimeText);
 
+//        ArrayAdapter<CharSequence> isoAdapter = ArrayAdapter.createFromResource(getContext(),
+//                R.array.iso, android.R.layout.simple_spinner_item);
+//        isoAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+//        isoSpinner.setAdapter(isoAdapter);
+
+
+        ArrayAdapter<String> dilutionAdapter = new ArrayAdapter<>(getContext(),
+                android.R.layout.simple_spinner_item, createDilutionList());
+        dilutionAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        dilutionSpinner.setAdapter(dilutionAdapter);
+
+        viewModel.getDeveloperList().observe(getViewLifecycleOwner(), list -> {
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                    getContext(),
+                    android.R.layout.simple_spinner_item,
+                    DataUtil.collectTitles(list)
+            );
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            developerSpinner.setAdapter(adapter);
+            //todo !!!!!!!!!!!!!
+//            developerSpinner.setSelection(viewModel.getCameraSelection());
+        });
+        viewModel.getFixerList().observe(getViewLifecycleOwner(), list -> {
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                    getContext(),
+                    android.R.layout.simple_spinner_item,
+                    DataUtil.collectTitles(list)
+            );
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            fixerSpinner.setAdapter(adapter);
+            //todo !!!!!!!!!!!!!
+//            fixerSpinner.setSelection(viewModel.getCameraSelection());
+        });
+        viewModel.getStopBathList().observe(getViewLifecycleOwner(), list -> {
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                    getContext(),
+                    android.R.layout.simple_spinner_item,
+                    DataUtil.collectTitles(list)
+            );
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            stopBathSpinner.setAdapter(adapter);
+            //todo !!!!!!!!!!!!!
+//            stopBathSpinner.setSelection(viewModel.getCameraSelection());
+        });
 
         view.findViewById(R.id.develTimePickerButton).setOnClickListener(v -> {
             DevelTimePickerDialogFragment newFragment =
@@ -192,8 +274,18 @@ public class DevelopmentEditFragment extends Fragment implements DevelTimePicker
     private void extractExtra() {
         Bundle extras = getActivity().getIntent().getExtras();
         if (extras != null) {
-            entryId = getActivity().getIntent().getStringExtra(StdExtras.EXTRA_ID);
+            filmId = getActivity().getIntent().getStringExtra(StdExtras.EXTRA_ID);
+            defaultIso = getActivity().getIntent().getStringExtra(EditDevelopmentActivity.EXTRA_DEFAULT_ISO);
         }
+    }
+
+    private List<String> createDilutionList() {
+        List<String> list = new ArrayList<>();
+        list.add("stock");
+        for (int i=1; i<=100; i++) {
+            list.add("1 + "+i);
+        }
+        return list;
     }
 
 }

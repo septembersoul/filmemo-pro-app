@@ -35,7 +35,7 @@ public class DevelopmentInfo {
     /**
      * ISO used for development
      */
-    private int iso;
+    private String iso;
     /**
      * Developer brand
      */
@@ -52,7 +52,7 @@ public class DevelopmentInfo {
     /**
      * Development temperature
      */
-    private float develTemp;
+    private String develTemp;
     /**
      * Stop bath brand
      */
@@ -68,7 +68,11 @@ public class DevelopmentInfo {
     /**
      * Fixing time
      */
-    private String fixTime = "";
+    private String fixTimeA = "";
+    /**
+     * Fixing time
+     */
+    private String fixTimeB = "";
     /**
      * Time spent in hypo-clearer
      */
@@ -126,11 +130,11 @@ public class DevelopmentInfo {
         this.filmId = filmId;
     }
 
-    public int getIso() {
+    public String getIso() {
         return iso;
     }
 
-    public void setIso(int iso) {
+    public void setIso(String iso) {
         this.iso = iso;
     }
 
@@ -158,11 +162,11 @@ public class DevelopmentInfo {
         this.develTime = develTime;
     }
 
-    public float getDevelTemp() {
+    public String getDevelTemp() {
         return develTemp;
     }
 
-    public void setDevelTemp(float develTemp) {
+    public void setDevelTemp(String develTemp) {
         this.develTemp = develTemp;
     }
 
@@ -190,12 +194,20 @@ public class DevelopmentInfo {
         this.fixer = fixer;
     }
 
-    public String getFixTime() {
-        return fixTime;
+    public String getFixTimeA() {
+        return fixTimeA;
     }
 
-    public void setFixTime(String fixTime) {
-        this.fixTime = fixTime;
+    public void setFixTimeA(String fixTimeA) {
+        this.fixTimeA = fixTimeA;
+    }
+
+    public String getFixTimeB() {
+        return fixTimeB;
+    }
+
+    public void setFixTimeB(String fixTimeB) {
+        this.fixTimeB = fixTimeB;
     }
 
     public String getFixRemovalTime() {

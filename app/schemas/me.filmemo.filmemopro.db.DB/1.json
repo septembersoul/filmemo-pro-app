@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "96d023338d585790191530d4b78a610c",
+    "identityHash": "e988f1b9d8a85f878af8e98e87206855",
     "entities": [
       {
         "tableName": "cameras",
@@ -391,7 +391,7 @@
       },
       {
         "tableName": "film_development",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `filmId` TEXT, `iso` INTEGER NOT NULL, `developer` TEXT, `dilution` TEXT, `develTime` TEXT, `develTemp` REAL NOT NULL, `stopBath` TEXT, `stopTime` TEXT, `fixer` TEXT, `fixTime` TEXT, `fixRemovalTime` TEXT, `finalWashTime` TEXT, `rinseAidTime` TEXT, `agitationStart` TEXT, `agitationFurther` TEXT, `agitationRepeat` TEXT, `notes` TEXT, `created` INTEGER NOT NULL, `timeZoneId` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`filmId`) REFERENCES `film_rolls`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `filmId` TEXT, `iso` TEXT, `developer` TEXT, `dilution` TEXT, `develTime` TEXT, `develTemp` TEXT, `stopBath` TEXT, `stopTime` TEXT, `fixer` TEXT, `fixTimeA` TEXT, `fixTimeB` TEXT, `fixRemovalTime` TEXT, `finalWashTime` TEXT, `rinseAidTime` TEXT, `agitationStart` TEXT, `agitationFurther` TEXT, `agitationRepeat` TEXT, `notes` TEXT, `created` INTEGER NOT NULL, `timeZoneId` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`filmId`) REFERENCES `film_rolls`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -408,8 +408,8 @@
           {
             "fieldPath": "iso",
             "columnName": "iso",
-            "affinity": "INTEGER",
-            "notNull": true
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "developer",
@@ -432,8 +432,8 @@
           {
             "fieldPath": "develTemp",
             "columnName": "develTemp",
-            "affinity": "REAL",
-            "notNull": true
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "stopBath",
@@ -454,8 +454,14 @@
             "notNull": false
           },
           {
-            "fieldPath": "fixTime",
-            "columnName": "fixTime",
+            "fieldPath": "fixTimeA",
+            "columnName": "fixTimeA",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fixTimeB",
+            "columnName": "fixTimeB",
             "affinity": "TEXT",
             "notNull": false
           },
@@ -612,7 +618,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '96d023338d585790191530d4b78a610c')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'e988f1b9d8a85f878af8e98e87206855')"
     ]
   }
 }

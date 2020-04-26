@@ -17,6 +17,8 @@ public class EditDevelopmentActivity extends SecondaryDrawerActivity
         DevelTemperatureDialogFragment.TemperatureSelectedListener
 {
 
+    public static final String EXTRA_DEFAULT_ISO = "me.filmemo.filmemopro.activities.EditDevelopmentActivity.EXTRA_DEFAULT_ISO";
+
     private DevelopmentEditFragment fragment;
 
     @Override
