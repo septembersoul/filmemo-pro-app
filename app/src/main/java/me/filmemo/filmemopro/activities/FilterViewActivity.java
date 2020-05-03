@@ -22,9 +22,6 @@ public class FilterViewActivity extends SecondaryDrawerActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-//        setContentView(R.layout.activity_filter_view);
-//        setupToolbar(findViewById(R.id.toolbar));
-
         getLayoutInflater().inflate(R.layout.content_filter_view, getContentFrame());
 
         filterId = getIntent().getStringExtra(StdExtras.EXTRA_ID);

@@ -167,7 +167,7 @@ public class FilmEditForm extends FragmentWithDatePicker {
             date.set(Calendar.YEAR, year);
             date.set(Calendar.MONTH, monthOfYear);
             date.set(Calendar.DAY_OF_MONTH, dayOfMonth);
-            updateDateTimeText(date, film);
+            updateDateTimeText(date, film.getTimeZoneId());
             openTimePicker();
         }
     }
@@ -180,16 +180,13 @@ public class FilmEditForm extends FragmentWithDatePicker {
             date.set(Calendar.HOUR_OF_DAY, hourOfDay);
             date.set(Calendar.MINUTE, minute);
             date.set(Calendar.SECOND, second);
-            updateDateTimeText(date, film);
+            updateDateTimeText(date, film.getTimeZoneId());
         }
     }
 
-    private void updateDateTimeText(Calendar date, FilmRoll film) {
-        dateText.setText(
-                DateUtil.formatDate(
-                        date.getTimeInMillis(), DateUtil.FORMAT_DATE_TIME_DEFAULT, film.getTimeZoneId()
-                )
-        );
+    @Override
+    protected TextView getDateTextField() {
+        return dateText;
     }
 
     private synchronized void onSave() {

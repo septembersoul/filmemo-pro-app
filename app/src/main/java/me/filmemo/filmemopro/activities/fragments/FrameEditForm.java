@@ -225,7 +225,7 @@ public class FrameEditForm extends FragmentWithDatePicker
             date.set(Calendar.YEAR, year);
             date.set(Calendar.MONTH, monthOfYear);
             date.set(Calendar.DAY_OF_MONTH, dayOfMonth);
-            updateDateTimeText(date, frame);
+            updateDateTimeText(date, frame.getTimeZoneId());
             openTimePicker();
         }
     }
@@ -238,13 +238,23 @@ public class FrameEditForm extends FragmentWithDatePicker
             date.set(Calendar.HOUR_OF_DAY, hourOfDay);
             date.set(Calendar.MINUTE, minute);
             date.set(Calendar.SECOND, second);
-            updateDateTimeText(date, frame);
+            updateDateTimeText(date, frame.getTimeZoneId());
         }
     }
 
-    private void updateDateTimeText(Calendar date, Frame frame) {
-        frame.setCreated(date.getTimeInMillis());
-        viewModel.getLiveFrame().postValue(frame);
+    @Override
+    protected TextView getDateTextField() {
+        return null;
+    }
+
+
+    @Override
+    protected void updateDateTimeText(Calendar date, String timeZone) {
+        Frame frame = viewModel.getLiveFrame().getValue();
+        if(frame != null) {
+            frame.setCreated(date.getTimeInMillis());
+            viewModel.getLiveFrame().postValue(frame);
+        }
     }
 
 }

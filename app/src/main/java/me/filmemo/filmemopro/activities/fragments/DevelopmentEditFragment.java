@@ -3,20 +3,27 @@ package me.filmemo.filmemopro.activities.fragments;
  * Created by Taras Kortunov on 24.03.2020.
  */
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.Spinner;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
-import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.wdullaer.materialdatetimepicker.date.DatePickerDialog;
+import com.wdullaer.materialdatetimepicker.time.TimePickerDialog;
+
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 
 import me.filmemo.filmemopro.R;
@@ -26,6 +33,7 @@ import me.filmemo.filmemopro.databinding.FragmentDevelopmentEditBinding;
 import me.filmemo.filmemopro.db.DevelopmentInfo;
 import me.filmemo.filmemopro.model.DevelopmentEditViewModel;
 import me.filmemo.filmemopro.util.DataUtil;
+import me.filmemo.filmemopro.util.DateUtil;
 
 /**
  * Edit form for film development information.<br/>
@@ -33,7 +41,9 @@ import me.filmemo.filmemopro.util.DataUtil;
  * {@link DevelopmentEditFragment.OnFormSubmitListener} interface
  * to handle interaction events.
  */
-public class DevelopmentEditFragment extends Fragment implements DevelTimePickerDialogFragment.DevelTimePickerDialogListener {
+public class DevelopmentEditFragment extends FragmentWithDatePicker
+        implements DevelTimePickerDialogFragment.DevelTimePickerDialogListener
+{
 
     /**
      * This interface must be implemented by activities that contain this
@@ -59,8 +69,8 @@ public class DevelopmentEditFragment extends Fragment implements DevelTimePicker
     private Spinner developerSpinner;
     private Spinner fixerSpinner;
     private Spinner stopBathSpinner;
-    private Spinner dilutionSpinner;
 
+    private EditText dateText;
     private EditText develTimeText;
     private EditText temperatureText;
 
@@ -85,7 +95,7 @@ public class DevelopmentEditFragment extends Fragment implements DevelTimePicker
         extractExtra();
 
         viewModel = new ViewModelProvider(this).get(DevelopmentEditViewModel.class);
-        viewModel.init(filmId, defaultIso);
+        viewModel.init(filmId, defaultIso, createDilutionList());
     }
 
     @Override
@@ -97,17 +107,16 @@ public class DevelopmentEditFragment extends Fragment implements DevelTimePicker
         binding.setLifecycleOwner(getActivity());
         // Set model only when film is loaded.
         // Otherwise spinner selection is not properly populated.
-//        viewModel.getLiveFilm().observe(getViewLifecycleOwner(), filmRoll -> binding.setModel(viewModel));
-        binding.setModel(viewModel);
+        viewModel.getLiveDevelopmentInfo().observe(getViewLifecycleOwner(), info -> binding.setModel(viewModel));
+//        binding.setModel(viewModel);
         View view = binding.getRoot();
-
-//        View view = inflater.inflate(R.layout.fragment_development_edit, null);
 
         developerSpinner = view.findViewById(R.id.spinnerDevel);
         fixerSpinner = view.findViewById(R.id.spinnerFixer);
         stopBathSpinner = view.findViewById(R.id.spinnerBath);
-        dilutionSpinner = view.findViewById(R.id.spinnerDilution);
+        Spinner dilutionSpinner = view.findViewById(R.id.spinnerDilution);
 
+        dateText = view.findViewById(R.id.dateTimeText);
         develTimeText = view.findViewById(R.id.develTimeText);
         temperatureText = view.findViewById(R.id.temperatureText);
 
@@ -123,12 +132,6 @@ public class DevelopmentEditFragment extends Fragment implements DevelTimePicker
         agitationFurtherTimeText = view.findViewById(R.id.furtherTimeText);
         agitationRepeatTimeText = view.findViewById(R.id.repeatTimeText);
 
-//        ArrayAdapter<CharSequence> isoAdapter = ArrayAdapter.createFromResource(getContext(),
-//                R.array.iso, android.R.layout.simple_spinner_item);
-//        isoAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-//        isoSpinner.setAdapter(isoAdapter);
-
-
         ArrayAdapter<String> dilutionAdapter = new ArrayAdapter<>(getContext(),
                 android.R.layout.simple_spinner_item, createDilutionList());
         dilutionAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -142,8 +145,6 @@ public class DevelopmentEditFragment extends Fragment implements DevelTimePicker
             );
             adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
             developerSpinner.setAdapter(adapter);
-            //todo !!!!!!!!!!!!!
-//            developerSpinner.setSelection(viewModel.getCameraSelection());
         });
         viewModel.getFixerList().observe(getViewLifecycleOwner(), list -> {
             ArrayAdapter<String> adapter = new ArrayAdapter<>(
@@ -153,8 +154,6 @@ public class DevelopmentEditFragment extends Fragment implements DevelTimePicker
             );
             adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
             fixerSpinner.setAdapter(adapter);
-            //todo !!!!!!!!!!!!!
-//            fixerSpinner.setSelection(viewModel.getCameraSelection());
         });
         viewModel.getStopBathList().observe(getViewLifecycleOwner(), list -> {
             ArrayAdapter<String> adapter = new ArrayAdapter<>(
@@ -164,8 +163,6 @@ public class DevelopmentEditFragment extends Fragment implements DevelTimePicker
             );
             adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
             stopBathSpinner.setAdapter(adapter);
-            //todo !!!!!!!!!!!!!
-//            stopBathSpinner.setSelection(viewModel.getCameraSelection());
         });
 
         view.findViewById(R.id.develTimePickerButton).setOnClickListener(v -> {
@@ -228,7 +225,29 @@ public class DevelopmentEditFragment extends Fragment implements DevelTimePicker
             newFragment.show(getChildFragmentManager(), "develTimePicker");
         });
 
+        ImageButton dateButton = view.findViewById(R.id.datePickerButton);
+        dateButton.setOnClickListener(viewObj -> openDatePicker());
+        Button saveButton = view.findViewById(R.id.saveButton);
+        saveButton.setOnClickListener(viewObj -> onSave());
+
         return view;
+    }
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        if (context instanceof OnFormSubmitListener) {
+            mListener = (OnFormSubmitListener) context;
+        } else {
+            throw new RuntimeException(context.toString()
+                    + " must implement OnFormSubmitListener");
+        }
+    }
+
+    @Override
+    public void onDetach() {
+        super.onDetach();
+        mListener = null;
     }
 
     @Override
@@ -267,8 +286,61 @@ public class DevelopmentEditFragment extends Fragment implements DevelTimePicker
         }
     }
 
+    @Override
+    public void onDateSet(DatePickerDialog view, int year, int monthOfYear, int dayOfMonth) {
+        DevelopmentInfo info = viewModel.getLiveDevelopmentInfo().getValue();
+        if(info!=null) {
+            Calendar date = DateUtil.calendarFromTimeMillis(info.getCreated());
+            date.set(Calendar.YEAR, year);
+            date.set(Calendar.MONTH, monthOfYear);
+            date.set(Calendar.DAY_OF_MONTH, dayOfMonth);
+            updateDateTimeText(date, info.getTimeZoneId());
+            openTimePicker();
+        }
+    }
+
+    @Override
+    public void onTimeSet(TimePickerDialog view, int hourOfDay, int minute, int second) {
+        DevelopmentInfo info = viewModel.getLiveDevelopmentInfo().getValue();
+        if(info!=null) {
+            Calendar date = DateUtil.calendarFromTimeMillis(info.getCreated());
+            date.set(Calendar.HOUR_OF_DAY, hourOfDay);
+            date.set(Calendar.MINUTE, minute);
+            date.set(Calendar.SECOND, second);
+            updateDateTimeText(date, info.getTimeZoneId());
+        }
+    }
+
     public void setTemperature(String value) {
         temperatureText.setText(value);
+    }
+
+    @Override
+    protected EditText getDateTextField() {
+        return dateText;
+    }
+
+    private void onSave() {
+        viewModel.save();
+        if (mListener != null) {
+            mListener.onFormSubmit(viewModel.getLiveDevelopmentInfo().getValue());
+        }
+    }
+
+    private void openDatePicker() {
+        DevelopmentInfo info = viewModel.getLiveDevelopmentInfo().getValue();
+        if(info != null) {
+            Calendar date = DateUtil.calendarFromTimeMillis(info.getCreated());
+            DatePickerDialog dpd = createDatePicker(date);
+            dpd.show(getActivity().getSupportFragmentManager(), "DatePickerDialog");
+        }
+    }
+
+    private void openTimePicker() {
+        DevelopmentInfo info = viewModel.getLiveDevelopmentInfo().getValue();
+        Calendar date = DateUtil.calendarFromTimeMillis(info.getCreated());
+        TimePickerDialog dpd = createTimePicker(date);
+        dpd.show(getActivity().getSupportFragmentManager(), "TimePickerDialog");
     }
 
     private void extractExtra() {

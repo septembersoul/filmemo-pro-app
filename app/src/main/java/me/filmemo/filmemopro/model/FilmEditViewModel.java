@@ -102,17 +102,8 @@ public class FilmEditViewModel extends AndroidViewModel {
         return liveFilm;
     }
 
-    public List<String> getFilmTypes() {
-        return filmTypes;
-    }
-
     public void setFilmTypes(List<String> filmTypes) {
         this.filmTypes = filmTypes;
-    }
-
-    public void add(FilmRoll object) {
-        object.setId(PrimaryKeyGenerator.nextKey());
-        new FilmCUDTask(database, AbstractCUDAsyncTask.Action.CREATE).execute(object);
     }
 
     public void updateOrCreateFilm() {
@@ -124,6 +115,11 @@ public class FilmEditViewModel extends AndroidViewModel {
                 update(film);
             }
         }
+    }
+
+    public void add(FilmRoll object) {
+        object.setId(PrimaryKeyGenerator.nextKey());
+        new FilmCUDTask(database, AbstractCUDAsyncTask.Action.CREATE).execute(object);
     }
 
     public void update(FilmRoll object) {

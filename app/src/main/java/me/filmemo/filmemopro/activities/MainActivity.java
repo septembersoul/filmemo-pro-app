@@ -106,7 +106,7 @@ public class MainActivity extends AbstractTogglePlaceholderActivity implements V
                     editFrames(tag);
                     return true;
                 case R.id.editDevelopment:
-                    editDevelopment(tag);
+                    viewDevelopment(tag);
                     return true;
                 default:
                     return false;
@@ -212,6 +212,14 @@ public class MainActivity extends AbstractTogglePlaceholderActivity implements V
         intent.putExtra(EditDevelopmentActivity.EXTRA_DEFAULT_ISO, film.getIso());
         if (intent.resolveActivity(getPackageManager()) != null) {
             startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);
+        }
+    }
+
+    private void viewDevelopment(FilmRoll film) {
+        Intent intent = new Intent(MainActivity.this, DevelopmentViewActivity.class);
+        intent.putExtra(StdExtras.EXTRA_ID, film.getId());
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivity(intent);
         }
     }
 

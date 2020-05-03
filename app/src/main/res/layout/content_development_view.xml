@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="me.filmemo.filmemopro.model.DevelopmentInfoViewModel" />
+        <import type="me.filmemo.filmemopro.model.StdDateTimestampConverter" />
+    </data>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/descText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="8dp"
+                android:text="@{model.filmRollLiveData.description}"
+                android:textAlignment="center"
+                android:textSize="@dimen/txt_xlarge"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="1.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Film title text" />
+
+            <TextView
+                android:id="@+id/filmBrandText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
+                android:text="@{model.filmRollLiveData.name}"
+                android:textAlignment="center"
+                android:textSize="@dimen/txt_normal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/descText"
+                tools:text="Ilford PANF+" />
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/underFilmData"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="filmBrandText,descText"
+                tools:layout_editor_absoluteY="72dp" />
+
+            <ImageView
+                android:id="@+id/dateImage"
+                android:layout_width="@dimen/icon_std"
+                android:layout_height="@dimen/icon_std"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="24dp"
+                android:contentDescription="@string/label_date"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/underFilmData"
+                app:srcCompat="@drawable/ic_calendar1_24dp" />
+
+            <TextView
+                android:id="@+id/dateTimeText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:text="@{StdDateTimestampConverter.toString(dateTimeText, model.developmentInfoLiveData.created, model.developmentInfoLiveData.timeZoneId, model.developmentInfoLiveData.created)}"
+                android:textSize="@dimen/txt_normal"
+                app:layout_constraintBottom_toBottomOf="@+id/dateImage"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/dateImage"
+                app:layout_constraintTop_toTopOf="@+id/dateImage"
+                tools:text="2020-10-01 21:00" />
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/underDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="dateImage,dateTimeText" />
+
+            <ImageView
+                android:id="@+id/developmentImage"
+                android:layout_width="@dimen/icon_std"
+                android:layout_height="@dimen/icon_std"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="16dp"
+                android:contentDescription="@string/label_date"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/underDate"
+                app:srcCompat="@drawable/ic_kolba_24dp" />
+
+            <TextView
+                android:id="@+id/developerText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@{model.developmentInfoLiveData.developer}"
+                android:textSize="@dimen/txt_normal"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="@+id/developmentImage"
+                app:layout_constraintStart_toEndOf="@+id/developmentImage"
+                app:layout_constraintTop_toTopOf="@+id/developmentImage"
+                tools:text="Kodak XTOL" />
+
+            <TextView
+                android:id="@+id/isoLabel"
+                style="@style/FormLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/label_iso"
+                android:textSize="@dimen/txt_normal"
+                app:layout_constraintStart_toEndOf="@+id/developmentImage"
+                app:layout_constraintTop_toBottomOf="@+id/developerText" />
+
+            <TextView
+                android:id="@+id/isoText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:text="@{model.developmentInfoLiveData.iso}"
+                android:textSize="@dimen/txt_normal"
+                app:layout_constraintStart_toEndOf="@+id/isoLabel"
+                app:layout_constraintTop_toBottomOf="@+id/developerText"
+                tools:text="200" />
+
+            <TextView
+                android:id="@+id/devTimeText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="@{model.developmentInfoLiveData.develTime}"
+                app:layout_constraintBottom_toBottomOf="@+id/developerText"
+                app:layout_constraintStart_toEndOf="@+id/developerText"
+                app:layout_constraintTop_toTopOf="@+id/developerText"
+                tools:text="07:00" />
+
+            <TextView
+                android:id="@+id/devTemperatureText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:text="@{model.developmentInfoLiveData.develTemp}"
+                app:layout_constraintBottom_toBottomOf="@+id/devTimeText"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toEndOf="@+id/devTimeText"
+                app:layout_constraintTop_toTopOf="@+id/devTimeText"
+                tools:text="20 &#xb0;C" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</layout>
