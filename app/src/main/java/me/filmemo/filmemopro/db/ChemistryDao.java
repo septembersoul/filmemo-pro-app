@@ -25,6 +25,14 @@ public interface ChemistryDao extends ICUDDao<Chemistry> {
     LiveData<List<Chemistry>> loadByType(String type);
 
     /**
+     * Loads entry synchronously.
+     * @param id ID
+     * @return Chemistry entry
+     */
+    @Query("SELECT * FROM chemistry WHERE id = :id")
+    Chemistry loadByIdSync(String id);
+
+    /**
      * Loads snapshot of all lenses synchronously
      * @return Chemistry list
      */

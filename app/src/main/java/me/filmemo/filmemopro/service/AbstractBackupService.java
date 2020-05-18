@@ -32,6 +32,8 @@ abstract public class AbstractBackupService extends JobIntentService {
         String CAMERAS = "cameras";
         String LENSES = "lenses";
         String FILTERS = "filters";
+        String CHEMISTRY = "chemistry";
+        String DEV_INFO = "development";
     }
 
     protected abstract String getBroadcastAction();

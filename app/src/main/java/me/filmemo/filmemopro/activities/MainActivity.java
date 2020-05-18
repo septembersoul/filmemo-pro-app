@@ -218,6 +218,7 @@ public class MainActivity extends AbstractTogglePlaceholderActivity implements V
     private void viewDevelopment(FilmRoll film) {
         Intent intent = new Intent(MainActivity.this, DevelopmentViewActivity.class);
         intent.putExtra(StdExtras.EXTRA_ID, film.getId());
+        intent.putExtra(EditDevelopmentActivity.EXTRA_DEFAULT_ISO, film.getIso());
         if (intent.resolveActivity(getPackageManager()) != null) {
             startActivity(intent);
         }

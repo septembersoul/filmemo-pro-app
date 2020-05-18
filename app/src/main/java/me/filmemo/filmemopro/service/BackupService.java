@@ -21,7 +21,9 @@ import me.filmemo.filmemopro.Constants;
 import me.filmemo.filmemopro.FilmBackupVO;
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.db.Camera;
+import me.filmemo.filmemopro.db.Chemistry;
 import me.filmemo.filmemopro.db.DB;
+import me.filmemo.filmemopro.db.DevelopmentInfo;
 import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.db.Filter;
 import me.filmemo.filmemopro.db.Lens;
@@ -130,6 +132,22 @@ public class BackupService extends AbstractBackupService {
                 List<Filter> filters = database.filterDao().loadAllSync();
                 for (Filter f : filters) {
                     gson.toJson(f, Filter.class, writer);
+                }
+                writer.endArray();
+
+                writer.name(JsonProperties.CHEMISTRY);
+                writer.beginArray();
+                List<Chemistry> chemistry = database.chemistryDao().loadAllSync();
+                for (Chemistry f : chemistry) {
+                    gson.toJson(f, Chemistry.class, writer);
+                }
+                writer.endArray();
+
+                writer.name(JsonProperties.DEV_INFO);
+                writer.beginArray();
+                List<DevelopmentInfo> dev = database.developmentInfoDao().loadAllSync();
+                for (DevelopmentInfo f : dev) {
+                    gson.toJson(f, DevelopmentInfo.class, writer);
                 }
                 writer.endArray();
                 ////////////////////////////////

@@ -23,6 +23,14 @@ public interface DevelopmentInfoDao extends ICUDDao<DevelopmentInfo> {
     LiveData<DevelopmentInfo> forFilm(final String filmId);
 
     /**
+     * Loads entry synchronously.
+     * @param id ID
+     * @return Chemistry entry
+     */
+    @Query("SELECT * FROM film_development WHERE id = :id")
+    DevelopmentInfo loadByIdSync(String id);
+
+    /**
      * Loads snapshot of all lenses for backup
      * @return List of development entries
      */

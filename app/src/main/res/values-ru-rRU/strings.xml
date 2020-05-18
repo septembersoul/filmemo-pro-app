@@ -12,6 +12,7 @@
     <string name="label_description">Описание:</string>
     <string name="label_notes">Заметки:</string>
     <string name="label_save">Сохранить</string>
+    <string name="label_edit">Редактировать</string>
     <string name="label_remove">Удалить</string>
     <string name="label_zoom">Переменное фокус. расстояние</string>
     <string name="label_focus">Фокус:</string>
@@ -130,4 +131,9 @@
     <string name="label_further">Далее:</string>
     <string name="label_repeat">Повтор:</string>
     <string name="m__s">МИН : СЕК</string>
+    <string name="title_activity_development_view">Данные проявки</string>
+    <string name="default_developer">Проявитель</string>
+    <string name="default_fixer">Фиксаж</string>
+    <string name="default_stop_bath">Стоп-ванна</string>
+    <string name="dlg_remove_dev_info">Удалить данные проявки?</string>
 </resources>

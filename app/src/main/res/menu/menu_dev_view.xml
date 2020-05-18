@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item android:id="@+id/edit"
+        android:name="@string/menu_edit"
+        android:orderInCategory="100"
+        android:checkable="false"
+        android:title="@string/menu_edit"
+        app:showAsAction="ifRoom"
+        android:icon="@drawable/ic_edit_white_24dp"/>
+
+    <item
+        android:id="@+id/remove"
+        android:name="@string/menu_remove"
+        android:checkable="false"
+        android:icon="@android:drawable/ic_menu_delete"
+        android:orderInCategory="100"
+        android:title="@string/menu_remove"
+        app:showAsAction="ifRoom" />
+
+</menu>

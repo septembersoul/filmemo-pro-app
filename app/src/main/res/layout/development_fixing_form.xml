@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<layout xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
@@ -20,7 +21,6 @@
         app:isPartitioned="false">
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            xmlns:tools="http://schemas.android.com/tools"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
@@ -55,7 +55,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/labelBath" />
 
             <EditText
-                android:id="@+id/stopBathTimeText"
+                android:id="@+id/stopTimeText"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
@@ -71,12 +71,12 @@
 
             <ImageButton
                 android:id="@+id/stopTimePickerButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="@dimen/img_button_width"
+                android:layout_height="0dp"
                 android:text=""
-                app:layout_constraintBottom_toBottomOf="@+id/stopBathTimeText"
+                app:layout_constraintBottom_toBottomOf="@+id/stopTimeText"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/stopBathTimeText"
+                app:layout_constraintTop_toTopOf="@+id/stopTimeText"
                 app:srcCompat="@drawable/ic_timer_24dp" />
 
             <androidx.constraintlayout.widget.Barrier
@@ -84,7 +84,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:barrierDirection="bottom"
-                app:constraint_referenced_ids="spinnerBath,labelBath,stopBathTimeText,stopTimePickerButton"
+                app:constraint_referenced_ids="spinnerBath,labelBath,stopTimeText,stopTimePickerButton"
                 tools:layout_editor_absoluteY="731dp" />
 
             <TextView
@@ -127,8 +127,8 @@
 
             <ImageButton
                 android:id="@+id/fixTimeAPickerButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="@dimen/img_button_width"
+                android:layout_height="0dp"
                 android:text=""
                 app:layout_constraintBottom_toBottomOf="@+id/fixTimeAText"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -160,8 +160,8 @@
 
             <ImageButton
                 android:id="@+id/fixTimeBPickerButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="@dimen/img_button_width"
+                android:layout_height="0dp"
                 android:text=""
                 app:layout_constraintBottom_toBottomOf="@+id/fixTimeBText"
                 app:layout_constraintEnd_toEndOf="parent"

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
         <variable
@@ -20,7 +21,7 @@
         app:isExpanded="true"
         app:isPartitioned="false">
 
-        <androidx.constraintlayout.widget.ConstraintLayout xmlns:tools="http://schemas.android.com/tools"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
@@ -48,8 +49,8 @@
 
             <ImageButton
                 android:id="@+id/datePickerButton"
-                android:layout_width="65dp"
-                android:layout_height="48dp"
+                android:layout_width="@dimen/img_button_width"
+                android:layout_height="0dp"
                 android:text=""
                 app:layout_constraintBottom_toBottomOf="@+id/dateTimeText"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -151,8 +152,8 @@
 
             <ImageButton
                 android:id="@+id/develTimePickerButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="@dimen/img_button_width"
+                android:layout_height="0dp"
                 android:layout_marginEnd="8dp"
                 android:text=""
                 app:layout_constraintBottom_toBottomOf="@+id/develTimeText"
@@ -177,13 +178,13 @@
 
             <ImageButton
                 android:id="@+id/temperaturePickerButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="@dimen/img_button_width"
+                android:layout_height="0dp"
                 android:text=""
                 app:layout_constraintBottom_toBottomOf="@+id/temperatureText"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/temperatureText"
-                app:srcCompat="@drawable/ic_timer_24dp" />
+                app:srcCompat="@drawable/ic_temperature" />
 
             <androidx.constraintlayout.widget.Barrier
                 android:id="@+id/underTime"

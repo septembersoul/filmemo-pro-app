@@ -17,6 +17,7 @@
     <string name="label_description">Description:</string>
     <string name="label_notes">Notes:</string>
     <string name="label_save">Save</string>
+    <string name="label_edit">Edit</string>
     <string name="label_remove">Remove</string>
     <string name="label_zoom">Zoom</string>
     <string name="label_focus">Focal Length:</string>
@@ -63,6 +64,7 @@
     <string name="dlg_remove_camera">Remove selected camera?</string>
     <string name="dlg_remove_filter">Remove selected filter?</string>
     <string name="dlg_remove_lens">Remove selected lens?</string>
+    <string name="dlg_remove_dev_info">Remove development info?</string>
     <string name="dlg_error">Error</string>
     <string name="dlg_frame_undefined">Frame data is undefined</string>
     <string name="no_title">No title</string>
@@ -137,13 +139,9 @@
     <string name="accord_head_fixing">Stop Bath / Fixing</string>
     <string name="accord_head_wash">Final Wash</string>
     <string name="accord_head_agitation">Agitation Scheme</string>
-    <string name="title_activity_development_view">DevelopmentViewActivity</string>
-    <!-- Strings used for fragments for navigation -->
-    <string name="first_fragment_label">First Fragment</string>
-    <string name="second_fragment_label">Second Fragment</string>
-    <string name="next">Next</string>
-    <string name="previous">Previous</string>
+    <string name="title_activity_development_view">Development Info</string>
+    <string name="default_developer">Developer</string>
+    <string name="default_fixer">Fixer</string>
+    <string name="default_stop_bath">Stop bath</string>
 
-    <string name="hello_first_fragment">Hello first fragment</string>
-    <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
 </resources>

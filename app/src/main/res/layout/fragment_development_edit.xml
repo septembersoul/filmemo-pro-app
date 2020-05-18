@@ -61,7 +61,9 @@
                     app:layout_constraintTop_toBottomOf="@id/card1"
                     card_view:cardBackgroundColor="@android:color/white">
 
-                        <include layout="@layout/development_fixing_form" bind:model="@{model}" />
+                    <include
+                        layout="@layout/development_fixing_form"
+                        bind:model="@{model}" />
 
                 </androidx.cardview.widget.CardView>
 
@@ -79,7 +81,9 @@
                     app:layout_constraintTop_toBottomOf="@id/card2"
                     card_view:cardBackgroundColor="@android:color/white">
 
-                        <include layout="@layout/development_wash_form" bind:model="@{model}" />
+                    <include
+                        layout="@layout/development_wash_form"
+                        bind:model="@{model}" />
 
                 </androidx.cardview.widget.CardView>
 
@@ -90,18 +94,33 @@
                     android:layout_marginStart="@dimen/card_accord_margin_horiz"
                     android:layout_marginTop="@dimen/card_accord_margin_vert"
                     android:layout_marginEnd="@dimen/card_accord_margin_horiz"
-                    android:layout_marginBottom="@dimen/card_accord_margin_vert"
                     app:cardCornerRadius="@dimen/card_accord_corner_radius"
                     app:cardElevation="@dimen/card_accord_elevation"
-                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/card3"
                     card_view:cardBackgroundColor="@android:color/white">
 
-                        <include layout="@layout/development_agitation_form" bind:model="@{model}" />
+                    <include
+                        layout="@layout/development_agitation_form"
+                        bind:model="@{model}" />
 
                 </androidx.cardview.widget.CardView>
+
+                <EditText
+                    android:id="@+id/editNotes"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="8dp"
+                    android:ems="10"
+                    android:hint="@string/label_notes"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:text="@={model.liveDevelopmentInfo.notes}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/card4" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 

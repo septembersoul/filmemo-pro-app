@@ -17,7 +17,11 @@ import java.io.InputStreamReader;
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.db.Camera;
 import me.filmemo.filmemopro.db.CameraDao;
+import me.filmemo.filmemopro.db.Chemistry;
+import me.filmemo.filmemopro.db.ChemistryDao;
 import me.filmemo.filmemopro.db.DB;
+import me.filmemo.filmemopro.db.DevelopmentInfo;
+import me.filmemo.filmemopro.db.DevelopmentInfoDao;
 import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.db.FilmRollDao;
 import me.filmemo.filmemopro.db.Filter;
@@ -90,6 +94,12 @@ public class BackupRestoreService extends AbstractBackupService {
                             break;
                         case JsonProperties.FILTERS:
                             readFilters(reader);
+                            break;
+                        case JsonProperties.CHEMISTRY:
+                            readChemistry(reader);
+                            break;
+                        case JsonProperties.DEV_INFO:
+                            readDevelopment(reader);
                             break;
                         default:
                             reader.skipValue();
@@ -167,6 +177,30 @@ public class BackupRestoreService extends AbstractBackupService {
             Filter filter = gson.fromJson(reader, Filter.class);
             if(dao.loadByIdSync(filter.getId()) == null) {
                 dao.insert(filter);
+            }
+        }
+        reader.endArray();
+    }
+
+    private void readChemistry(JsonReader reader) throws IOException {
+        ChemistryDao dao = database.chemistryDao();
+        reader.beginArray();
+        while (reader.hasNext()) {
+            Chemistry object = gson.fromJson(reader, Chemistry.class);
+            if(dao.loadByIdSync(object.getId()) == null) {
+                dao.insert(object);
+            }
+        }
+        reader.endArray();
+    }
+
+    private void readDevelopment(JsonReader reader) throws IOException {
+        DevelopmentInfoDao dao = database.developmentInfoDao();
+        reader.beginArray();
+        while (reader.hasNext()) {
+            DevelopmentInfo object = gson.fromJson(reader, DevelopmentInfo.class);
+            if(dao.loadByIdSync(object.getId()) == null) {
+                dao.insert(object);
             }
         }
         reader.endArray();
