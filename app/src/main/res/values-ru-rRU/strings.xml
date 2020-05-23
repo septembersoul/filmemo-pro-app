@@ -136,4 +136,5 @@
     <string name="default_fixer">Фиксаж</string>
     <string name="default_stop_bath">Стоп-ванна</string>
     <string name="dlg_remove_dev_info">Удалить данные проявки?</string>
+    <string name="menu_pdf_exp">Экспорт в PDF</string>
 </resources>

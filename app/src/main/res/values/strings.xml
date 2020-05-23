@@ -50,6 +50,7 @@
     <string name="menu_view">View</string>
     <string name="menu_edit">Edit</string>
     <string name="menu_remove">Remove</string>
+    <string name="menu_pdf_exp">Export to PDF</string>
     <string name="edit_frame">Edit Frame</string>
     <string name="film_list">Film List</string>
     <string name="label_film_brand">Film Brand:</string>

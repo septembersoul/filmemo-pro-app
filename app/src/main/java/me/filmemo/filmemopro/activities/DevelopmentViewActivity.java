@@ -3,6 +3,7 @@ package me.filmemo.filmemopro.activities;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.os.Bundle;
+import android.text.Html;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.Toast;
@@ -12,10 +13,14 @@ import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 
+import java.io.File;
+
+import io.github.lucasfsc.html2pdf.Html2Pdf;
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.databinding.ContentDevelopmentViewBinding;
 import me.filmemo.filmemopro.db.DevelopmentInfo;
 import me.filmemo.filmemopro.model.DevelopmentInfoViewModel;
+import me.filmemo.filmemopro.util.StorageUtil;
 
 public class DevelopmentViewActivity extends SecondaryDrawerActivity {
 
@@ -53,6 +58,9 @@ public class DevelopmentViewActivity extends SecondaryDrawerActivity {
                 return true;
             case R.id.remove:
                 remove();
+                return true;
+            case R.id.pdf:
+                testPdfExport();
                 return true;
         }
         return super.onOptionsItemSelected(item);
@@ -92,6 +100,74 @@ public class DevelopmentViewActivity extends SecondaryDrawerActivity {
                     })
                     .setNegativeButton(android.R.string.no, null).show();
         }
+    }
+
+    private void testPdfExport() {
+        Html2Pdf.Companion.Builder builder = new Html2Pdf.Companion.Builder();
+        Html2Pdf converter = builder.context(this)
+                .file(new File(StorageUtil.getBackupDirPath() + "/pdftest.pdf"))
+                .html("<style>\n" +
+                        "        table,\n" +
+                        "        th,\n" +
+                        "        td {\n" +
+                        "            border: 1px solid black;\n" +
+                        "            border-spacing: 0;\n" +
+                        "            font-size: 12px;\n" +
+                        "        }\n" +
+                        "        td {\n" +
+                        "            padding: 4px;\n" +
+                        "        }\n" +
+                        "\n" +
+                        "    </style>\n" +
+                        "    <div style='font-size: 16px;'>\n" +
+                        "        <div style='text-align: center;'>\n" +
+                        "            <h1>Balaklava Mayak</h1>\n" +
+                        "        </div>\n" +
+                        "        <div style='text-align: center;'>\n" +
+                        "            <h3>2020-01-01 12:00</h3>\n" +
+                        "        </div>\n" +
+                        "        <div style='text-align: center;'>\n" +
+                        "            <span style='margin-right: 20px'><b>Ilford PANF</b></span>\n" +
+                        "            <span style='margin-right: 20px'><b>ISO: </b>50(100)</span>\n" +
+                        "            <span><b>135</b></span>\n" +
+                        "        </div>\n" +
+                        "        <hr/>\n" +
+                        "\n" +
+                        "        <div style='margin-top: 40px'>\n" +
+                        "            <h3 style='text-transform: uppercase; text-align: center'>frames</h3>\n" +
+                        "            <table style='border: 1px solid black;'>\n" +
+                        "                <thead>\n" +
+                        "                    <tr>\n" +
+                        "                        <th>#</th>\n" +
+                        "                        <th>Shutter Speed</th>\n" +
+                        "                        <th>Aperture</th>\n" +
+                        "                        <th>Focus Length</th>\n" +
+                        "                        <th>Camera</th>\n" +
+                        "                        <th>Lens</th>\n" +
+                        "                        <th>Filters</th>\n" +
+                        "                    </tr>\n" +
+                        "                </thead>\n" +
+                        "                <tbody>\n" +
+                        "                    <tr>\n" +
+                        "                        <td>22</td>\n" +
+                        "                        <td>1/2000</td>\n" +
+                        "                        <td>f/16</td>\n" +
+                        "                        <td>50mm</td>\n" +
+                        "                        <td>Minolta Dynax 7</td>\n" +
+                        "                        <td>Rokkor 50mm f/1.4</td>\n" +
+                        "                        <td>Manfrotto ND500<br/>Marumi ND8</td>\n" +
+                        "                    </tr>\n" +
+                        "                </tbody>\n" +
+                        "            </table>\n" +
+                        "        </div>\n" +
+                        "\n" +
+                        "        <div style='margin-top: 40px'>\n" +
+                        "            <h3 style='text-transform: uppercase; text-align: center'>notes</h3>\n" +
+                        "            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum. In culpa qui officia deserunt mollit anim id est laborum.\n" +
+                        "        </div>\n" +
+                        "    </div>" + "<div>"+ Html.escapeHtml("<> <span>asdasd</span>") +"</div>")
+                .build();
+        converter.convertToPdf();
     }
 
 }
