@@ -70,6 +70,11 @@ public class FilmRoll implements Serializable {
         this.id = id;
     }
 
+    /**
+     * Returns film brand name.
+     *
+     * @return film brand name.
+     */
     public String getName() {
         return name;
     }

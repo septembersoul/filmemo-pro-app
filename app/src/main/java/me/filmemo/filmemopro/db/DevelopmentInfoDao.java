@@ -22,6 +22,9 @@ public interface DevelopmentInfoDao extends ICUDDao<DevelopmentInfo> {
     @Query("SELECT * FROM film_development WHERE filmId=:filmId LIMIT 1")
     LiveData<DevelopmentInfo> forFilm(final String filmId);
 
+    @Query("SELECT * FROM film_development WHERE filmId=:filmId LIMIT 1")
+    DevelopmentInfo forFilmSync(final String filmId);
+
     /**
      * Loads entry synchronously.
      * @param id ID

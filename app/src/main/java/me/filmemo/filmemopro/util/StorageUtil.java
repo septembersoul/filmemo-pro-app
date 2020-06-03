@@ -36,6 +36,10 @@ public class StorageUtil {
         return directoryToBeDeleted.delete();
     }
 
+    public static String getExportDirPath() {
+        return Environment.getExternalStorageDirectory().toString() + "/" + APP_EXPORT_DIR;
+    }
+
     public static String getBackupDirPath() {
         return Environment.getExternalStorageDirectory().toString() + "/" + APP_BACKUP_DIR;
     }

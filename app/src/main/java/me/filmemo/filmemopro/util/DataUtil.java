@@ -4,6 +4,7 @@ package me.filmemo.filmemopro.util;
  */
 
 import android.content.res.Resources;
+import android.text.TextUtils;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -12,6 +13,7 @@ import java.util.List;
 import me.filmemo.filmemopro.HasTitle;
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.db.Chemistry;
+import me.filmemo.filmemopro.db.DevelopmentInfo;
 import me.filmemo.filmemopro.db.Lens;
 
 /**
@@ -74,6 +76,41 @@ public class DataUtil {
             translated.add(chemistryTypeString(type, resources));
         }
         return translated;
+    }
+
+    /**
+     * String representation of fixing time (A+B).
+     *
+     * @param developmentInfo Film development data
+     * @return String representation of fixing time
+     */
+    public static String fixingTimeString(DevelopmentInfo developmentInfo) {
+        List<String> vals = new ArrayList<>();
+        if(developmentInfo != null) {
+            if (!StringUtil.isBlank(developmentInfo.getFixTimeA())) {
+                vals.add(developmentInfo.getFixTimeA());
+            }
+            if (!StringUtil.isBlank(developmentInfo.getFixTimeB())) {
+                vals.add(developmentInfo.getFixTimeB());
+            }
+        }
+        return TextUtils.join(" + ", vals);
+    }
+
+    public static String agitationSchemeString(DevelopmentInfo developmentInfo) {
+        List<String> vals = new ArrayList<>();
+        if(developmentInfo != null) {
+            if (!StringUtil.isBlank(developmentInfo.getAgitationStart())) {
+                vals.add(developmentInfo.getAgitationStart());
+            }
+            if (!StringUtil.isBlank(developmentInfo.getAgitationFurther())) {
+                vals.add(developmentInfo.getAgitationFurther());
+            }
+            if (!StringUtil.isBlank(developmentInfo.getAgitationRepeat())) {
+                vals.add(developmentInfo.getAgitationRepeat());
+            }
+        }
+        return TextUtils.join(" / ", vals);
     }
 
 //    public static List<String> collectSavedCameras(List<Frame> frames) {

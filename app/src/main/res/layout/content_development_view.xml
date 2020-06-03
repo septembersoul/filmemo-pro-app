@@ -10,441 +10,450 @@
             type="me.filmemo.filmemopro.model.DevelopmentInfoViewModel" />
 
         <import type="me.filmemo.filmemopro.model.StdDateTimestampConverter" />
-        <import type="android.text.TextUtils"/>
-        <import type="android.view.View"/>
+
+        <import type="android.text.TextUtils" />
+
+        <import type="android.view.View" />
     </data>
 
-    <androidx.core.widget.NestedScrollView
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/coordinator"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        android:layout_height="match_parent">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <TextView
-                android:id="@+id/descText"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="8dp"
-                android:text="@{model.filmRollLiveData.description}"
-                android:textAlignment="center"
-                android:textSize="@dimen/txt_xlarge"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="1.0"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:text="Film title text" />
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
 
-            <TextView
-                android:id="@+id/filmBrandText"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="8dp"
-                android:text="@{model.filmRollLiveData.name}"
-                android:textAlignment="center"
-                android:textSize="@dimen/txt_normal"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/descText"
-                tools:text="Ilford PANF+" />
+                <TextView
+                    android:id="@+id/descText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="@{model.filmRollLiveData.description}"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/txt_xlarge"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="Film title text" />
 
-            <androidx.constraintlayout.widget.Barrier
-                android:id="@+id/underFilmData"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:barrierDirection="bottom"
-                app:constraint_referenced_ids="filmBrandText,descText"
-                tools:layout_editor_absoluteY="72dp" />
+                <TextView
+                    android:id="@+id/filmBrandText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="@{model.filmRollLiveData.name}"
+                    android:textAlignment="center"
+                    android:textSize="@dimen/txt_normal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/descText"
+                    tools:text="Ilford PANF+" />
 
-            <ImageView
-                android:id="@+id/dateImage"
-                android:layout_width="@dimen/icon_std"
-                android:layout_height="@dimen/icon_std"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="24dp"
-                android:contentDescription="@string/label_date"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/underFilmData"
-                app:srcCompat="@drawable/ic_calendar1_24dp" />
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/underFilmData"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="filmBrandText,descText"
+                    tools:layout_editor_absoluteY="72dp" />
 
-            <TextView
-                android:id="@+id/dateTimeText"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:text="@{StdDateTimestampConverter.toString(dateTimeText, model.developmentInfoLiveData.created, model.developmentInfoLiveData.timeZoneId, model.developmentInfoLiveData.created)}"
-                android:textSize="@dimen/txt_normal"
-                app:layout_constraintBottom_toBottomOf="@+id/dateImage"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/dateImage"
-                app:layout_constraintTop_toTopOf="@+id/dateImage"
-                tools:text="2020-10-01 21:00" />
+                <ImageView
+                    android:id="@+id/dateImage"
+                    android:layout_width="@dimen/icon_std"
+                    android:layout_height="@dimen/icon_std"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="24dp"
+                    android:contentDescription="@string/label_date"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/underFilmData"
+                    app:srcCompat="@drawable/ic_calendar1_24dp" />
 
-            <androidx.constraintlayout.widget.Barrier
-                android:id="@+id/underDate"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:barrierDirection="bottom"
-                app:constraint_referenced_ids="dateImage,dateTimeText" />
+                <TextView
+                    android:id="@+id/dateTimeText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="@{StdDateTimestampConverter.toString(dateTimeText, model.developmentInfoLiveData.created, model.developmentInfoLiveData.timeZoneId, model.developmentInfoLiveData.created)}"
+                    android:textSize="@dimen/txt_normal"
+                    app:layout_constraintBottom_toBottomOf="@+id/dateImage"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/dateImage"
+                    app:layout_constraintTop_toTopOf="@+id/dateImage"
+                    tools:text="2020-10-01 21:00" />
 
-            <ImageView
-                android:id="@+id/developmentImage"
-                android:layout_width="@dimen/icon_std"
-                android:layout_height="@dimen/icon_std"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="24dp"
-                android:contentDescription="@string/label_date"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/underDate"
-                app:srcCompat="@drawable/ic_chemistry_jar_24dp" />
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/underDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="dateImage,dateTimeText" />
 
-            <TextView
-                android:id="@+id/developerText"
-                style="@style/FormLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text='@{model.developer.concat(":")}'
-                app:layout_constrainedWidth="true"
-                app:layout_constraintEnd_toStartOf="@+id/devTimeText"
-                app:layout_constraintHorizontal_bias="0.0"
-                app:layout_constraintHorizontal_chainStyle="packed"
-                app:layout_constraintStart_toEndOf="@+id/developmentImage"
-                app:layout_constraintTop_toTopOf="@+id/developmentImage"
-                tools:text="Kodak XTOL asdasd asdasd asd asdasd" />
+                <ImageView
+                    android:id="@+id/developmentImage"
+                    android:layout_width="@dimen/icon_std"
+                    android:layout_height="@dimen/icon_std"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="24dp"
+                    android:contentDescription="@string/label_date"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/underDate"
+                    app:srcCompat="@drawable/ic_chemistry_jar_24dp" />
 
-            <TextView
-                android:id="@+id/isoLabel"
-                style="@style/FormLabel"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="8dp"
-                android:text="@string/label_iso"
-                android:textSize="@dimen/txt_normal"
-                app:layout_constraintStart_toEndOf="@+id/developmentImage"
-                app:layout_constraintTop_toBottomOf="@+id/developerText" />
+                <TextView
+                    android:id="@+id/developerText"
+                    style="@style/FormLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text='@{model.developer.concat(":")}'
+                    app:layout_constrainedWidth="true"
+                    app:layout_constraintEnd_toStartOf="@+id/devTimeText"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toEndOf="@+id/developmentImage"
+                    app:layout_constraintTop_toTopOf="@+id/developmentImage"
+                    tools:text="Kodak XTOL asdasd asdasd asd asdasd" />
 
-            <TextView
-                android:id="@+id/isoText"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="8dp"
-                android:text="@{model.developmentInfoLiveData.iso}"
-                android:textColor="@color/colorAccent"
-                android:textSize="@dimen/txt_normal"
-                app:layout_constraintStart_toEndOf="@+id/isoLabel"
-                app:layout_constraintTop_toBottomOf="@+id/developerText"
-                tools:text="200" />
+                <TextView
+                    android:id="@+id/isoLabel"
+                    style="@style/FormLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/label_iso"
+                    android:textSize="@dimen/txt_normal"
+                    app:layout_constraintStart_toEndOf="@+id/developmentImage"
+                    app:layout_constraintTop_toBottomOf="@+id/developerText" />
 
-            <TextView
-                android:id="@+id/devTimeText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:lines="1"
-                android:text="@{model.developmentInfoLiveData.develTime}"
-                android:textColor="@color/colorAccent"
-                android:textSize="@dimen/txt_normal"
-                app:layout_constraintBaseline_toBaselineOf="@+id/developerText"
-                app:layout_constraintEnd_toStartOf="@+id/devTemperatureText"
-                app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintStart_toEndOf="@+id/developerText"
-                tools:text="07:00" />
+                <TextView
+                    android:id="@+id/isoText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:text="@{model.developmentInfoLiveData.iso}"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="@dimen/txt_normal"
+                    app:layout_constraintStart_toEndOf="@+id/isoLabel"
+                    app:layout_constraintTop_toBottomOf="@+id/developerText"
+                    tools:text="200" />
 
-            <TextView
-                android:id="@+id/devTemperatureText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:lines="1"
-                android:text='@{TextUtils.isEmpty(model.developmentInfoLiveData.develTemp) ? "" : model.developmentInfoLiveData.develTemp.concat("\u2103")}'
-                android:textColor="@color/colorAccent"
-                android:textSize="@dimen/txt_normal"
-                app:layout_constraintBaseline_toBaselineOf="@+id/devTimeText"
-                app:layout_constraintEnd_toStartOf="@+id/developerDilution"
-                app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintStart_toEndOf="@+id/devTimeText"
-                tools:text="20 &#xb0;C" />
+                <TextView
+                    android:id="@+id/devTimeText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:lines="1"
+                    android:text="@{model.developmentInfoLiveData.develTime}"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="@dimen/txt_normal"
+                    app:layout_constraintBaseline_toBaselineOf="@+id/developerText"
+                    app:layout_constraintEnd_toStartOf="@+id/devTemperatureText"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toEndOf="@+id/developerText"
+                    tools:text="07:00" />
 
-            <TextView
-                android:id="@+id/developerDilution"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:text='@{"("+model.developmentInfoLiveData.dilution+")"}'
-                android:textColor="@color/colorAccent"
-                android:textSize="@dimen/txt_normal"
-                app:layout_constraintBaseline_toBaselineOf="@+id/devTemperatureText"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintStart_toEndOf="@+id/devTemperatureText"
-                tools:text="1+10" />
+                <TextView
+                    android:id="@+id/devTemperatureText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:lines="1"
+                    android:text='@{TextUtils.isEmpty(model.developmentInfoLiveData.develTemp) ? "" : model.developmentInfoLiveData.develTemp.concat("\u2103")}'
+                    android:textColor="@color/colorAccent"
+                    android:textSize="@dimen/txt_normal"
+                    app:layout_constraintBaseline_toBaselineOf="@+id/devTimeText"
+                    app:layout_constraintEnd_toStartOf="@+id/developerDilution"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toEndOf="@+id/devTimeText"
+                    tools:text="20 &#xb0;C" />
 
-            <androidx.constraintlayout.widget.Barrier
-                android:id="@+id/underDeveloper"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:barrierDirection="bottom"
-                app:constraint_referenced_ids="developmentImage,developerText,devTimeText,devTemperatureText,isoLabel,isoText,developerDilution"
-                tools:layout_editor_absoluteY="205dp" />
+                <TextView
+                    android:id="@+id/developerDilution"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:text='@{"("+model.developmentInfoLiveData.dilution+")"}'
+                    android:textColor="@color/colorAccent"
+                    android:textSize="@dimen/txt_normal"
+                    app:layout_constraintBaseline_toBaselineOf="@+id/devTemperatureText"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toEndOf="@+id/devTemperatureText"
+                    tools:text="1+10" />
 
-            <ImageView
-                android:id="@+id/fixerImage"
-                android:layout_width="@dimen/icon_std"
-                android:layout_height="@dimen/icon_std"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="24dp"
-                android:contentDescription="@string/label_date"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/underDeveloper"
-                app:srcCompat="@drawable/ic_kolba_24dp" />
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/underDeveloper"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="developmentImage,developerText,devTimeText,devTemperatureText,isoLabel,isoText,developerDilution"
+                    tools:layout_editor_absoluteY="205dp" />
 
-            <TextView
-                android:id="@+id/stopBathText"
-                style="@style/FormLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:text='@{model.stopBath.concat(":")}'
-                app:layout_constrainedWidth="true"
-                app:layout_constraintEnd_toStartOf="@+id/stopTimeText"
-                app:layout_constraintHorizontal_bias="0.0"
-                app:layout_constraintHorizontal_chainStyle="packed"
-                app:layout_constraintStart_toEndOf="@+id/fixerImage"
-                app:layout_constraintTop_toTopOf="@+id/fixerImage"
-                tools:text="@string/type_stop_bath" />
+                <ImageView
+                    android:id="@+id/fixerImage"
+                    android:layout_width="@dimen/icon_std"
+                    android:layout_height="@dimen/icon_std"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="24dp"
+                    android:contentDescription="@string/label_date"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/underDeveloper"
+                    app:srcCompat="@drawable/ic_kolba_24dp" />
 
-            <TextView
-                android:id="@+id/stopTimeText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:text="@{model.developmentInfoLiveData.stopTime}"
-                android:textColor="@color/colorAccent"
-                android:textSize="@dimen/txt_normal"
-                app:layout_constraintBaseline_toBaselineOf="@+id/stopBathText"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintStart_toEndOf="@+id/stopBathText"
-                tools:text="00:40" />
+                <TextView
+                    android:id="@+id/stopBathText"
+                    style="@style/FormLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:text='@{model.stopBath.concat(":")}'
+                    app:layout_constrainedWidth="true"
+                    app:layout_constraintEnd_toStartOf="@+id/stopTimeText"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toEndOf="@+id/fixerImage"
+                    app:layout_constraintTop_toTopOf="@+id/fixerImage"
+                    tools:text="@string/type_stop_bath" />
 
-            <TextView
-                android:id="@+id/fixerText"
-                style="@style/FormLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="8dp"
-                android:text='@{model.fixer.concat(":")}'
-                app:layout_constrainedWidth="true"
-                app:layout_constraintEnd_toStartOf="@+id/fixerTimeText"
-                app:layout_constraintHorizontal_bias="0.0"
-                app:layout_constraintHorizontal_chainStyle="packed"
-                app:layout_constraintStart_toEndOf="@+id/fixerImage"
-                app:layout_constraintTop_toBottomOf="@+id/stopBathText"
-                tools:text="@string/type_fixer" />
+                <TextView
+                    android:id="@+id/stopTimeText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:text="@{model.developmentInfoLiveData.stopTime}"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="@dimen/txt_normal"
+                    app:layout_constraintBaseline_toBaselineOf="@+id/stopBathText"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toEndOf="@+id/stopBathText"
+                    tools:text="00:40" />
 
-            <TextView
-                android:id="@+id/fixerTimeText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:text="@{model.fixTime}"
-                android:textColor="@color/colorAccent"
-                android:textSize="@dimen/txt_normal"
-                app:layout_constraintBaseline_toBaselineOf="@+id/fixerText"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintStart_toEndOf="@+id/fixerText"
-                tools:text="05:40" />
+                <TextView
+                    android:id="@+id/fixerText"
+                    style="@style/FormLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:text='@{model.fixer.concat(":")}'
+                    app:layout_constrainedWidth="true"
+                    app:layout_constraintEnd_toStartOf="@+id/fixerTimeText"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toEndOf="@+id/fixerImage"
+                    app:layout_constraintTop_toBottomOf="@+id/stopBathText"
+                    tools:text="@string/type_fixer" />
 
-            <androidx.constraintlayout.widget.Barrier
-                android:id="@+id/underFixer"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:barrierDirection="bottom"
-                app:constraint_referenced_ids="fixerTimeText,stopBathText,fixerText,stopTimeText,fixerImage" />
+                <TextView
+                    android:id="@+id/fixerTimeText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:text="@{model.fixTime}"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="@dimen/txt_normal"
+                    app:layout_constraintBaseline_toBaselineOf="@+id/fixerText"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toEndOf="@+id/fixerText"
+                    tools:text="05:40" />
 
-            <ImageView
-                android:id="@+id/washImage"
-                android:layout_width="@dimen/icon_std"
-                android:layout_height="@dimen/icon_std"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="24dp"
-                android:contentDescription="@string/label_date"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/underFixer"
-                app:srcCompat="@drawable/ic_wash_24dp" />
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/underFixer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="fixerTimeText,stopBathText,fixerText,stopTimeText,fixerImage" />
 
-            <TextView
-                android:id="@+id/fixRemovalText"
-                style="@style/FormLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="@string/label_fix_removal"
-                app:layout_constraintStart_toEndOf="@+id/washImage"
-                app:layout_constraintTop_toTopOf="@+id/washImage" />
+                <ImageView
+                    android:id="@+id/washImage"
+                    android:layout_width="@dimen/icon_std"
+                    android:layout_height="@dimen/icon_std"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="24dp"
+                    android:contentDescription="@string/label_date"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/underFixer"
+                    app:srcCompat="@drawable/ic_wash_24dp" />
 
-            <TextView
-                android:id="@+id/washText"
-                style="@style/FormLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="8dp"
-                android:text="@string/label_final_wash"
-                app:layout_constraintStart_toEndOf="@+id/washImage"
-                app:layout_constraintTop_toBottomOf="@+id/fixRemovalText" />
+                <TextView
+                    android:id="@+id/fixRemovalText"
+                    style="@style/FormLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/label_fix_removal"
+                    app:layout_constraintStart_toEndOf="@+id/washImage"
+                    app:layout_constraintTop_toTopOf="@+id/washImage" />
 
-            <TextView
-                android:id="@+id/rinseAidText"
-                style="@style/FormLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="8dp"
-                android:text="@string/label_rinse_aid"
-                app:layout_constraintStart_toEndOf="@+id/washImage"
-                app:layout_constraintTop_toBottomOf="@+id/washText" />
+                <TextView
+                    android:id="@+id/washText"
+                    style="@style/FormLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/label_final_wash"
+                    app:layout_constraintStart_toEndOf="@+id/washImage"
+                    app:layout_constraintTop_toBottomOf="@+id/fixRemovalText" />
 
-            <TextView
-                android:id="@+id/fixRemovalTime"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="@{model.developmentInfoLiveData.fixRemovalTime}"
-                android:textColor="@color/colorAccent"
-                android:textSize="@dimen/txt_normal"
-                app:layout_constraintBaseline_toBaselineOf="@+id/fixRemovalText"
-                app:layout_constraintStart_toEndOf="@+id/fixRemovalText"
-                tools:text="00:30" />
+                <TextView
+                    android:id="@+id/rinseAidText"
+                    style="@style/FormLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/label_rinse_aid"
+                    app:layout_constraintStart_toEndOf="@+id/washImage"
+                    app:layout_constraintTop_toBottomOf="@+id/washText" />
 
-            <TextView
-                android:id="@+id/washTime"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="@{model.developmentInfoLiveData.finalWashTime}"
-                android:textColor="@color/colorAccent"
-                android:textSize="@dimen/txt_normal"
-                app:layout_constraintBaseline_toBaselineOf="@+id/washText"
-                app:layout_constraintStart_toEndOf="@+id/washText"
-                tools:text="10:00" />
+                <TextView
+                    android:id="@+id/fixRemovalTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@{model.developmentInfoLiveData.fixRemovalTime}"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="@dimen/txt_normal"
+                    app:layout_constraintBaseline_toBaselineOf="@+id/fixRemovalText"
+                    app:layout_constraintStart_toEndOf="@+id/fixRemovalText"
+                    tools:text="00:30" />
 
-            <TextView
-                android:id="@+id/rinseAidTime"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="@{model.developmentInfoLiveData.rinseAidTime}"
-                android:textColor="@color/colorAccent"
-                android:textSize="@dimen/txt_normal"
-                app:layout_constraintBaseline_toBaselineOf="@+id/rinseAidText"
-                app:layout_constraintStart_toEndOf="@+id/rinseAidText"
-                tools:text="00:30" />
+                <TextView
+                    android:id="@+id/washTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@{model.developmentInfoLiveData.finalWashTime}"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="@dimen/txt_normal"
+                    app:layout_constraintBaseline_toBaselineOf="@+id/washText"
+                    app:layout_constraintStart_toEndOf="@+id/washText"
+                    tools:text="10:00" />
 
-            <androidx.constraintlayout.widget.Barrier
-                android:id="@+id/underWash"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:barrierDirection="bottom"
-                app:constraint_referenced_ids="washTime,rinseAidText,rinseAidTime,washText,fixRemovalText,washImage,fixRemovalTime" />
+                <TextView
+                    android:id="@+id/rinseAidTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@{model.developmentInfoLiveData.rinseAidTime}"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="@dimen/txt_normal"
+                    app:layout_constraintBaseline_toBaselineOf="@+id/rinseAidText"
+                    app:layout_constraintStart_toEndOf="@+id/rinseAidText"
+                    tools:text="00:30" />
 
-            <ImageView
-                android:id="@+id/agitationImage"
-                android:layout_width="@dimen/icon_std"
-                android:layout_height="@dimen/icon_std"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="24dp"
-                android:contentDescription="@string/label_date"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/underWash"
-                app:srcCompat="@drawable/ic_reload_24" />
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/underWash"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="washTime,rinseAidText,rinseAidTime,washText,fixRemovalText,washImage,fixRemovalTime" />
 
-            <TextView
-                android:id="@+id/textView13"
-                style="@style/FormLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="@string/accord_head_agitation"
-                app:layout_constraintStart_toEndOf="@+id/agitationImage"
-                app:layout_constraintTop_toTopOf="@+id/agitationImage" />
+                <ImageView
+                    android:id="@+id/agitationImage"
+                    android:layout_width="@dimen/icon_std"
+                    android:layout_height="@dimen/icon_std"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="24dp"
+                    android:contentDescription="@string/label_date"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/underWash"
+                    app:srcCompat="@drawable/ic_reload_24" />
 
-            <TextView
-                android:id="@+id/agitationSchemeText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="8dp"
-                android:text="@{model.agitationScheme}"
-                android:textColor="@color/colorAccent"
-                android:textSize="@dimen/txt_normal"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/agitationImage"
-                app:layout_constraintTop_toBottomOf="@+id/textView13"
-                tools:text="01:00 / 00:10 / 01:00" />
+                <TextView
+                    android:id="@+id/textView13"
+                    style="@style/FormLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/accord_head_agitation"
+                    app:layout_constraintStart_toEndOf="@+id/agitationImage"
+                    app:layout_constraintTop_toTopOf="@+id/agitationImage" />
 
-            <androidx.constraintlayout.widget.Barrier
-                android:id="@+id/underAgitation"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:barrierDirection="bottom"
-                app:constraint_referenced_ids="agitationImage,agitationSchemeText,textView13"
-                tools:layout_editor_absoluteY="477dp" />
+                <TextView
+                    android:id="@+id/agitationSchemeText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:text="@{model.agitationScheme}"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="@dimen/txt_normal"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/agitationImage"
+                    app:layout_constraintTop_toBottomOf="@+id/textView13"
+                    tools:text="01:00 / 00:10 / 01:00" />
 
-            <androidx.constraintlayout.widget.Group
-                android:id="@+id/devInfoGroup"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:visibility="@{model.developmentInfoLiveData != null ? View.VISIBLE : View.GONE}"
-                app:constraint_referenced_ids="underDate,developmentImage,isoText,agitationImage,developerText,fixRemovalText,washTime,rinseAidText,isoLabel,fixerImage,washText,underDeveloper,dateTimeText,washImage,underWash,fixerText,dateImage,stopTimeText,rinseAidTime,devTimeText,fixRemovalTime,devTemperatureText,textView13,agitationSchemeText,underFixer,stopBathText,fixerTimeText" />
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/underAgitation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="agitationImage,agitationSchemeText,textView13"
+                    tools:layout_editor_absoluteY="477dp" />
 
-            <Button
-                android:id="@+id/editButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="24dp"
-                android:layout_marginEnd="8dp"
-                android:text="@string/label_edit"
-                android:visibility='@{model.developmentInfoLiveData == null ? View.VISIBLE : View.GONE}'
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/filmBrandText"
-                tools:visibility="gone" />
+                <androidx.constraintlayout.widget.Group
+                    android:id="@+id/devInfoGroup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="@{model.developmentInfoLiveData != null ? View.VISIBLE : View.GONE}"
+                    app:constraint_referenced_ids="underDate,developmentImage,isoText,agitationImage,developerText,fixRemovalText,washTime,rinseAidText,isoLabel,fixerImage,washText,underDeveloper,dateTimeText,washImage,underWash,fixerText,dateImage,stopTimeText,rinseAidTime,devTimeText,fixRemovalTime,devTemperatureText,textView13,agitationSchemeText,underFixer,stopBathText,fixerTimeText" />
 
-            <TextView
-                android:id="@+id/notesText"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="24dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginBottom="16dp"
-                android:text="@{model.developmentInfoLiveData.notes}"
-                android:textSize="@dimen/txt_normal"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/underAgitation" />
+                <Button
+                    android:id="@+id/editButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="@string/label_edit"
+                    android:visibility='@{model.developmentInfoLiveData == null ? View.VISIBLE : View.GONE}'
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/filmBrandText"
+                    tools:visibility="gone" />
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    android:id="@+id/notesText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:text="@{model.developmentInfoLiveData.notes}"
+                    android:textSize="@dimen/txt_normal"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/underAgitation" />
 
-    </androidx.core.widget.NestedScrollView>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
 </layout>

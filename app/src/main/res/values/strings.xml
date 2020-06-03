@@ -144,5 +144,14 @@
     <string name="default_developer">Developer</string>
     <string name="default_fixer">Fixer</string>
     <string name="default_stop_bath">Stop bath</string>
+    <string name="exp_tpl_frames">Frames</string>
+    <string name="exp_tpl_frame_notes">Frame Notes</string>
+    <string name="exp_tpl_film_notes">Film Notes</string>
+    <string name="exp_tpl_dev_notes">Development Notes</string>
+    <string name="exp_tpl_dev_info">Development Info</string>
+    <string name="exp_tpl_washing">Washing</string>
+    <string name="notif_pdf_export_completed">PDF export completed</string>
+    <string name="notif_pdf_export_failed">PDF export failed</string>
+    <string name="error_cannot_open_file">File cannot be opened</string>
 
 </resources>

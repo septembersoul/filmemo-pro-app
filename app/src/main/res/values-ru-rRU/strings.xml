@@ -137,4 +137,13 @@
     <string name="default_stop_bath">Стоп-ванна</string>
     <string name="dlg_remove_dev_info">Удалить данные проявки?</string>
     <string name="menu_pdf_exp">Экспорт в PDF</string>
+    <string name="exp_tpl_frames">Кадры</string>
+    <string name="exp_tpl_frame_notes">Заметки по кадрам</string>
+    <string name="exp_tpl_film_notes">Заметки по пленке</string>
+    <string name="exp_tpl_dev_notes">Заметки по проявке</string>
+    <string name="exp_tpl_dev_info">Данные проявки</string>
+    <string name="exp_tpl_washing">Промывка</string>
+    <string name="notif_pdf_export_completed">Экспорт PDF завершен</string>
+    <string name="notif_pdf_export_failed">"Не удалось экспортировать PDF "</string>
+    <string name="error_cannot_open_file">Невозможно открыть файл</string>
 </resources>

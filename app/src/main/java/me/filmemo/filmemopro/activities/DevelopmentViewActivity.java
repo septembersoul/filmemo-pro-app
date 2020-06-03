@@ -1,31 +1,45 @@
 package me.filmemo.filmemopro.activities;
 
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.res.Resources;
+import android.net.Uri;
 import android.os.Bundle;
-import android.text.Html;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.app.JobIntentService;
 import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
+
+import com.google.android.material.snackbar.Snackbar;
 
 import java.io.File;
 
-import io.github.lucasfsc.html2pdf.Html2Pdf;
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.databinding.ContentDevelopmentViewBinding;
 import me.filmemo.filmemopro.db.DevelopmentInfo;
 import me.filmemo.filmemopro.model.DevelopmentInfoViewModel;
-import me.filmemo.filmemopro.util.StorageUtil;
+import me.filmemo.filmemopro.service.PdfExportService;
+import me.filmemo.filmemopro.util.StringUtil;
 
+/**
+ * Viewer activity for film development information.
+ */
 public class DevelopmentViewActivity extends SecondaryDrawerActivity {
+
+    private static final int EXPORT_JOB_ID = 7777;
 
     private String filmId;
     private DevelopmentInfoViewModel viewModel;
+
+    private BroadcastReceiver exportReceiver;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +54,10 @@ public class DevelopmentViewActivity extends SecondaryDrawerActivity {
         binding.setModel(viewModel);
 
         binding.getRoot().findViewById(R.id.editButton).setOnClickListener(v -> edit());
+
+        initReceivers();
+        IntentFilter filter = new IntentFilter(PdfExportService.BROADCAST_ACTION);
+        LocalBroadcastManager.getInstance(this).registerReceiver(exportReceiver, filter);
     }
 
     @Override
@@ -60,7 +78,7 @@ public class DevelopmentViewActivity extends SecondaryDrawerActivity {
                 remove();
                 return true;
             case R.id.pdf:
-                testPdfExport();
+                exportToPDF();
                 return true;
         }
         return super.onOptionsItemSelected(item);
@@ -102,72 +120,46 @@ public class DevelopmentViewActivity extends SecondaryDrawerActivity {
         }
     }
 
-    private void testPdfExport() {
-        Html2Pdf.Companion.Builder builder = new Html2Pdf.Companion.Builder();
-        Html2Pdf converter = builder.context(this)
-                .file(new File(StorageUtil.getBackupDirPath() + "/pdftest.pdf"))
-                .html("<style>\n" +
-                        "        table,\n" +
-                        "        th,\n" +
-                        "        td {\n" +
-                        "            border: 1px solid black;\n" +
-                        "            border-spacing: 0;\n" +
-                        "            font-size: 12px;\n" +
-                        "        }\n" +
-                        "        td {\n" +
-                        "            padding: 4px;\n" +
-                        "        }\n" +
-                        "\n" +
-                        "    </style>\n" +
-                        "    <div style='font-size: 16px;'>\n" +
-                        "        <div style='text-align: center;'>\n" +
-                        "            <h1>Balaklava Mayak</h1>\n" +
-                        "        </div>\n" +
-                        "        <div style='text-align: center;'>\n" +
-                        "            <h3>2020-01-01 12:00</h3>\n" +
-                        "        </div>\n" +
-                        "        <div style='text-align: center;'>\n" +
-                        "            <span style='margin-right: 20px'><b>Ilford PANF</b></span>\n" +
-                        "            <span style='margin-right: 20px'><b>ISO: </b>50(100)</span>\n" +
-                        "            <span><b>135</b></span>\n" +
-                        "        </div>\n" +
-                        "        <hr/>\n" +
-                        "\n" +
-                        "        <div style='margin-top: 40px'>\n" +
-                        "            <h3 style='text-transform: uppercase; text-align: center'>frames</h3>\n" +
-                        "            <table style='border: 1px solid black;'>\n" +
-                        "                <thead>\n" +
-                        "                    <tr>\n" +
-                        "                        <th>#</th>\n" +
-                        "                        <th>Shutter Speed</th>\n" +
-                        "                        <th>Aperture</th>\n" +
-                        "                        <th>Focus Length</th>\n" +
-                        "                        <th>Camera</th>\n" +
-                        "                        <th>Lens</th>\n" +
-                        "                        <th>Filters</th>\n" +
-                        "                    </tr>\n" +
-                        "                </thead>\n" +
-                        "                <tbody>\n" +
-                        "                    <tr>\n" +
-                        "                        <td>22</td>\n" +
-                        "                        <td>1/2000</td>\n" +
-                        "                        <td>f/16</td>\n" +
-                        "                        <td>50mm</td>\n" +
-                        "                        <td>Minolta Dynax 7</td>\n" +
-                        "                        <td>Rokkor 50mm f/1.4</td>\n" +
-                        "                        <td>Manfrotto ND500<br/>Marumi ND8</td>\n" +
-                        "                    </tr>\n" +
-                        "                </tbody>\n" +
-                        "            </table>\n" +
-                        "        </div>\n" +
-                        "\n" +
-                        "        <div style='margin-top: 40px'>\n" +
-                        "            <h3 style='text-transform: uppercase; text-align: center'>notes</h3>\n" +
-                        "            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum. In culpa qui officia deserunt mollit anim id est laborum.\n" +
-                        "        </div>\n" +
-                        "    </div>" + "<div>"+ Html.escapeHtml("<> <span>asdasd</span>") +"</div>")
-                .build();
-        converter.convertToPdf();
+    private void exportToPDF() {
+        Intent intent = new Intent();
+        intent.putExtra(StdExtras.EXTRA_ID, filmId);
+        JobIntentService.enqueueWork(getApplicationContext(), PdfExportService.class, EXPORT_JOB_ID, intent);
+    }
+
+    private void initReceivers() {
+        exportReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                boolean status = intent.getBooleanExtra(PdfExportService.EXTRA_STATUS, false);
+                String message = intent.getStringExtra(PdfExportService.EXTRA_STATUS_MESS);
+                if(!status) {
+                    if(StringUtil.isBlank(message)) message = getResources().getString(R.string.notif_pdf_export_failed);
+                    Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show();
+                } else {
+                    String filePath = intent.getStringExtra(PdfExportService.EXTRA_FILE_PATH);
+                    Snackbar snackbar = Snackbar.make(findViewById(R.id.coordinator),
+                            R.string.notif_pdf_export_completed, Snackbar.LENGTH_LONG);
+                    if(filePath != null) {
+                        snackbar.setAction(R.string.menu_view, v -> openFile(filePath));
+                    }
+                    snackbar.show();
+                }
+            }
+        };
+    }
+
+    private void openFile(String filePath) {
+        // https://stackoverflow.com/questions/38200282/android-os-fileuriexposedexception-file-storage-emulated-0-test-txt-exposed
+        
+        Uri selectedUri = Uri.fromFile(new File(filePath));
+        Intent intent = new Intent(Intent.ACTION_VIEW);
+        intent.setDataAndType(selectedUri, "application/pdf");
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        if (intent.resolveActivityInfo(getPackageManager(), 0) != null) {
+            startActivity(intent);
+        } else {
+            Toast.makeText(getApplicationContext(), R.string.error_cannot_open_file, Toast.LENGTH_LONG).show();
+        }
     }
 
 }

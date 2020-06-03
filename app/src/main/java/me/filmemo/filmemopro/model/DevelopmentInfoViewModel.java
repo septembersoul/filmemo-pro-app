@@ -4,15 +4,11 @@ package me.filmemo.filmemopro.model;
  */
 
 import android.app.Application;
-import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.Transformations;
-
-import java.util.ArrayList;
-import java.util.List;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.db.AbstractCUDAsyncTask;
@@ -20,6 +16,7 @@ import me.filmemo.filmemopro.db.DB;
 import me.filmemo.filmemopro.db.DevelopmentInfo;
 import me.filmemo.filmemopro.db.DevelopmentInfoCUDTask;
 import me.filmemo.filmemopro.db.FilmRoll;
+import me.filmemo.filmemopro.util.DataUtil;
 import me.filmemo.filmemopro.util.StringUtil;
 
 public class DevelopmentInfoViewModel extends AndroidViewModel {
@@ -104,35 +101,10 @@ public class DevelopmentInfoViewModel extends AndroidViewModel {
     /////////////////////////////////////////////
 
     private void transformFixTime() {
-        fixTime = Transformations.map(developmentInfoLiveData, develInfo -> {
-            List<String> vals = new ArrayList<>();
-            if(develInfo != null) {
-                if (!StringUtil.isBlank(develInfo.getFixTimeA())) {
-                    vals.add(develInfo.getFixTimeA());
-                }
-                if (!StringUtil.isBlank(develInfo.getFixTimeB())) {
-                    vals.add(develInfo.getFixTimeB());
-                }
-            }
-            return TextUtils.join(" + ", vals);
-        });
+        fixTime = Transformations.map(developmentInfoLiveData, DataUtil::fixingTimeString);
     }
 
     private void transformAgitation() {
-        agitationScheme = Transformations.map(developmentInfoLiveData, develInfo -> {
-            List<String> vals = new ArrayList<>();
-            if(develInfo != null) {
-                if (!StringUtil.isBlank(develInfo.getAgitationStart())) {
-                    vals.add(develInfo.getAgitationStart());
-                }
-                if (!StringUtil.isBlank(develInfo.getAgitationFurther())) {
-                    vals.add(develInfo.getAgitationFurther());
-                }
-                if (!StringUtil.isBlank(develInfo.getAgitationRepeat())) {
-                    vals.add(develInfo.getAgitationRepeat());
-                }
-            }
-            return TextUtils.join(" / ", vals);
-        });
+        agitationScheme = Transformations.map(developmentInfoLiveData, DataUtil::agitationSchemeString);
     }
 }

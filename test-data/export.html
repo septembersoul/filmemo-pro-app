@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+</head>
+
+<body>
+<style>
+        #root {
+            font-size: 12px;
+        }
+
+        .center-text {
+            text-align: center;
+        }
+
+        .upper {
+            text-transform: uppercase;
+        }
+
+        .section {
+            margin-top: 40px;
+        }
+
+        .float-fix {
+            height: 0;
+            overflow: hidden;
+            clear: both;
+        }
+
+        .dev-tables table {
+            float: left;
+            margin-right: 16px;
+            margin-bottom: 16px;
+        }
+
+        .dev-tables table:last-child {
+            margin-right: 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            margin: 12px 0;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+            border-spacing: 0;
+            font-size: 12px;
+        }
+
+        th,
+        td {
+            padding: 4px;
+        }
+
+    </style>
+<div id='root'>
+    <div class='center-text'>
+        <h1>Balaklava Mayak</h1>
+    </div>
+    <div class='center-text'>
+        <h3>2020-01-01 12:00</h3>
+    </div>
+    <div class='center-text'>
+        <span style='margin-right: 20px'><b>Ilford PANF</b></span>
+        <span style='margin-right: 20px'><b>ISO: </b>50(100)</span>
+        <span><b>135</b></span>
+    </div>
+    <hr/>
+
+    <div class='section'>
+        <h3 class='center-text upper'>frames</h3>
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Shutter Speed</th>
+                <th>Aperture</th>
+                <th>Focus Length</th>
+                <th>Camera</th>
+                <th>Lens</th>
+                <th>Filters</th>
+            </tr>
+            <tr>
+                <td>22</td>
+                <td>2020-01-02 22:00</td>
+                <td>1/2000</td>
+                <td>f/16</td>
+                <td>50mm</td>
+                <td>Minolta Dynax 7</td>
+                <td>Rokkor 50mm f/1.4</td>
+                <td>Manfrotto ND500<br/>Marumi ND8<br/></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class='section'>
+        <h3 class='center-text upper'>frame notes</h3>
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Note</th>
+            </tr>
+            <tr>
+                <td>22</td>
+                <td>Lorem ipsum dolor sit amet, consectetur adipiscing elit</td>
+            </tr>
+        </table>
+    </div>
+    <div class='section'>
+        <h3 class='center-text upper'>film notes</h3>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum. In culpa qui officia deserunt mollit anim id est laborum.
+    </div>
+
+    <hr/>
+
+    <div class='section'>
+        <h3 class='center-text upper'>development info</h3>
+        <h3 class='center-text'>2020-01-01 12:00</h3>
+        <div class="dev-tables">
+            <table>
+                <tr>
+                    <th>Developer</th>
+                    <th>Time</th>
+                    <th>Temperature</th>
+                    <th>Dilution</th>
+                    <th>ISO</th>
+                </tr>
+                <tr>
+                    <td>Ilford ID11</td>
+                    <td>07:00</td>
+                    <td>20&deg;C</td>
+                    <td>1+1</td>
+                    <td>125</td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <th>Stop bath</th>
+                    <th>Time</th>
+                </tr>
+                <tr>
+                    <td>ILFOSTOP</td>
+                    <td>07:00</td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <th>Fixer</th>
+                    <th>Time</th>
+                </tr>
+                <tr>
+                    <td>Ilford Rapid Fixer</td>
+                    <td>07:00</td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <th>Washing</th>
+                    <th>Time</th>
+                </tr>
+                <tr>
+                    <td>Fix removal</td>
+                    <td>07:00</td>
+                </tr>
+                <tr>
+                    <td>Final wash</td>
+                    <td>07:00</td>
+                </tr>
+                <tr>
+                    <td>Rinse aid</td>
+                    <td>07:00</td>
+                </tr>
+            </table>
+            <div class="float-fix"></div>
+        </div>
+    </div>
+
+    <div class='section'>
+        <h3 class='center-text upper'>development notes</h3>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum. In culpa qui officia deserunt mollit anim id est laborum.
+    </div>
+</div>
+</body>
+
+</html>

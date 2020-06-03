@@ -1,13 +1,9 @@
 package me.filmemo.filmemopro.service;
 
 import android.content.Intent;
-import android.os.Build;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
-import androidx.core.app.JobIntentService;
-import androidx.core.app.NotificationCompat;
-import androidx.core.app.NotificationManagerCompat;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import java.io.File;
@@ -15,11 +11,9 @@ import java.io.FileNotFoundException;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.ReadOnlyStorageException;
-import me.filmemo.filmemopro.activities.MainActivity;
 import me.filmemo.filmemopro.util.StorageUtil;
-import me.filmemo.filmemopro.util.StringUtil;
 
-abstract public class AbstractBackupService extends JobIntentService {
+abstract public class AbstractBackupService extends AbstractService {
 
     public static final String EXTRA_BACKUP_STATUS = "me.filmemo.filmemopro.service.BACKUP_STATUS";
     public static final String EXTRA_BACKUP_STATUS_MESS = "me.filmemo.filmemopro.service.BACKUP_STATUS_MESSAGE";
@@ -101,23 +95,7 @@ abstract public class AbstractBackupService extends JobIntentService {
      */
     protected void postStatus(boolean failed, String message) {
         String title = failed ? getFailedNotificationTitle() : getSuccessNotificationTitle();
-
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
-            message = !StringUtil.isBlank(message) ? title + ". " + message : title;
-            title = getResources().getString(R.string.app_name);
-        }
-
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, MainActivity.STATUS_CHANNEL)
-                .setSmallIcon(R.drawable.ic_filmemo_notif)
-                .setContentTitle(title)
-                .setContentText(message)
-//                .setContentText("Much longer text that cannot fit one line...")
-//                .setStyle(new NotificationCompat.BigTextStyle()
-//                        .bigText("Much longer text that cannot fit one line..."))
-                .setPriority(NotificationCompat.PRIORITY_DEFAULT);
-
-        NotificationManagerCompat notificationManager = NotificationManagerCompat.from(this);
-        notificationManager.notify(601, builder.build());
+        postStatus(title, message, 601);
     }
 
 }
