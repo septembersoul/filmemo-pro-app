@@ -146,4 +146,6 @@
     <string name="notif_pdf_export_completed">Экспорт PDF завершен</string>
     <string name="notif_pdf_export_failed">"Не удалось экспортировать PDF "</string>
     <string name="error_cannot_open_file">Невозможно открыть файл</string>
+    <string name="title_activity_export_manager">Экспортированные файлы</string>
+    <string name="action_flush_files">Удалить все файлы</string>
 </resources>

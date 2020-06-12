@@ -20,7 +20,7 @@
         <activity
             android:name=".activities.DevelopmentViewActivity"
             android:label="@string/title_activity_development_view"
-            android:theme="@style/AppTheme.NoActionBar"></activity>
+            android:theme="@style/AppTheme.NoActionBar"/>
         <activity
             android:name=".activities.EditDevelopmentActivity"
             android:label="@string/title_activity_edit_development"
@@ -108,6 +108,10 @@
             android:label="@string/title_activity_backup"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
+            android:name=".activities.ExportManagerActivity"
+            android:label="@string/title_activity_export_manager"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
             android:name=".activities.SettingsActivity"
             android:label="@string/title_activity_settings" />
 
@@ -125,8 +129,8 @@
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="me.filmemo.filmemopro.fileprovider"
+            android:name=".FileProvider"
+            android:authorities="${applicationId}.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data

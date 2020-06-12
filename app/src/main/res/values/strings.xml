@@ -153,5 +153,7 @@
     <string name="notif_pdf_export_completed">PDF export completed</string>
     <string name="notif_pdf_export_failed">PDF export failed</string>
     <string name="error_cannot_open_file">File cannot be opened</string>
+    <string name="title_activity_export_manager">Exported Files</string>
+    <string name="action_flush_files">Remove All Files</string>
 
 </resources>

@@ -22,10 +22,15 @@ public class BackupListRecyclerAdapter extends RecyclerView.Adapter<BackupListRe
 
     private List<File> files;
     private final View.OnClickListener clickListener;
+    private boolean useDateAsTitle = true;
 
     public BackupListRecyclerAdapter(List<File> files, View.OnClickListener clickListener) {
         this.files = files;
         this.clickListener = clickListener;
+    }
+
+    public void setUseDateAsTitle(boolean useDateAsTitle) {
+        this.useDateAsTitle = useDateAsTitle;
     }
 
     @NonNull
@@ -43,7 +48,7 @@ public class BackupListRecyclerAdapter extends RecyclerView.Adapter<BackupListRe
                 holder.getMenuButton().setTag(tag);
                 holder.itemView.setTag(tag);
                 holder.itemView.setOnClickListener(clickListener);
-                holder.updateUI();
+                holder.updateUI(useDateAsTitle);
             }
         }
     }
@@ -72,21 +77,25 @@ public class BackupListRecyclerAdapter extends RecyclerView.Adapter<BackupListRe
             menuButton = itemView.findViewById(R.id.menuButton);
         }
 
-        void updateUI () {
+        void updateUI (boolean useDateAsTitle) {
             File file = (File) itemView.getTag();
             fileSize.setText(StorageUtil.userFriendlyFileSize(file.length()));
-            try {
-                Date creationDate = new SimpleDateFormat(StorageUtil.FILE_NAME_DATE_PATTERN, Locale.getDefault())
-                        .parse(
-                            StorageUtil.parseDateStringFromBackupName(file.getName())
-                        );
-                fileDate.setText(fileDateFormat.format(creationDate));
-            } catch (Exception ex) {
+            if(useDateAsTitle) {
                 try {
-                    this.fileDate.setText(fileDateFormat.format(new Date(file.lastModified())));
-                } catch (Exception ex2) {
-                    fileDate.setText("????");
+                    Date creationDate = new SimpleDateFormat(StorageUtil.FILE_NAME_DATE_PATTERN, Locale.getDefault())
+                            .parse(
+                                    StorageUtil.parseDateStringFromBackupName(file.getName())
+                            );
+                    fileDate.setText(fileDateFormat.format(creationDate));
+                } catch (Exception ex) {
+                    try {
+                        this.fileDate.setText(fileDateFormat.format(new Date(file.lastModified())));
+                    } catch (Exception ex2) {
+                        fileDate.setText("????");
+                    }
                 }
+            } else {
+                fileDate.setText(file.getName());
             }
         }
 

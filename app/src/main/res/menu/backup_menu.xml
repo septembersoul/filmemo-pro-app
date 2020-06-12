@@ -15,9 +15,10 @@
         android:id="@+id/action_flush_backups"
         android:name="@string/action_flush_backups"
         android:checkable="false"
-        android:icon="@android:drawable/ic_menu_delete"
+        android:icon="@drawable/ic_trash_can"
         android:orderInCategory="100"
         android:title="@string/action_settings"
+        app:iconTint="@color/white"
         app:showAsAction="ifRoom" />
 
 </menu>

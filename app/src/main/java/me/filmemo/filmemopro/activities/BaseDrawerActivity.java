@@ -106,6 +106,9 @@ public abstract class BaseDrawerActivity extends BaseActivity
         else if(id == R.id.nav_backup) {
             intent = new Intent(this, BackupManagerActivity.class);
         }
+        else if(id == R.id.nav_export) {
+            intent = new Intent(this, ExportManagerActivity.class);
+        }
 
         if (intent != null && intent.resolveActivity(getPackageManager()) != null) {
             startActivity(intent);

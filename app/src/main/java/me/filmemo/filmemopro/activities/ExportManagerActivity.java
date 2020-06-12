@@ -1,0 +1,212 @@
+package me.filmemo.filmemopro.activities;
+
+import android.content.Intent;
+import android.content.res.Resources;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.PopupMenu;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.FileProvider;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.io.File;
+import java.util.ArrayList;
+
+import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.model.AbstractFileListViewModel;
+import me.filmemo.filmemopro.model.ExportFileListViewModel;
+import me.filmemo.filmemopro.util.StorageUtil;
+import me.filmemo.filmemopro.view.BackupListRecyclerAdapter;
+
+public class ExportManagerActivity extends AbstractTogglePlaceholderActivity implements View.OnClickListener {
+
+    private AbstractFileListViewModel viewModel;
+    private BackupListRecyclerAdapter recyclerViewAdapter;
+    private ImageView background;
+
+    private RecyclerView recyclerView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        getLayoutInflater().inflate(R.layout.content_export_manager, getContentFrame());
+
+        background = findViewById(R.id.background);
+
+        recyclerView = findViewById(R.id.fileList);
+        recyclerViewAdapter = new BackupListRecyclerAdapter(new ArrayList<>(), this);
+        recyclerViewAdapter.setUseDateAsTitle(false);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.setAdapter(recyclerViewAdapter);
+
+        viewModel = new ViewModelProvider(this).get(ExportFileListViewModel.class);
+        viewModel.getFileList().observe(ExportManagerActivity.this, files -> {
+            recyclerViewAdapter.setList(files);
+            toggleContentView(!files.isEmpty());
+        });
+        viewModel.reloadFiles();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        getNavigationView().setCheckedItem(R.id.nav_export);
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        // Inflate the menu; this adds items to the action bar if it is present.
+        getMenuInflater().inflate(R.menu.menu_export_manager, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.action_flush_files) {
+            confirmFlushFiles();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    @Override
+    public void onClick(View v) {
+        File tag = (File) v.getTag();
+        if(tag != null) {
+            openFile(tag);
+        }
+    }
+
+    public void showPopup(View v) {
+        File tag = (File) v.getTag();
+        PopupMenu popup = new PopupMenu(this, v);
+        popup.setOnMenuItemClickListener(item -> {
+            switch (item.getItemId()) {
+                case R.id.view:
+                    openFile(tag);
+                    return true;
+                case R.id.send:
+                    shareFile(tag);
+                    return true;
+                case R.id.remove:
+                    confirmRemoveFile(tag);
+                    return true;
+                case R.id.show_folder:
+                    showInFolder();
+                    return true;
+                default:
+                    return false;
+            }
+        });
+        MenuInflater inflater = popup.getMenuInflater();
+        inflater.inflate(R.menu.menu_export_list_item, popup.getMenu());
+        popup.show();
+    }
+
+    @Override
+    protected View getPlaceholderView() {
+        return background;
+    }
+
+    @Override
+    protected View getContentView() {
+        return recyclerView;
+    }
+
+    private void confirmFlushFiles() {
+        Resources resources = getResources();
+        new AlertDialog.Builder(this)
+                .setTitle(resources.getString(R.string.dlg_flush_backups))
+//                .setMessage(resources.getString(R.string.dlg_remove_film_msg))
+                .setIcon(android.R.drawable.ic_dialog_alert)
+                .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> flushFiles())
+                .setNegativeButton(android.R.string.no, null).show();
+    }
+
+    private void confirmRemoveFile(File file) {
+        Resources resources = getResources();
+        new AlertDialog.Builder(this)
+                .setTitle(resources.getString(R.string.dlg_remove_file))
+//                .setMessage(resources.getString(R.string.dlg_remove_film_msg))
+                .setIcon(android.R.drawable.ic_dialog_alert)
+                .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> removeFile(file))
+                .setNegativeButton(android.R.string.no, null).show();
+    }
+
+    private void flushFiles() {
+        try {
+            StorageUtil.deleteDirectory(
+                    new File(StorageUtil.getExportDirPath())
+            );
+            viewModel.flushFileList();
+//            toggleFileListView(false);
+        } catch (Exception ex) {
+            Toast.makeText(getApplicationContext(), R.string.error_rm_file_failed, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void removeFile(File file) {
+        try {
+            file.delete();
+            viewModel.removeFile(file);
+        } catch (Exception ex) {
+            Toast.makeText(getApplicationContext(), R.string.error_rm_file_failed, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /**
+     * Triggers "Share" intent for file.
+     *
+     * @param file Backup file
+     */
+    private void shareFile(File file) {
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        if(file.exists()) {
+            intent.setType("application/pdf");
+            intent.putExtra(
+                    Intent.EXTRA_STREAM,
+                    FileProvider.getUriForFile(this, me.filmemo.filmemopro.FileProvider.AUTHORITY, file)
+            );
+            startActivity(intent);
+        }
+    }
+
+    private void showInFolder() {
+        File dir = new File(StorageUtil.getExportDirPath());
+        Uri selectedUri = FileProvider.getUriForFile(this, me.filmemo.filmemopro.FileProvider.AUTHORITY, dir);
+//        Uri selectedUri = Uri.fromFile(new File(StorageUtil.getExportDirPath()));
+        Intent intent = new Intent(Intent.ACTION_VIEW);
+        intent.setDataAndType(selectedUri, "resource/folder");
+        intent.putExtra("org.openintents.extra.ABSOLUTE_PATH", dir.getAbsolutePath());
+
+        if (intent.resolveActivityInfo(getPackageManager(), 0) != null)
+        {
+            startActivity(intent);
+            return;
+        }
+        Toast.makeText(getApplicationContext(), R.string.error_file_explorer_not_found, Toast.LENGTH_LONG).show();
+    }
+
+    private void openFile(File file) {
+        Uri selectedUri = FileProvider.getUriForFile(this, me.filmemo.filmemopro.FileProvider.AUTHORITY, file);
+        Intent intent = new Intent(Intent.ACTION_VIEW);
+        intent.setDataAndType(selectedUri, "application/pdf");
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        if (intent.resolveActivityInfo(getPackageManager(), 0) != null) {
+            startActivity(intent);
+        } else {
+            Toast.makeText(getApplicationContext(), R.string.error_cannot_open_file, Toast.LENGTH_LONG).show();
+        }
+    }
+
+}

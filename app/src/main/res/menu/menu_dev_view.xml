@@ -14,18 +14,10 @@
         android:id="@+id/remove"
         android:name="@string/menu_remove"
         android:checkable="false"
-        android:icon="@android:drawable/ic_menu_delete"
+        android:icon="@drawable/ic_trash_can"
         android:orderInCategory="100"
         android:title="@string/menu_remove"
-        app:showAsAction="ifRoom" />
-
-    <item
-        android:id="@+id/pdf"
-        android:name="@string/menu_pdf_exp"
-        android:checkable="false"
-        android:icon="@android:drawable/ic_menu_crop"
-        android:orderInCategory="100"
-        android:title="@string/menu_pdf_exp"
+        app:iconTint="@color/white"
         app:showAsAction="ifRoom" />
 
 </menu>

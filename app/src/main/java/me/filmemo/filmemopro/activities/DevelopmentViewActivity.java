@@ -13,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.JobIntentService;
+import androidx.core.content.FileProvider;
 import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
@@ -76,9 +77,6 @@ public class DevelopmentViewActivity extends SecondaryDrawerActivity {
                 return true;
             case R.id.remove:
                 remove();
-                return true;
-            case R.id.pdf:
-                exportToPDF();
                 return true;
         }
         return super.onOptionsItemSelected(item);
@@ -149,9 +147,7 @@ public class DevelopmentViewActivity extends SecondaryDrawerActivity {
     }
 
     private void openFile(String filePath) {
-        // https://stackoverflow.com/questions/38200282/android-os-fileuriexposedexception-file-storage-emulated-0-test-txt-exposed
-        
-        Uri selectedUri = Uri.fromFile(new File(filePath));
+        Uri selectedUri = FileProvider.getUriForFile(this, getApplicationContext().getPackageName() + ".fileprovider", new File(filePath));
         Intent intent = new Intent(Intent.ACTION_VIEW);
         intent.setDataAndType(selectedUri, "application/pdf");
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
