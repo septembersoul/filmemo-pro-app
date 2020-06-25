@@ -155,5 +155,10 @@
     <string name="error_cannot_open_file">File cannot be opened</string>
     <string name="title_activity_export_manager">Exported Files</string>
     <string name="action_flush_files">Remove All Files</string>
+    <string name="dlg_remove_all_files">Remove all files?</string>
+    <string name="pref_category_general">General</string>
+    <string name="celsius_scale">Celsius scale</string>
+    <string name="fahrenheit_scale">Fahrenheit scale</string>
+    <string name="pref_temperature_scale">Temperature scale</string>
 
 </resources>

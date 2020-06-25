@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.model.FilmListViewModel;
+import me.filmemo.filmemopro.util.FilmExporter;
 import me.filmemo.filmemopro.view.FilmListRecyclerAdapter;
 
 public class MainActivity extends AbstractTogglePlaceholderActivity implements View.OnClickListener {
@@ -45,6 +46,7 @@ public class MainActivity extends AbstractTogglePlaceholderActivity implements V
     private FilmListViewModel viewModel;
     private ImageView background;
     private RecyclerView recyclerView;
+    private FilmExporter filmExporter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,6 +79,9 @@ public class MainActivity extends AbstractTogglePlaceholderActivity implements V
 
         initRatingDialog();
         checkPermissions();
+
+        filmExporter = new FilmExporter(this, findViewById(R.id.coordinator) );
+        filmExporter.init();
     }
 
     @Override
@@ -107,6 +112,9 @@ public class MainActivity extends AbstractTogglePlaceholderActivity implements V
                     return true;
                 case R.id.editDevelopment:
                     viewDevelopment(tag);
+                    return true;
+                case R.id.pdf_export:
+                    filmExporter.exportToPDF(tag.getId());
                     return true;
                 default:
                     return false;

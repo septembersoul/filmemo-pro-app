@@ -7,5 +7,6 @@
     <item android:title="@string/menu_view_frames" android:id="@+id/viewFrames"/>
     <item android:title="@string/menu_edit_frames" android:id="@+id/editFrames"/>
     <item android:title="@string/menu_development" android:id="@+id/editDevelopment"/>
+    <item android:title="@string/menu_pdf_exp" android:id="@+id/pdf_export"/>
 
 </menu>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/edit"
+        android:name="@string/menu_edit"
+        android:checkable="false"
+        android:icon="@drawable/ic_edit_white_24dp"
+        android:orderInCategory="100"
+        android:title="@string/menu_edit"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/pdf_export"
+        android:name="@string/menu_pdf_exp"
+        android:checkable="false"
+        android:icon="@drawable/ic_pdf_doc"
+        android:orderInCategory="100"
+        android:title="@string/menu_pdf_exp"
+        app:iconTint="@color/white"
+        app:showAsAction="ifRoom" />
+
+</menu>

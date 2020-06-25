@@ -23,12 +23,6 @@ public abstract class BaseDrawerActivity extends BaseActivity
         implements NavigationView.OnNavigationItemSelectedListener
 {
 
-//    public static final int MENU_INDEX_FILMS = 0;
-//    public static final int MENU_INDEX_CAMS = 1;
-//    public static final int MENU_INDEX_LENS = 2;
-//    public static final int MENU_INDEX_FILTERS = 3;
-//    public static final int MENU_INDEX_ABOUT = 4;
-
     private NavigationView navigationView;
     private ActionBarDrawerToggle toggle;
     private FloatingActionButton fab;
@@ -100,9 +94,9 @@ public abstract class BaseDrawerActivity extends BaseActivity
         } else if(id == R.id.nav_chemistry) {
             intent = new Intent(this, ChemistryListActivity.class);
         }
-//        else if(id == R.id.nav_settings) {
-//            intent = new Intent(this, SettingsActivity.class);
-//        }
+        else if(id == R.id.nav_settings) {
+            intent = new Intent(this, SettingsActivity.class);
+        }
         else if(id == R.id.nav_backup) {
             intent = new Intent(this, BackupManagerActivity.class);
         }

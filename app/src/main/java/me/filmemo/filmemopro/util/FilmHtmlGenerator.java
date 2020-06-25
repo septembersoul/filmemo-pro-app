@@ -35,11 +35,16 @@ public class FilmHtmlGenerator {
 
     public String html() {
         begin();
-        addFilmInfo();
-        addFrames();
-        if(!StringUtil.isBlank(film.getNotes())) addFilmNotes();
-        sb.append("<hr/>");
-        addDevelopmentInfo();
+        if(film != null)
+            addFilmInfo();
+        if(frameList != null && !frameList.isEmpty())
+            addFrames();
+        if(!StringUtil.isBlank(film.getNotes()))
+            addFilmNotes();
+        if(developmentInfo != null) {
+            sb.append("<hr/>");
+            addDevelopmentInfo();
+        }
         end();
 
         return sb.toString();

@@ -148,4 +148,9 @@
     <string name="error_cannot_open_file">Невозможно открыть файл</string>
     <string name="title_activity_export_manager">Экспортированные файлы</string>
     <string name="action_flush_files">Удалить все файлы</string>
+    <string name="dlg_remove_all_files">Удалить все файлы?</string>
+    <string name="pref_category_general">Общие</string>
+    <string name="celsius_scale">Шкала Цельсия</string>
+    <string name="fahrenheit_scale">Шкала Фаренгейта</string>
+    <string name="pref_temperature_scale">Температурная шкала</string>
 </resources>

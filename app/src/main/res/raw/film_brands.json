@@ -23,14 +23,6 @@
   ],
   "AGFA": [
     {
-      "name": "APX 100",
-      "iso": 100
-    },
-    {
-      "name": "APX 400",
-      "iso": 400
-    },
-    {
       "name": "AVIPHOT PAN 20",
       "iso": 20
     },
@@ -45,6 +37,20 @@
     {
       "name": "AVIPHOT PAN 200",
       "iso": 200
+    },
+    {
+      "name": "AVIPHOT PAN 400",
+      "iso": 400
+    }
+  ],
+  "AgfaPhoto": [
+    {
+      "name": "APX 100",
+      "iso": 100
+    },
+    {
+      "name": "APX 400",
+      "iso": 400
     }
   ],
   "Arista": [
@@ -63,7 +69,7 @@
   ],
   "Bergger": [
     {
-      "name": "Pancro400",
+      "name": "Pancro 400",
       "iso": 400
     }
   ],
@@ -191,7 +197,7 @@
       "iso": 200
     },
     {
-      "name": "SUPERIA X-TRA400",
+      "name": "SUPERIA X-TRA 400",
       "iso": 400
     }
   ],
@@ -269,6 +275,10 @@
       "iso": 800
     },
     {
+      "name": "Pro Image 100",
+      "iso": 100
+    },
+    {
       "name": "T-MAX 100",
       "iso": 100
     },
@@ -286,6 +296,10 @@
     },
     {
       "name": "TRI-X 400",
+      "iso": 400
+    },
+    {
+      "name": "ULTRA 400",
       "iso": 400
     },
     {
@@ -472,6 +486,16 @@
     },
     {
       "name": "U400",
+      "iso": 400
+    }
+  ],
+  "ТАСМА": [
+    {
+      "name": "Тип-25",
+      "iso": 125
+    },
+    {
+      "name": "Тип-42",
       "iso": 400
     }
   ]

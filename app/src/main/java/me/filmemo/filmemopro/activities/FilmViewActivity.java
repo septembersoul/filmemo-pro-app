@@ -13,18 +13,16 @@ import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.databinding.ContentFilmViewBinding;
 import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.model.FilmViewModel;
+import me.filmemo.filmemopro.util.FilmExporter;
 
 public class FilmViewActivity extends SecondaryDrawerActivity {
 
     private FilmViewModel model;
+    private FilmExporter filmExporter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-//        ActivityFilmViewBinding binding = DataBindingUtil
-//                .setContentView(this, R.layout.activity_film_view);
-//        binding.setLifecycleOwner(this);
-//        setContentView(binding.getRoot());
 
         ContentFilmViewBinding binding = DataBindingUtil.inflate(getLayoutInflater(), R.layout.content_film_view, getContentFrame(), true);
         binding.setLifecycleOwner(this);
@@ -37,12 +35,15 @@ public class FilmViewActivity extends SecondaryDrawerActivity {
             model.getLiveFilm().observe(this, filmRoll -> model.onFilmLoaded());
         }
         binding.setModel(model);
+
+        filmExporter = new FilmExporter(FilmViewActivity.this, findViewById(R.id.coordinator) );
+        filmExporter.init();
     }
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         // Inflate the menu; this adds items to the action bar if it is present.
-        getMenuInflater().inflate(R.menu.menu_entry_details, menu);
+        getMenuInflater().inflate(R.menu.menu_film_view, menu);
         return true;
     }
 
@@ -54,13 +55,17 @@ public class FilmViewActivity extends SecondaryDrawerActivity {
         int id = item.getItemId();
         //noinspection SimplifiableIfStatement
         FilmRoll film = model.getLiveFilm().getValue();
-        if (id == R.id.edit && film != null) {
-            Intent intent = new Intent(FilmViewActivity.this, EditFilmRollActivity.class);
-            intent.putExtra(StdExtras.EXTRA_ID, film.getId());
-            if (intent.resolveActivity(getPackageManager()) != null) {
-                startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);
+        if(film != null) {
+            if (id == R.id.edit) {
+                Intent intent = new Intent(FilmViewActivity.this, EditFilmRollActivity.class);
+                intent.putExtra(StdExtras.EXTRA_ID, film.getId());
+                if (intent.resolveActivity(getPackageManager()) != null) {
+                    startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);
+                }
+                return true;
+            } else if (id == R.id.pdf_export) {
+                filmExporter.exportToPDF(film.getId());
             }
-            return true;
         }
 
         return super.onOptionsItemSelected(item);

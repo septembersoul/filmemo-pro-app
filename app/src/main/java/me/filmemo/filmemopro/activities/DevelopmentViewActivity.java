@@ -1,46 +1,29 @@
 package me.filmemo.filmemopro.activities;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.res.Resources;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
-import androidx.core.app.JobIntentService;
-import androidx.core.content.FileProvider;
 import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-
-import com.google.android.material.snackbar.Snackbar;
-
-import java.io.File;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.databinding.ContentDevelopmentViewBinding;
 import me.filmemo.filmemopro.db.DevelopmentInfo;
 import me.filmemo.filmemopro.model.DevelopmentInfoViewModel;
-import me.filmemo.filmemopro.service.PdfExportService;
-import me.filmemo.filmemopro.util.StringUtil;
 
 /**
  * Viewer activity for film development information.
  */
 public class DevelopmentViewActivity extends SecondaryDrawerActivity {
 
-    private static final int EXPORT_JOB_ID = 7777;
-
     private String filmId;
     private DevelopmentInfoViewModel viewModel;
-
-    private BroadcastReceiver exportReceiver;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,10 +38,6 @@ public class DevelopmentViewActivity extends SecondaryDrawerActivity {
         binding.setModel(viewModel);
 
         binding.getRoot().findViewById(R.id.editButton).setOnClickListener(v -> edit());
-
-        initReceivers();
-        IntentFilter filter = new IntentFilter(PdfExportService.BROADCAST_ACTION);
-        LocalBroadcastManager.getInstance(this).registerReceiver(exportReceiver, filter);
     }
 
     @Override
@@ -115,46 +94,6 @@ public class DevelopmentViewActivity extends SecondaryDrawerActivity {
                         finish();
                     })
                     .setNegativeButton(android.R.string.no, null).show();
-        }
-    }
-
-    private void exportToPDF() {
-        Intent intent = new Intent();
-        intent.putExtra(StdExtras.EXTRA_ID, filmId);
-        JobIntentService.enqueueWork(getApplicationContext(), PdfExportService.class, EXPORT_JOB_ID, intent);
-    }
-
-    private void initReceivers() {
-        exportReceiver = new BroadcastReceiver() {
-            @Override
-            public void onReceive(Context context, Intent intent) {
-                boolean status = intent.getBooleanExtra(PdfExportService.EXTRA_STATUS, false);
-                String message = intent.getStringExtra(PdfExportService.EXTRA_STATUS_MESS);
-                if(!status) {
-                    if(StringUtil.isBlank(message)) message = getResources().getString(R.string.notif_pdf_export_failed);
-                    Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show();
-                } else {
-                    String filePath = intent.getStringExtra(PdfExportService.EXTRA_FILE_PATH);
-                    Snackbar snackbar = Snackbar.make(findViewById(R.id.coordinator),
-                            R.string.notif_pdf_export_completed, Snackbar.LENGTH_LONG);
-                    if(filePath != null) {
-                        snackbar.setAction(R.string.menu_view, v -> openFile(filePath));
-                    }
-                    snackbar.show();
-                }
-            }
-        };
-    }
-
-    private void openFile(String filePath) {
-        Uri selectedUri = FileProvider.getUriForFile(this, getApplicationContext().getPackageName() + ".fileprovider", new File(filePath));
-        Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setDataAndType(selectedUri, "application/pdf");
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        if (intent.resolveActivityInfo(getPackageManager(), 0) != null) {
-            startActivity(intent);
-        } else {
-            Toast.makeText(getApplicationContext(), R.string.error_cannot_open_file, Toast.LENGTH_LONG).show();
         }
     }
 

@@ -126,7 +126,7 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
     private void confirmFlushFiles() {
         Resources resources = getResources();
         new AlertDialog.Builder(this)
-                .setTitle(resources.getString(R.string.dlg_flush_backups))
+                .setTitle(resources.getString(R.string.dlg_remove_all_files))
 //                .setMessage(resources.getString(R.string.dlg_remove_film_msg))
                 .setIcon(android.R.drawable.ic_dialog_alert)
                 .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> flushFiles())
