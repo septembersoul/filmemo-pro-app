@@ -4,6 +4,7 @@ package me.filmemo.filmemopro.activities.fragments;
  */
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,6 +19,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.preference.PreferenceManager;
 
 import com.wdullaer.materialdatetimepicker.date.DatePickerDialog;
 import com.wdullaer.materialdatetimepicker.time.TimePickerDialog;
@@ -95,8 +97,10 @@ public class DevelopmentEditFragment extends FragmentWithDatePicker
         super.onCreate(savedInstanceState);
         extractExtra();
 
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
+
         viewModel = new ViewModelProvider(this).get(DevelopmentEditViewModel.class);
-        viewModel.init(filmId, defaultIso, createDilutionList());
+        viewModel.init(filmId, defaultIso, createDilutionList(), preferences);
     }
 
     @Override
@@ -139,31 +143,16 @@ public class DevelopmentEditFragment extends FragmentWithDatePicker
         dilutionSpinner.setAdapter(dilutionAdapter);
 
         viewModel.getDeveloperList().observe(getViewLifecycleOwner(), list -> {
-//            ArrayAdapter<String> adapter = new ArrayAdapter<>(
-//                    getContext(),
-//                    android.R.layout.simple_spinner_item,
-//                    DataUtil.collectTitles(list)
-//            );
-//            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            developerSpinner.setAdapter(createSpinnerAdapter(list));
+//            developerSpinner.setAdapter(adapter);
+            viewModel.setDeveloperAdapter(createSpinnerAdapter(list));
         });
         viewModel.getFixerList().observe(getViewLifecycleOwner(), list -> {
-//            ArrayAdapter<String> adapter = new ArrayAdapter<>(
-//                    getContext(),
-//                    android.R.layout.simple_spinner_item,
-//                    DataUtil.collectTitles(list)
-//            );
-//            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            fixerSpinner.setAdapter(createSpinnerAdapter(list));
+//            fixerSpinner.setAdapter(createSpinnerAdapter(list));
+            viewModel.setFixerAdapter(createSpinnerAdapter(list));
         });
         viewModel.getStopBathList().observe(getViewLifecycleOwner(), list -> {
-//            ArrayAdapter<String> adapter = new ArrayAdapter<>(
-//                    getContext(),
-//                    android.R.layout.simple_spinner_item,
-//                    DataUtil.collectTitles(list)
-//            );
-//            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            stopBathSpinner.setAdapter(createSpinnerAdapter(list));
+//            stopBathSpinner.setAdapter(createSpinnerAdapter(list));
+            viewModel.setStopBathAdapter(createSpinnerAdapter(list));
         });
 
         view.findViewById(R.id.develTimePickerButton).setOnClickListener(v -> {
@@ -362,9 +351,9 @@ public class DevelopmentEditFragment extends FragmentWithDatePicker
     }
 
     private ArrayAdapter<CharSequence> createSpinnerAdapter(List<? extends HasTitle> options) {
-//        List<String> values = new ArrayList<>();
-//        values.add("");
-        List<String> values = DataUtil.collectTitles(options);
+        List<String> values = new ArrayList<>();
+        values.add("");
+        values.addAll( DataUtil.collectTitles(options) );
         ArrayAdapter<CharSequence> adapter =
                 new ArrayAdapter(getContext(), android.R.layout.simple_spinner_item, values);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);

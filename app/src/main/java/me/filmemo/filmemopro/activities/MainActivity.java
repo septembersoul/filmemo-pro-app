@@ -16,10 +16,12 @@ import android.widget.ImageView;
 import android.widget.PopupMenu;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -28,12 +30,16 @@ import com.codemybrainsout.ratingdialog.RatingDialog;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.activities.fragments.FilmFilterDialogFragment;
 import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.model.FilmListViewModel;
 import me.filmemo.filmemopro.util.FilmExporter;
 import me.filmemo.filmemopro.view.FilmListRecyclerAdapter;
+import me.filmemo.filmemopro.vo.FilmFilterData;
 
-public class MainActivity extends AbstractTogglePlaceholderActivity implements View.OnClickListener {
+public class MainActivity extends AbstractTogglePlaceholderActivity
+        implements View.OnClickListener, FilmFilterDialogFragment.FilmFilterDialogListener
+{
 
     public static String STATUS_CHANNEL = "status_messages";
     private static boolean CHANNELS_CREATED = false;
@@ -42,17 +48,34 @@ public class MainActivity extends AbstractTogglePlaceholderActivity implements V
     private static final int PERM_REQ_CODE_WRITE_STORAGE = 1;
     private static final int PERM_REQ_CODE_WAKE_LOCK = 2;
 
+    private static final String STATE_FILM_FILTER = "filmListFilter";
+
     private FilmListRecyclerAdapter recyclerViewAdapter;
     private FilmListViewModel viewModel;
     private ImageView background;
     private RecyclerView recyclerView;
     private FilmExporter filmExporter;
+    private FilmFilterData filmFilterData;
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putSerializable(STATE_FILM_FILTER, filmFilterData);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if(savedInstanceState != null) {
+            filmFilterData = (FilmFilterData) savedInstanceState.getSerializable(STATE_FILM_FILTER);
+        } else {
+            filmFilterData = new FilmFilterData();
+        }
+
         setTitle(R.string.my_films);
         createChannels();
+        // Setup default preferences
+        PreferenceManager.setDefaultValues(this, R.xml.preferences, false);
 
         getLayoutInflater().inflate(R.layout.content_main, getContentFrame());
 
@@ -128,16 +151,16 @@ public class MainActivity extends AbstractTogglePlaceholderActivity implements V
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         // Inflate the menu; this adds items to the action bar if it is present.
-        //todo Put it back when date will be editable
-//        getMenuInflater().inflate(R.menu.main, menu);
+        getMenuInflater().inflate(R.menu.menu_film_list, menu);
         return true;
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
-        if (id == R.id.action_settings) {
-            return true;
+        if (id == R.id.action_filter) {
+            FilmFilterDialogFragment newFragment = FilmFilterDialogFragment.getInstance(filmFilterData);
+            newFragment.show(getSupportFragmentManager(), "filmListFilterDialog");
         }
         return super.onOptionsItemSelected(item);
     }
@@ -179,6 +202,13 @@ public class MainActivity extends AbstractTogglePlaceholderActivity implements V
                     R.string.mess_data_saved,
                     Toast.LENGTH_LONG).show();
         }
+    }
+
+    @Override
+    public void onFilterApplied(FilmFilterData.Relevance relevance, String year) {
+        filmFilterData.setRelevance(relevance);
+        filmFilterData.setYear(year);
+        int dummy = 0;
     }
 
     private void showFrameList(FilmRoll film) {

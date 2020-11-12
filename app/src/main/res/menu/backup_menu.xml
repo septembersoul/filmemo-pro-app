@@ -8,7 +8,7 @@
         android:checkable="false"
         android:icon="@drawable/ic_add"
         android:orderInCategory="100"
-        android:title="@string/action_settings"
+        android:title="@string/action_create_backup"
         app:showAsAction="ifRoom" />
 
     <item
@@ -17,7 +17,7 @@
         android:checkable="false"
         android:icon="@drawable/ic_trash_can"
         android:orderInCategory="100"
-        android:title="@string/action_settings"
+        android:title="@string/action_flush_backups"
         app:iconTint="@color/white"
         app:showAsAction="ifRoom" />
 

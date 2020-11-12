@@ -5,6 +5,7 @@ package me.filmemo.filmemopro.util;
 
 import android.content.res.Resources;
 import android.text.TextUtils;
+import android.widget.ArrayAdapter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -111,6 +112,22 @@ public class DataUtil {
             }
         }
         return TextUtils.join(" / ", vals);
+    }
+
+    public static int getSelectedIndexFromAdapter(ArrayAdapter<CharSequence> adapter, CharSequence value) {
+        int position = 0;
+        if(adapter != null && !StringUtil.isBlank(value)) {
+            position = adapter.getPosition(value);
+            if(position < 0 ) position = 0;
+        }
+        return position;
+    }
+
+    public static String getSelectedValueFromAdapter(ArrayAdapter<CharSequence> adapter, int index) {
+        if(adapter != null) {
+            return (String) adapter.getItem(index);
+        }
+        return "";
     }
 
 //    public static List<String> collectSavedCameras(List<Frame> frames) {

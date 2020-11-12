@@ -148,15 +148,21 @@
 
 
             <TextView
-                    android:text="@{model.liveFilm.notes}"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/notesText"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/labelNotes"
-                    android:layout_marginTop="8dp" android:layout_marginStart="8dp"
-                    app:layout_constraintEnd_toEndOf="parent" android:layout_marginEnd="8dp"
-                    tools:text="some test notes text" android:textSize="@dimen/txt_normal"/>
+                android:id="@+id/notesText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="16dp"
+                android:text="@{model.liveFilm.notes}"
+                android:textSize="@dimen/txt_normal"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="1.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/labelNotes"
+                tools:text="some test notes text" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>

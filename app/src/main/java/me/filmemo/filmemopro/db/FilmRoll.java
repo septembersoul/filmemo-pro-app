@@ -18,6 +18,7 @@ import java.io.Serializable;
                 @Index(value="camera"),
                 @Index(value="created"),
                 @Index(value="name"),
+                @Index(value="state")
 })
 public class FilmRoll implements Serializable {
 
@@ -59,6 +60,12 @@ public class FilmRoll implements Serializable {
      * Time zone ID which was used by device at creation time.
      */
     private String timeZoneId = "UTC";
+
+    /**
+     * 0 -> Active film
+     * 1 -> Archived film
+     */
+    private int state = 0;
 
     public FilmRoll() { }
 
@@ -149,5 +156,13 @@ public class FilmRoll implements Serializable {
 
     public void setTimeZoneId(String timeZoneId) {
         this.timeZoneId = timeZoneId;
+    }
+
+    public int getState() {
+        return state;
+    }
+
+    public void setState(int state) {
+        this.state = state;
     }
 }

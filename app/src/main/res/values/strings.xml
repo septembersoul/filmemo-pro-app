@@ -160,5 +160,21 @@
     <string name="celsius_scale">Celsius scale</string>
     <string name="fahrenheit_scale">Fahrenheit scale</string>
     <string name="pref_temperature_scale">Temperature scale</string>
+    <string name="pref_category_devel">Development (default settings)</string>
+    <string name="pref_agitation_start">Agitation on start</string>
+    <string name="pref_agitation_further">Further agitation</string>
+    <string name="pref_agitation_repeat">Agitation repetition</string>
+    <string name="pref_fix_time">Fixing time</string>
+    <string name="pref_wash_time">Final wash time</string>
+    <string name="pref_rinse_time">Rinse time</string>
+    <string name="filters">Filters</string>
+    <string name="label_relevance">Relevance:</string>
+    <string name="label_year">Year:</string>
+    <string name="apply">Apply</string>
+    <string name="film_relevance_all">All films</string>
+    <string name="film_relevance_active">Active</string>
+    <string name="film_relevance_archive">Archived</string>
+    <string name="action_filter_list">Filters</string>
+    <string name="reset">Reset</string>
 
 </resources>

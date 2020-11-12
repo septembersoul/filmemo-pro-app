@@ -5,6 +5,7 @@ package me.filmemo.filmemopro.activities.fragments;
 
 import android.app.Dialog;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,8 +14,10 @@ import android.widget.NumberPicker;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
+import androidx.preference.PreferenceManager;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.util.PreferencesConstants;
 import me.filmemo.filmemopro.util.StringUtil;
 
 public class DevelTemperatureDialogFragment extends DialogFragment {
@@ -54,15 +57,18 @@ public class DevelTemperatureDialogFragment extends DialogFragment {
         LayoutInflater inflater = requireActivity().getLayoutInflater();
         View view = inflater.inflate(R.layout.dialog_temperature_picker, null);
 
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
+        String scale = preferences.getString(PreferencesConstants.KEY_TEMP_SCALE, PreferencesConstants.TEMP_SCALE_CELSIUS);
+        int tempMin = scale.equals(PreferencesConstants.TEMP_SCALE_CELSIUS) ? 0 : 32;
+        int tempMax = scale.equals(PreferencesConstants.TEMP_SCALE_CELSIUS) ? 50 : 122;
+
         picker1 = view.findViewById(R.id.picker1);
-//        minutePicker.setDisplayedValues(values);
-        picker1.setMinValue(0);
-        picker1.setMaxValue(50);
+        picker1.setMinValue(tempMin);
+        picker1.setMaxValue(tempMax);
 
         picker2 = view.findViewById(R.id.picker2);
         picker2.setMinValue(0);
         picker2.setMaxValue(9);
-//        secondPicker.setDisplayedValues(values);
 
         initUi(savedInstanceState);
 

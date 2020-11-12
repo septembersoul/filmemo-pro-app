@@ -12,6 +12,9 @@ import java.io.InputStream;
  */
 public class StringUtil {
 
+    public static final String HTML_SYMBOL_CELSIUS = "\u2103";
+    public static final String HTML_SYMBOL_FAHRENHEIT = "\u2109";
+
     /**
      * <p>Checks if a CharSequence is empty (""), null or whitespace only.</p>
      *

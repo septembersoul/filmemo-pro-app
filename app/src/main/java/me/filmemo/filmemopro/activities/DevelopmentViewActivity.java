@@ -1,6 +1,7 @@
 package me.filmemo.filmemopro.activities;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.view.Menu;
@@ -11,6 +12,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.preference.PreferenceManager;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.databinding.ContentDevelopmentViewBinding;
@@ -32,9 +34,11 @@ public class DevelopmentViewActivity extends SecondaryDrawerActivity {
         ContentDevelopmentViewBinding binding = DataBindingUtil.inflate(getLayoutInflater(), R.layout.content_development_view, getContentFrame(), true);
         binding.setLifecycleOwner(this);
 
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this);
+
         viewModel = new ViewModelProvider(this).get(DevelopmentInfoViewModel.class);
         filmId = getIntent().getStringExtra(StdExtras.EXTRA_ID);
-        viewModel.init(filmId);
+        viewModel.init(filmId, preferences);
         binding.setModel(viewModel);
 
         binding.getRoot().findViewById(R.id.editButton).setOnClickListener(v -> edit());

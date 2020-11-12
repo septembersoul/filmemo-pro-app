@@ -4,10 +4,12 @@ package me.filmemo.filmemopro.model;
  */
 
 import android.app.Application;
+import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Transformations;
 
 import me.filmemo.filmemopro.R;
@@ -17,6 +19,7 @@ import me.filmemo.filmemopro.db.DevelopmentInfo;
 import me.filmemo.filmemopro.db.DevelopmentInfoCUDTask;
 import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.util.DataUtil;
+import me.filmemo.filmemopro.util.PreferencesConstants;
 import me.filmemo.filmemopro.util.StringUtil;
 
 public class DevelopmentInfoViewModel extends AndroidViewModel {
@@ -29,14 +32,16 @@ public class DevelopmentInfoViewModel extends AndroidViewModel {
     private LiveData<String> developer;
     private LiveData<String> fixer;
     private LiveData<String> stopBath;
+    private MutableLiveData<String> scaleSymbol = new MutableLiveData<>();
 
     public DevelopmentInfoViewModel(@NonNull Application application) {
         super(application);
         database = DB.getDatabase(application);
     }
 
-    public void init(String filmId) {
-        //todo Fahrenheit symbol ---->  \u2103
+    public void init(String filmId, SharedPreferences preferences) {
+        String scale = preferences.getString(PreferencesConstants.KEY_TEMP_SCALE, PreferencesConstants.TEMP_SCALE_CELSIUS);
+        scaleSymbol.postValue(PreferencesConstants.TEMP_SCALE_CELSIUS.equals(scale) ? StringUtil.HTML_SYMBOL_CELSIUS : StringUtil.HTML_SYMBOL_FAHRENHEIT);
 
         if(filmRollLiveData == null) {
             filmRollLiveData = database.filmRollDao().loadById(filmId);
@@ -96,6 +101,10 @@ public class DevelopmentInfoViewModel extends AndroidViewModel {
 
     public void delete(DevelopmentInfo entry) {
         new DevelopmentInfoCUDTask(database, AbstractCUDAsyncTask.Action.DELETE).execute(entry);
+    }
+
+    public MutableLiveData<String> getScaleSymbol() {
+        return scaleSymbol;
     }
 
     /////////////////////////////////////////////

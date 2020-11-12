@@ -4,7 +4,6 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
         <variable
             name="model"
             type="me.filmemo.filmemopro.model.DevelopmentInfoViewModel" />
@@ -12,6 +11,8 @@
         <import type="me.filmemo.filmemopro.model.StdDateTimestampConverter" />
 
         <import type="android.text.TextUtils" />
+
+        <import type="me.filmemo.filmemopro.util.StringUtil"/>
 
         <import type="android.view.View" />
     </data>
@@ -169,7 +170,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:lines="1"
-                android:text='@{TextUtils.isEmpty(model.developmentInfoLiveData.develTemp) ? "" : model.developmentInfoLiveData.develTemp.concat("\u2103")}'
+                android:text='@{TextUtils.isEmpty(model.developmentInfoLiveData.develTemp) ? "" : model.developmentInfoLiveData.develTemp.concat(model.scaleSymbol)}'
                 android:textColor="@color/colorAccent"
                 android:textSize="@dimen/txt_normal"
                 app:layout_constraintBaseline_toBaselineOf="@+id/devTimeText"
@@ -187,6 +188,7 @@
                 android:text='@{"("+model.developmentInfoLiveData.dilution+")"}'
                 android:textColor="@color/colorAccent"
                 android:textSize="@dimen/txt_normal"
+                android:visibility="@{StringUtil.isBlank(model.developmentInfoLiveData.dilution) ? View.GONE : View.VISIBLE}"
                 app:layout_constraintBaseline_toBaselineOf="@+id/devTemperatureText"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.5"
@@ -409,13 +411,6 @@
                 app:constraint_referenced_ids="agitationImage,agitationSchemeText,textView13"
                 tools:layout_editor_absoluteY="477dp" />
 
-            <androidx.constraintlayout.widget.Group
-                android:id="@+id/devInfoGroup"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:visibility="@{model.developmentInfoLiveData != null ? View.VISIBLE : View.GONE}"
-                app:constraint_referenced_ids="underDate,developmentImage,isoText,agitationImage,developerText,fixRemovalText,washTime,rinseAidText,isoLabel,fixerImage,washText,underDeveloper,dateTimeText,washImage,underWash,fixerText,dateImage,stopTimeText,rinseAidTime,devTimeText,fixRemovalTime,devTemperatureText,textView13,agitationSchemeText,underFixer,stopBathText,fixerTimeText" />
-
             <Button
                 android:id="@+id/editButton"
                 android:layout_width="wrap_content"
@@ -444,6 +439,13 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/underAgitation" />
+
+            <androidx.constraintlayout.widget.Group
+                android:id="@+id/devInfoGroup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="@{model.developmentInfoLiveData != null ? View.VISIBLE : View.GONE}"
+                app:constraint_referenced_ids="underDate,developmentImage,isoText,agitationImage,developerText,fixRemovalText,washTime,rinseAidText,isoLabel,fixerImage,washText,underDeveloper,dateTimeText,washImage,underWash,fixerText,dateImage,stopTimeText,rinseAidTime,devTimeText,fixRemovalTime,devTemperatureText,textView13,agitationSchemeText,underFixer,stopBathText,fixerTimeText,notesText,developerDilution" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

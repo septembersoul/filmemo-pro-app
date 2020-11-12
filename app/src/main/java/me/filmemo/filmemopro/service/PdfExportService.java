@@ -4,9 +4,11 @@ package me.filmemo.filmemopro.service;
  */
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
+import androidx.preference.PreferenceManager;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -71,7 +73,8 @@ public class PdfExportService extends AbstractService {
         List<Frame> frames = database.frameDao().loadAllSync(filmId);
         DevelopmentInfo developmentInfo = database.developmentInfoDao().forFilmSync(filmId);
 
-        FilmHtmlGenerator generator = new FilmHtmlGenerator(film, frames, developmentInfo, getResources());
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(this);
+        FilmHtmlGenerator generator = new FilmHtmlGenerator(film, frames, developmentInfo, getResources(), preferences);
         String html = generator.html();
         createDirs();
         File file = createFile(film);

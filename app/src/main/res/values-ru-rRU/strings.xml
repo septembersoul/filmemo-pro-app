@@ -153,4 +153,20 @@
     <string name="celsius_scale">Шкала Цельсия</string>
     <string name="fahrenheit_scale">Шкала Фаренгейта</string>
     <string name="pref_temperature_scale">Температурная шкала</string>
+    <string name="pref_category_devel">Прявка (настройки по умолчанию)</string>
+    <string name="pref_agitation_start">Агитация в начале</string>
+    <string name="pref_agitation_further">Дальнейшая агитация</string>
+    <string name="pref_agitation_repeat">Повторение агитации</string>
+    <string name="pref_fix_time">Время фиксирования</string>
+    <string name="pref_wash_time">Время окончательной промывки</string>
+    <string name="pref_rinse_time">"Время ополаскивания "</string>
+    <string name="filters">Фильтры</string>
+    <string name="label_relevance">Актуальность:</string>
+    <string name="label_year">Год:</string>
+    <string name="apply">Применить</string>
+    <string name="film_relevance_all">Все плёнки</string>
+    <string name="film_relevance_active">Активные</string>
+    <string name="film_relevance_archive">Архив</string>
+    <string name="action_filter_list">Фиьтры</string>
+    <string name="reset">Сбросить</string>
 </resources>

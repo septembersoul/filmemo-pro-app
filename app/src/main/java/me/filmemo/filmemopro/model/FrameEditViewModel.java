@@ -23,7 +23,7 @@ import me.filmemo.filmemopro.db.DB;
 import me.filmemo.filmemopro.db.Filter;
 import me.filmemo.filmemopro.db.Frame;
 import me.filmemo.filmemopro.db.Lens;
-import me.filmemo.filmemopro.util.StringUtil;
+import me.filmemo.filmemopro.util.DataUtil;
 
 /**
  * View model for "Edit Frame" fragment.
@@ -193,7 +193,7 @@ public class FrameEditViewModel extends AndroidViewModel {
 
     public void updateCameraSelection() {
         if(getFrame() != null) {
-            int selectedIndex = getSelectedIndexFromAdapter(liveCamerasAdapter.getValue(), getFrame().getCamera());
+            int selectedIndex = DataUtil.getSelectedIndexFromAdapter(liveCamerasAdapter.getValue(), getFrame().getCamera());
             if(selectedIndex != selectedCamera.get()) {
                 selectedCamera.set(selectedIndex);
             }
@@ -202,7 +202,7 @@ public class FrameEditViewModel extends AndroidViewModel {
 
     private void updateCamera(int index) {
         if(getFrame() != null) {
-            String selectedValue = getSelectedValueFromAdapter(liveCamerasAdapter.getValue(), index);
+            String selectedValue = DataUtil.getSelectedValueFromAdapter(liveCamerasAdapter.getValue(), index);
             if(!getFrame().getCamera().equals(selectedValue)) {
                 getFrame().setCamera(selectedValue);
             }
@@ -211,7 +211,7 @@ public class FrameEditViewModel extends AndroidViewModel {
 
     public void updateLensSelection() {
         if(getFrame() != null) {
-            int selectedIndex = getSelectedIndexFromAdapter(liveLensesAdapter.getValue(), getFrame().getLens());
+            int selectedIndex = DataUtil.getSelectedIndexFromAdapter(liveLensesAdapter.getValue(), getFrame().getLens());
             if(selectedIndex != selectedLens.get()) {
                 selectedLens.set(selectedIndex);
             }
@@ -221,7 +221,7 @@ public class FrameEditViewModel extends AndroidViewModel {
     private void updateLens(int index) {
         Frame frame = getFrame();
         if(frame != null) {
-            String selectedValue = getSelectedValueFromAdapter(liveLensesAdapter.getValue(), index);
+            String selectedValue = DataUtil.getSelectedValueFromAdapter(liveLensesAdapter.getValue(), index);
             if(!frame.getLens().equals(selectedValue)) {
                 frame.setLens(selectedValue);
                 List<Lens> lenses = getLenses().getValue();
@@ -239,7 +239,7 @@ public class FrameEditViewModel extends AndroidViewModel {
      */
     public void updateApertureSelection() {
         if(getFrame() != null) {
-            int selectedIndex = getSelectedIndexFromAdapter(liveApertureAdapter.getValue(), getFrame().getAperture());
+            int selectedIndex = DataUtil.getSelectedIndexFromAdapter(liveApertureAdapter.getValue(), getFrame().getAperture());
             if(selectedIndex != selectedAperture.get()) {
                 selectedAperture.set(selectedIndex);
             }
@@ -252,7 +252,7 @@ public class FrameEditViewModel extends AndroidViewModel {
      */
     private void updateAperture(int index) {
         if(getFrame() != null) {
-            String selectedValue = getSelectedValueFromAdapter(liveApertureAdapter.getValue(), index);
+            String selectedValue = DataUtil.getSelectedValueFromAdapter(liveApertureAdapter.getValue(), index);
             if(!getFrame().getAperture().equals(selectedValue)) {
                 getFrame().setAperture(selectedValue);
             }
@@ -276,7 +276,7 @@ public class FrameEditViewModel extends AndroidViewModel {
             }
 
             if(filterList.size() > 0) {
-                int selectedIndex = getSelectedIndexFromAdapter(liveFilter1Adapter.getValue(), filterList.get(0));
+                int selectedIndex = DataUtil.getSelectedIndexFromAdapter(liveFilter1Adapter.getValue(), filterList.get(0));
                 if(selectedIndex != selectedFilter1.get()) {
                     selectedFilter1.set(selectedIndex);
                 }
@@ -285,7 +285,7 @@ public class FrameEditViewModel extends AndroidViewModel {
             }
 
             if (filterList.size() > 1) {
-                int selectedIndex = getSelectedIndexFromAdapter(liveFilter2Adapter.getValue(), filterList.get(1));
+                int selectedIndex = DataUtil.getSelectedIndexFromAdapter(liveFilter2Adapter.getValue(), filterList.get(1));
                 if(selectedIndex != selectedFilter2.get()) {
                     selectedFilter2.set(selectedIndex);
                 }
@@ -294,7 +294,7 @@ public class FrameEditViewModel extends AndroidViewModel {
             }
 
             if (filterList.size() > 2) {
-                int selectedIndex = getSelectedIndexFromAdapter(liveFilter3Adapter.getValue(), filterList.get(2));
+                int selectedIndex = DataUtil.getSelectedIndexFromAdapter(liveFilter3Adapter.getValue(), filterList.get(2));
                 if(selectedIndex != selectedFilter3.get()) {
                     selectedFilter3.set(selectedIndex);
                 }
@@ -303,7 +303,7 @@ public class FrameEditViewModel extends AndroidViewModel {
             }
 
             if (filterList.size() > 3) {
-                int selectedIndex = getSelectedIndexFromAdapter(liveFilter4Adapter.getValue(), filterList.get(3));
+                int selectedIndex = DataUtil.getSelectedIndexFromAdapter(liveFilter4Adapter.getValue(), filterList.get(3));
                 if(selectedIndex != selectedFilter4.get()) {
                     selectedFilter4.set(selectedIndex);
                 }
@@ -323,10 +323,10 @@ public class FrameEditViewModel extends AndroidViewModel {
     private void updateFilters(int index1, int index2, int index3, int index4) {
         if(getFrame() != null) {
             List<String> selectedFilters = new ArrayList<>();
-            selectedFilters.add(getSelectedValueFromAdapter(liveFilter1Adapter.getValue(), index1));
-            selectedFilters.add(getSelectedValueFromAdapter(liveFilter2Adapter.getValue(), index2));
-            selectedFilters.add(getSelectedValueFromAdapter(liveFilter3Adapter.getValue(), index3));
-            selectedFilters.add(getSelectedValueFromAdapter(liveFilter4Adapter.getValue(), index4));
+            selectedFilters.add(DataUtil.getSelectedValueFromAdapter(liveFilter1Adapter.getValue(), index1));
+            selectedFilters.add(DataUtil.getSelectedValueFromAdapter(liveFilter2Adapter.getValue(), index2));
+            selectedFilters.add(DataUtil.getSelectedValueFromAdapter(liveFilter3Adapter.getValue(), index3));
+            selectedFilters.add(DataUtil.getSelectedValueFromAdapter(liveFilter4Adapter.getValue(), index4));
             String value = TextUtils.join(Frame.FILTER_DELIMITER, selectedFilters);
             if(!getFrame().getFilters().equals(value)) {
                 getFrame().setFilters(value);
@@ -334,21 +334,21 @@ public class FrameEditViewModel extends AndroidViewModel {
         }
     }
 
-    private int getSelectedIndexFromAdapter(ArrayAdapter<CharSequence> adapter, CharSequence value) {
-        int position = 0;
-        if(adapter != null && !StringUtil.isBlank(value)) {
-            position = adapter.getPosition(value);
-            if(position < 0 ) position = 0;
-        }
-        return position;
-    }
-
-    private String getSelectedValueFromAdapter(ArrayAdapter<CharSequence> adapter, int index) {
-        if(adapter != null) {
-            return (String) adapter.getItem(index);
-        }
-        return "";
-    }
+//    private int getSelectedIndexFromAdapter(ArrayAdapter<CharSequence> adapter, CharSequence value) {
+//        int position = 0;
+//        if(adapter != null && !StringUtil.isBlank(value)) {
+//            position = adapter.getPosition(value);
+//            if(position < 0 ) position = 0;
+//        }
+//        return position;
+//    }
+//
+//    private String getSelectedValueFromAdapter(ArrayAdapter<CharSequence> adapter, int index) {
+//        if(adapter != null) {
+//            return (String) adapter.getItem(index);
+//        }
+//        return "";
+//    }
 
     private Frame getFrame() {
         return liveFrame.getValue();

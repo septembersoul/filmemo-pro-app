@@ -3,6 +3,7 @@ package me.filmemo.filmemopro.util;
  * Created by Taras Kortunov on 26.05.2020.
  */
 
+import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.text.Html;
 
@@ -22,15 +23,20 @@ public class FilmHtmlGenerator {
 
     private final Resources resources;
     private final StringBuilder sb = new StringBuilder();
-    private final String tempUnit = "&deg;C";
+    private final String tempUnit;
     private final String space = "&nbsp;";
 
-    public FilmHtmlGenerator(FilmRoll film, List<Frame> frameList, DevelopmentInfo developmentInfo, Resources resources) {
+    public FilmHtmlGenerator(FilmRoll film, List<Frame> frameList, DevelopmentInfo developmentInfo,
+                             Resources resources, SharedPreferences preferences)
+    {
         this.film = film;
         this.resources = resources;
         this.frameList = frameList;
         this.developmentInfo = developmentInfo;
-        //todo Change temperature unit !!!!!!!!!!!
+        String scale = preferences.getString(PreferencesConstants.KEY_TEMP_SCALE, PreferencesConstants.TEMP_SCALE_CELSIUS);
+        tempUnit = PreferencesConstants.TEMP_SCALE_CELSIUS.equals(scale)
+                ? StringUtil.HTML_SYMBOL_CELSIUS
+                : StringUtil.HTML_SYMBOL_FAHRENHEIT;
     }
 
     public String html() {
@@ -66,9 +72,12 @@ public class FilmHtmlGenerator {
                 .append("</b></span><span style='margin-right: 20px'><b>")
                 .append(Html.escapeHtml(resources.getString(R.string.label_iso))).append(space)
                 .append("</b>")
-                .append(Html.escapeHtml(iso)).append("</span><span><b>")
+                .append(Html.escapeHtml(iso))
+                .append("</span><span><b>")
+                .append(Html.escapeHtml(resources.getString(R.string.label_type))).append(space)
+                .append("</b>")
                 .append(film.getType())
-                .append("</b></span></div>")
+                .append("</span></div>")
                 .append("<hr/>");
     }
 
