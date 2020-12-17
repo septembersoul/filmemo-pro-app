@@ -8,5 +8,7 @@
     <item android:title="@string/menu_edit_frames" android:id="@+id/editFrames"/>
     <item android:title="@string/menu_development" android:id="@+id/editDevelopment"/>
     <item android:title="@string/menu_pdf_exp" android:id="@+id/pdf_export"/>
+    <item android:title="@string/menu_move_to_archive" android:id="@+id/to_archive"/>
+    <item android:title="@string/menu_move_from_archive" android:id="@+id/from_archive"/>
 
 </menu>

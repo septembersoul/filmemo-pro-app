@@ -176,5 +176,7 @@
     <string name="film_relevance_archive">Archived</string>
     <string name="action_filter_list">Filters</string>
     <string name="reset">Reset</string>
+    <string name="menu_move_to_archive">Move to archive</string>
+    <string name="menu_move_from_archive">Move from archive</string>
 
 </resources>

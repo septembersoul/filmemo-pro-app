@@ -152,7 +152,7 @@ public class FilmFilterDialogFragment extends DialogFragment {
 
     private void reset() {
         yearPicker.setValue(0);
-        relevanceSpinner.setSelection(0);
+        relevanceSpinner.setSelection(1);
     }
 
     private void setSelectedYear(String year) {

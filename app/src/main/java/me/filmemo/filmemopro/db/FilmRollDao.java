@@ -6,6 +6,8 @@ package me.filmemo.filmemopro.db;
 import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Query;
+import androidx.room.RawQuery;
+import androidx.sqlite.db.SupportSQLiteQuery;
 
 import java.util.List;
 
@@ -14,6 +16,9 @@ public interface FilmRollDao extends ICUDDao<FilmRoll> {
 
     @Query("SELECT * FROM film_rolls ORDER BY created DESC")
     LiveData<List<FilmRoll>> loadAll();
+
+    @RawQuery(observedEntities = FilmRoll.class)
+    LiveData<List<FilmRoll>> filteredList(SupportSQLiteQuery query);
 
     @Query("SELECT * FROM film_rolls WHERE `id`=:id")
     LiveData<FilmRoll> loadById(final String id);

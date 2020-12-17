@@ -6,12 +6,15 @@ package me.filmemo.filmemopro.view;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Filter;
+import android.widget.Filterable;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import me.filmemo.filmemopro.R;
@@ -20,15 +23,19 @@ import me.filmemo.filmemopro.util.DateUtil;
 import me.filmemo.filmemopro.util.StringUtil;
 
 /**
- * @author OneDX LLC
+ * @author Taras Kortunov
  */
-public class FilmListRecyclerAdapter extends AbstractBaseRecyclerAdapter<FilmListRecyclerAdapter.FilmViewHolder> {
+public class FilmListRecyclerAdapter extends AbstractBaseRecyclerAdapter<FilmListRecyclerAdapter.FilmViewHolder>
+        implements Filterable
+{
 
     private List<FilmRoll> films;
-    private View.OnClickListener clickListener;
+    private List<FilmRoll> filmsFullList;
+    private final View.OnClickListener clickListener;
 
     public FilmListRecyclerAdapter(List<FilmRoll> films, View.OnClickListener clickListener) {
-        this.films = films;
+        this.films = new ArrayList<>(films);
+        filmsFullList = new ArrayList<>(films);
         this.clickListener = clickListener;
     }
 
@@ -51,8 +58,14 @@ public class FilmListRecyclerAdapter extends AbstractBaseRecyclerAdapter<FilmLis
         }
     }
 
+    @Override
+    public Filter getFilter() {
+        return filmFilter;
+    }
+
     public void setItems(List<FilmRoll> list) {
-        this.films = list;
+        this.films = new ArrayList<>(list);
+        filmsFullList = new ArrayList<>(list);
         notifyDataSetChanged();
     }
 
@@ -71,12 +84,12 @@ public class FilmListRecyclerAdapter extends AbstractBaseRecyclerAdapter<FilmLis
 
     static class FilmViewHolder extends RecyclerView.ViewHolder {
 
-        private TextView dateView;
-        private TextView descriptionView;
-        private TextView typeView;
-        private TextView nameView;
-        private TextView isoView;
-        private ImageButton menuButton;
+        private final TextView dateView;
+        private final TextView descriptionView;
+        private final TextView typeView;
+        private final TextView nameView;
+        private final TextView isoView;
+        private final ImageButton menuButton;
 
         public FilmViewHolder(View itemView) {
             super(itemView);
@@ -130,5 +143,33 @@ public class FilmListRecyclerAdapter extends AbstractBaseRecyclerAdapter<FilmLis
             return menuButton;
         }
     }
+
+    private final Filter filmFilter = new Filter() {
+
+        @Override
+        protected FilterResults performFiltering(CharSequence constraint) {
+            List<FilmRoll> filteredList = new ArrayList<>();
+            if(StringUtil.isBlank(constraint)) {
+                filteredList.addAll(filmsFullList);
+            } else {
+                String pattern = constraint.toString().toLowerCase().trim();
+                for(FilmRoll f : filmsFullList) {
+                    if(f.getDescription().toLowerCase().contains(pattern)) {
+                        filteredList.add(f);
+                    }
+                }
+            }
+            FilterResults r = new FilterResults();
+            r.values = filteredList;
+            return r;
+        }
+
+        @Override
+        protected void publishResults(CharSequence constraint, FilterResults results) {
+            films.clear();
+            films.addAll((List<FilmRoll>) results.values);
+            notifyDataSetChanged();
+        }
+    };
 
 }

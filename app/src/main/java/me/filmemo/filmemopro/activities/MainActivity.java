@@ -12,12 +12,14 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.ImageView;
 import android.widget.PopupMenu;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.widget.SearchView;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
@@ -32,14 +34,14 @@ import java.util.ArrayList;
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.activities.fragments.FilmFilterDialogFragment;
 import me.filmemo.filmemopro.db.FilmRoll;
+import me.filmemo.filmemopro.db.FilmState;
 import me.filmemo.filmemopro.model.FilmListViewModel;
 import me.filmemo.filmemopro.util.FilmExporter;
 import me.filmemo.filmemopro.view.FilmListRecyclerAdapter;
 import me.filmemo.filmemopro.vo.FilmFilterData;
 
 public class MainActivity extends AbstractTogglePlaceholderActivity
-        implements View.OnClickListener, FilmFilterDialogFragment.FilmFilterDialogListener
-{
+        implements View.OnClickListener, FilmFilterDialogFragment.FilmFilterDialogListener {
 
     public static String STATUS_CHANNEL = "status_messages";
     private static boolean CHANNELS_CREATED = false;
@@ -55,18 +57,19 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
     private ImageView background;
     private RecyclerView recyclerView;
     private FilmExporter filmExporter;
-    private FilmFilterData filmFilterData;
+//    private FilmFilterData filmFilterData;
 
     @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putSerializable(STATE_FILM_FILTER, filmFilterData);
+        outState.putSerializable(STATE_FILM_FILTER, viewModel.getCurrentFilter().getValue());
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if(savedInstanceState != null) {
+        FilmFilterData filmFilterData;
+        if (savedInstanceState != null) {
             filmFilterData = (FilmFilterData) savedInstanceState.getSerializable(STATE_FILM_FILTER);
         } else {
             filmFilterData = new FilmFilterData();
@@ -99,11 +102,12 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
             recyclerViewAdapter.setItems(films);
             toggleContentView(!films.isEmpty());
         });
+        setModelFilter(filmFilterData);
 
         initRatingDialog();
         checkPermissions();
 
-        filmExporter = new FilmExporter(this, findViewById(R.id.coordinator) );
+        filmExporter = new FilmExporter(this, findViewById(R.id.coordinator));
         filmExporter.init();
     }
 
@@ -139,12 +143,23 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
                 case R.id.pdf_export:
                     filmExporter.exportToPDF(tag.getId());
                     return true;
+                case R.id.to_archive:
+                    updateState(tag, FilmState.ARCHIVED);
+                    return true;
+                case R.id.from_archive:
+                    updateState(tag, FilmState.ACTIVE);
+                    return true;
                 default:
                     return false;
             }
         });
         MenuInflater inflater = popup.getMenuInflater();
         inflater.inflate(R.menu.menu_film_list_item, popup.getMenu());
+        if(tag.getState() == FilmState.ACTIVE) {
+            popup.getMenu().findItem(R.id.from_archive).setVisible(false);
+        } else {
+            popup.getMenu().findItem(R.id.to_archive).setVisible(false);
+        }
         popup.show();
     }
 
@@ -152,6 +167,21 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
     public boolean onCreateOptionsMenu(Menu menu) {
         // Inflate the menu; this adds items to the action bar if it is present.
         getMenuInflater().inflate(R.menu.menu_film_list, menu);
+        SearchView searchView = (SearchView) menu.findItem(R.id.action_search).getActionView();
+        searchView.setImeOptions(EditorInfo.IME_ACTION_DONE);
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                // Called when user hits search button on keyboard
+                return false;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                recyclerViewAdapter.getFilter().filter(newText);
+                return false;
+            }
+        });
         return true;
     }
 
@@ -159,7 +189,8 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
         if (id == R.id.action_filter) {
-            FilmFilterDialogFragment newFragment = FilmFilterDialogFragment.getInstance(filmFilterData);
+            FilmFilterDialogFragment newFragment =
+                    FilmFilterDialogFragment.getInstance(viewModel.getCurrentFilter().getValue());
             newFragment.show(getSupportFragmentManager(), "filmListFilterDialog");
         }
         return super.onOptionsItemSelected(item);
@@ -190,13 +221,13 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
      * Dispatch incoming result to the correct fragment.
      *
      * @param requestCode Request code
-     * @param resultCode Result code
-     * @param data Intent data
+     * @param resultCode  Result code
+     * @param data        Intent data
      */
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if(resultCode == RESULT_OK) {
+        if (resultCode == RESULT_OK) {
             Toast.makeText(
                     getApplicationContext(),
                     R.string.mess_data_saved,
@@ -206,9 +237,18 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
 
     @Override
     public void onFilterApplied(FilmFilterData.Relevance relevance, String year) {
+        FilmFilterData filmFilterData = new FilmFilterData();
         filmFilterData.setRelevance(relevance);
         filmFilterData.setYear(year);
-        int dummy = 0;
+        setModelFilter(filmFilterData);
+    }
+
+    private void setModelFilter(FilmFilterData filmFilterData) {
+        try {
+            viewModel.setCurrentFilter(filmFilterData);
+        } catch (Exception ex) {
+            showStatusMessage("Failed to load film list", STATUS_ERROR);
+        }
     }
 
     private void showFrameList(FilmRoll film) {
@@ -272,11 +312,18 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
                 .setNegativeButton(android.R.string.no, null).show();
     }
 
+    private void updateState(FilmRoll film, int state) {
+        if(film.getState() != state) {
+            film.setState(state);
+            viewModel.update(film);
+        }
+    }
+
     /**
      * Registers required notification channels.
      */
     private void createChannels() {
-        if(!CHANNELS_CREATED) {
+        if (!CHANNELS_CREATED) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 CharSequence name = getString(R.string.status_channel_name);
 //                String description = getString(R.string.channel_description);
@@ -284,7 +331,7 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
                 NotificationChannel channel = new NotificationChannel(STATUS_CHANNEL, name, importance);
 //                channel.setDescription(description);
                 NotificationManager notificationManager = getSystemService(NotificationManager.class);
-                if(notificationManager != null) {
+                if (notificationManager != null) {
                     notificationManager.createNotificationChannel(channel);
                 }
             }
@@ -293,7 +340,7 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
     }
 
     private void initRatingDialog() {
-        if(!RATE_DIALOG_SHOWN) {
+        if (!RATE_DIALOG_SHOWN) {
             final RatingDialog ratingDialog = new RatingDialog.Builder(this)
 //                .threshold(3)
                     .session(5)
@@ -308,17 +355,15 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
     }
 
     private void checkPermissions() {
-        if(!PERMISSIONS_CHECKED) {
+        if (!PERMISSIONS_CHECKED) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                    != PackageManager.PERMISSION_GRANTED)
-            {
+                    != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(this,
                         new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},
                         PERM_REQ_CODE_WRITE_STORAGE);
             }
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.WAKE_LOCK)
-                    != PackageManager.PERMISSION_GRANTED)
-            {
+                    != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(this,
                         new String[]{Manifest.permission.WAKE_LOCK},
                         PERM_REQ_CODE_WAKE_LOCK);

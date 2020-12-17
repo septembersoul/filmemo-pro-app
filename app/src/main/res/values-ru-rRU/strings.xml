@@ -169,4 +169,6 @@
     <string name="film_relevance_archive">Архив</string>
     <string name="action_filter_list">Фиьтры</string>
     <string name="reset">Сбросить</string>
+    <string name="menu_move_from_archive">Переместить из архива</string>
+    <string name="menu_move_to_archive">Переместить в архив</string>
 </resources>
