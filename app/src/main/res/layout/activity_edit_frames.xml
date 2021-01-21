@@ -17,7 +17,7 @@
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
-                android:background="?attr/colorPrimary"
+                android:background="?attr/colorPrimaryDark"
                 app:popupTheme="@style/AppTheme.PopupOverlay"
                 app:layout_scrollFlags="enterAlways"/>
 
@@ -32,7 +32,7 @@
             android:layout_gravity="bottom|start"
             android:layout_margin="@dimen/fab_margin"
             app:srcCompat="@drawable/ic_arrow_back_white_20dp"
-            app:backgroundTint="@color/colorSecondaryFAB"
+            app:backgroundTint="@color/colorSecondaryFABDark"
             app:fabSize="normal"
     />
 
@@ -43,7 +43,7 @@
             android:layout_gravity="bottom|end"
             android:layout_margin="@dimen/fab_margin"
             app:srcCompat="@drawable/ic_arrow_forward_white_20dp"
-            app:backgroundTint="@color/colorSecondaryFAB"
+            app:backgroundTint="@color/colorSecondaryFABDark"
             app:fabSize="normal"
     />
     <com.google.android.material.floatingactionbutton.FloatingActionButton

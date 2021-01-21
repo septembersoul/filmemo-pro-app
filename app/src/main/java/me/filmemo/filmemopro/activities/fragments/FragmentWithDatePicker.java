@@ -23,7 +23,7 @@ public abstract class FragmentWithDatePicker extends Fragment
                 defaultDate.get(Calendar.MONTH),
                 defaultDate.get(Calendar.DAY_OF_MONTH)
         );
-        picker.setAccentColor(getResources().getColor(R.color.mainGreen));
+        picker.setAccentColor(getResources().getColor(R.color.colorPrimaryDark));
         return picker;
     }
 
@@ -34,7 +34,7 @@ public abstract class FragmentWithDatePicker extends Fragment
                 defaultDate.get(Calendar.MINUTE),
                 true
         );
-        picker.setAccentColor(getResources().getColor(R.color.mainGreen));
+        picker.setAccentColor(getResources().getColor(R.color.colorPrimaryDark));
         return picker;
     }
 

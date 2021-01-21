@@ -12,6 +12,8 @@
     <color name="mainYellow">#f4dd7d</color>
     <color name="mainBrown">#513c33</color>
     <color name="colorSecondaryFAB">#767676</color>
+    <color name="colorSecondaryFABDark">#353535</color>
     <color name="bgSuccess">#9FF8C8</color>
     <color name="bgError">#FFA3A3</color>
+    <color name="colorWhite">#FFFFFF</color>
 </resources>

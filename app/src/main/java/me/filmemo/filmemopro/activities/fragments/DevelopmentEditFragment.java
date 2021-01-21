@@ -69,10 +69,6 @@ public class DevelopmentEditFragment extends FragmentWithDatePicker
     private String filmId;
     private String defaultIso;
 
-    private Spinner developerSpinner;
-    private Spinner fixerSpinner;
-    private Spinner stopBathSpinner;
-
     private EditText dateText;
     private EditText develTimeText;
     private EditText temperatureText;
@@ -116,9 +112,9 @@ public class DevelopmentEditFragment extends FragmentWithDatePicker
 //        binding.setModel(viewModel);
         View view = binding.getRoot();
 
-        developerSpinner = view.findViewById(R.id.spinnerDevel);
-        fixerSpinner = view.findViewById(R.id.spinnerFixer);
-        stopBathSpinner = view.findViewById(R.id.spinnerBath);
+        Spinner developerSpinner = view.findViewById(R.id.spinnerDevel);
+        Spinner fixerSpinner = view.findViewById(R.id.spinnerFixer);
+        Spinner stopBathSpinner = view.findViewById(R.id.spinnerBath);
         Spinner dilutionSpinner = view.findViewById(R.id.spinnerDilution);
 
         dateText = view.findViewById(R.id.dateTimeText);
