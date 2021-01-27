@@ -171,6 +171,7 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
      */
     private void shareFile(File file) {
         Intent intent = new Intent(Intent.ACTION_SEND);
+        Uri selectedUri = FileProvider.getUriForFile(this, me.filmemo.filmemopro.FileProvider.AUTHORITY, file);
         if(file.exists()) {
             intent.setType("application/pdf");
             intent.putExtra(
@@ -182,20 +183,41 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
     }
 
     private void showInFolder() {
-        File dir = new File(StorageUtil.getExportDirPath());
-        Uri selectedUri = FileProvider.getUriForFile(this, me.filmemo.filmemopro.FileProvider.AUTHORITY, dir);
-//        Uri selectedUri = Uri.fromFile(new File(StorageUtil.getExportDirPath()));
+        Uri selectedUri = Uri.fromFile(new File(StorageUtil.getExportDirPath()));
         Intent intent = new Intent(Intent.ACTION_VIEW);
         intent.setDataAndType(selectedUri, "resource/folder");
-        intent.putExtra("org.openintents.extra.ABSOLUTE_PATH", dir.getAbsolutePath());
+        intent.putExtra("org.openintents.extra.ABSOLUTE_PATH", StorageUtil.getExportDirPath());
 
         if (intent.resolveActivityInfo(getPackageManager(), 0) != null)
         {
             startActivity(intent);
-            return;
+        } else {
+            intent.setDataAndType(selectedUri, "application/zip");
+            if (intent.resolveActivityInfo(getPackageManager(), 0) != null) {
+                startActivity(intent);
+            } else {
+                Toast.makeText(getApplicationContext(), R.string.error_file_explorer_not_found, Toast.LENGTH_LONG).show();
+            }
         }
-        Toast.makeText(getApplicationContext(), R.string.error_file_explorer_not_found, Toast.LENGTH_LONG).show();
     }
+
+    //this doesn't work !!!!!!!
+//    private void showInFolder() {
+//        File dir = new File(StorageUtil.getExportDirPath());
+//        Uri selectedUri = FileProvider.getUriForFile(this, me.filmemo.filmemopro.FileProvider.AUTHORITY, dir);
+//        String path = selectedUri.toString();
+////        Uri selectedUri = Uri.fromFile(new File(StorageUtil.getExportDirPath()));
+//        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+//        intent.setDataAndType(selectedUri, "*/*");
+//        intent.putExtra("org.openintents.extra.ABSOLUTE_PATH", dir.getAbsolutePath());
+//
+//        if (intent.resolveActivityInfo(getPackageManager(), 0) != null)
+//        {
+//            startActivity(intent);
+//            return;
+//        }
+//        Toast.makeText(getApplicationContext(), R.string.error_file_explorer_not_found, Toast.LENGTH_LONG).show();
+//    }
 
     private void openFile(File file) {
         Uri selectedUri = FileProvider.getUriForFile(this, me.filmemo.filmemopro.FileProvider.AUTHORITY, file);

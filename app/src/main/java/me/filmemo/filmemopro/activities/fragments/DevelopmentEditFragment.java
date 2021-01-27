@@ -112,9 +112,9 @@ public class DevelopmentEditFragment extends FragmentWithDatePicker
 //        binding.setModel(viewModel);
         View view = binding.getRoot();
 
-        Spinner developerSpinner = view.findViewById(R.id.spinnerDevel);
-        Spinner fixerSpinner = view.findViewById(R.id.spinnerFixer);
-        Spinner stopBathSpinner = view.findViewById(R.id.spinnerBath);
+//        Spinner developerSpinner = view.findViewById(R.id.spinnerDevel);
+//        Spinner fixerSpinner = view.findViewById(R.id.spinnerFixer);
+//        Spinner stopBathSpinner = view.findViewById(R.id.spinnerBath);
         Spinner dilutionSpinner = view.findViewById(R.id.spinnerDilution);
 
         dateText = view.findViewById(R.id.dateTimeText);
@@ -341,7 +341,7 @@ public class DevelopmentEditFragment extends FragmentWithDatePicker
         List<String> list = new ArrayList<>();
         list.add("stock");
         for (int i=1; i<=100; i++) {
-            list.add("1 + "+i);
+            list.add("1+"+i);
         }
         return list;
     }

@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="model"
             type="me.filmemo.filmemopro.model.DevelopmentInfoViewModel" />
@@ -12,7 +13,7 @@
 
         <import type="android.text.TextUtils" />
 
-        <import type="me.filmemo.filmemopro.util.StringUtil"/>
+        <import type="me.filmemo.filmemopro.util.StringUtil" />
 
         <import type="android.view.View" />
     </data>
@@ -398,7 +399,6 @@
                 android:text="@{model.agitationScheme}"
                 android:textColor="@color/colorAccent"
                 android:textSize="@dimen/txt_normal"
-                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/agitationImage"
                 app:layout_constraintTop_toBottomOf="@+id/textView13"
                 tools:text="01:00 / 00:10 / 01:00" />
@@ -430,7 +430,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="16dp"
                 android:layout_marginEnd="8dp"
                 android:layout_marginBottom="16dp"
                 android:text="@{model.developmentInfoLiveData.notes}"
@@ -438,7 +438,8 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/underAgitation" />
+                app:layout_constraintTop_toBottomOf="@+id/underAgitation"
+                app:layout_constraintVertical_bias="0.0" />
 
             <androidx.constraintlayout.widget.Group
                 android:id="@+id/devInfoGroup"

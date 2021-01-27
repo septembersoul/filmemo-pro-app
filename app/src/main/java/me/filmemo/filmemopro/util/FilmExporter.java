@@ -80,6 +80,7 @@ public class FilmExporter {
                     if(filePath != null) {
                         snackbar.setAction(R.string.menu_view, v -> openFile(filePath));
                     }
+                    snackbar.setActionTextColor(context.getResources().getColor(R.color.mainGreen));
                     snackbar.show();
                 }
             }
