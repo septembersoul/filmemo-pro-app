@@ -43,7 +43,7 @@ public class AboutApp extends BaseActivity {
         intent.setData(Uri.parse("mailto:"));
 //        intent.setType("*/*");
         intent.putExtra(Intent.EXTRA_EMAIL, addresses);
-        intent.putExtra(Intent.EXTRA_SUBJECT, "Filmemo App");
+        intent.putExtra(Intent.EXTRA_SUBJECT, "FilmemoPRO App");
 //        intent.putExtra(Intent.EXTRA_STREAM, attachment);
         if (intent.resolveActivity(getPackageManager()) != null) {
             startActivity(intent);

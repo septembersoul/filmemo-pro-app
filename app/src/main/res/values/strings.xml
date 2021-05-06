@@ -178,5 +178,6 @@
     <string name="reset">Reset</string>
     <string name="menu_move_to_archive">Move to archive</string>
     <string name="menu_move_from_archive">Move from archive</string>
+    <string name="retry">Retry</string>
 
 </resources>

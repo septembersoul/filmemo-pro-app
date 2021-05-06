@@ -49,7 +49,6 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
     private static boolean PERMISSIONS_CHECKED = false;
     private static final int PERM_REQ_CODE_WRITE_STORAGE = 1;
     private static final int PERM_REQ_CODE_WAKE_LOCK = 2;
-
     private static final String STATE_FILM_FILTER = "filmListFilter";
 
     private FilmListRecyclerAdapter recyclerViewAdapter;
@@ -57,7 +56,6 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
     private ImageView background;
     private RecyclerView recyclerView;
     private FilmExporter filmExporter;
-//    private FilmFilterData filmFilterData;
 
     @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
