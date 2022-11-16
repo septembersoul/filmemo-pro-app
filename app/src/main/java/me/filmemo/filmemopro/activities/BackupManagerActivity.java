@@ -171,18 +171,21 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
     }
 
     private void confirmNewBackup() {
-        Resources resources = getResources();
-        new AlertDialog.Builder(this)
-                .setTitle(resources.getString(R.string.dlg_new_backup))
-//                .setMessage(resources.getString(R.string.dlg_remove_film_msg))
-                .setIcon(android.R.drawable.ic_dialog_info)
-                .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
-                    JobIntentService.enqueueWork(getApplicationContext(), BackupService.class, BP_JOB_ID, new Intent());
-                    Toast.makeText(this, getResources()
-                            .getString(R.string.bp_service_start_message), Toast.LENGTH_SHORT)
-                            .show();
-                })
-                .setNegativeButton(android.R.string.no, null).show();
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+        startActivityForResult(intent, 123);
+
+//        Resources resources = getResources();
+//        new AlertDialog.Builder(this)
+//                .setTitle(resources.getString(R.string.dlg_new_backup))
+////                .setMessage(resources.getString(R.string.dlg_remove_film_msg))
+//                .setIcon(android.R.drawable.ic_dialog_info)
+//                .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
+//                    JobIntentService.enqueueWork(getApplicationContext(), BackupService.class, BP_JOB_ID, new Intent());
+//                    Toast.makeText(this, getResources()
+//                            .getString(R.string.bp_service_start_message), Toast.LENGTH_SHORT)
+//                            .show();
+//                })
+//                .setNegativeButton(android.R.string.no, null).show();
     }
 
     private void confirmFlushBackups() {
