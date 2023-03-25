@@ -32,7 +32,7 @@ public class DevelopmentInfoViewModel extends AndroidViewModel {
     private LiveData<String> developer;
     private LiveData<String> fixer;
     private LiveData<String> stopBath;
-    private MutableLiveData<String> scaleSymbol = new MutableLiveData<>();
+    private final MutableLiveData<String> scaleSymbol = new MutableLiveData<>();
 
     public DevelopmentInfoViewModel(@NonNull Application application) {
         super(application);
@@ -40,7 +40,8 @@ public class DevelopmentInfoViewModel extends AndroidViewModel {
     }
 
     public void init(String filmId, SharedPreferences preferences) {
-        String scale = preferences.getString(PreferencesConstants.KEY_TEMP_SCALE, PreferencesConstants.TEMP_SCALE_CELSIUS);
+        String scale = preferences.getString(getApplication().getString(R.string.PREF_KEY_TEMP_SCALE),
+                PreferencesConstants.TEMP_SCALE_CELSIUS);
         scaleSymbol.postValue(PreferencesConstants.TEMP_SCALE_CELSIUS.equals(scale) ? StringUtil.HTML_SYMBOL_CELSIUS : StringUtil.HTML_SYMBOL_FAHRENHEIT);
 
         if(filmRollLiveData == null) {

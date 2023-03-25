@@ -18,6 +18,6 @@ public class BackupListViewModel extends AbstractFileListViewModel {
 
     @Override
     protected AbstractFileListLoader createFileListLoader() {
-        return new BackupFileListLoader();
+        return new BackupFileListLoader(getApplication().getApplicationContext());
     }
 }

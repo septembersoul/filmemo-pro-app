@@ -1,14 +1,14 @@
 package me.filmemo.filmemopro.service;
 
 import android.content.Intent;
+import android.net.Uri;
 
 import androidx.annotation.NonNull;
+import androidx.documentfile.provider.DocumentFile;
 
 import com.google.gson.Gson;
 import com.google.gson.stream.JsonReader;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -30,7 +30,6 @@ import me.filmemo.filmemopro.db.Frame;
 import me.filmemo.filmemopro.db.FrameDao;
 import me.filmemo.filmemopro.db.Lens;
 import me.filmemo.filmemopro.db.LensDao;
-import me.filmemo.filmemopro.util.StorageUtil;
 import me.filmemo.filmemopro.util.ZipManager;
 
 /**
@@ -40,8 +39,8 @@ public class BackupRestoreService extends AbstractBackupService {
 
     public static final String BROADCAST_ACTION = "me.filmemo.filmemopro.service.BACKUP_RESTORE_RESULT";
 
-    private Gson gson = new Gson();
-    private DB database = DB.getDatabase(this);
+    private final Gson gson = new Gson();
+    private final DB database = DB.getDatabase(this);
 
     @Override
     protected String getBroadcastAction() {
@@ -60,24 +59,24 @@ public class BackupRestoreService extends AbstractBackupService {
 
     @Override
     protected void doWork(@NonNull Intent workIntent) throws Exception {
-        String filePath = workIntent.getStringExtra(EXTRA_BACKUP_FILE_PATH);
-        File zipFile = new File(filePath);
-        if(!zipFile.exists()) {
+        String filePath = workIntent.getStringExtra(EXTRA_BACKUP_FILE_URI);
+        DocumentFile zipFile = DocumentFile.fromSingleUri(getApplicationContext(), Uri.parse(filePath));
+        if(zipFile == null || !zipFile.exists()) {
             throw new FileNotFoundException();
         }
         String name = zipFile.getName();
         flushTmpDir();
-        ZipManager.unzip(filePath, StorageUtil.getBackupTempDirPath());
+        DocumentFile backupTempDir = getStorageManager().getBackupTempDir();
+        ZipManager.unzip(getApplicationContext(), zipFile, backupTempDir);
         String jsonFileName = name.replace(".zip", ".json");
-        File jsonFile = new File(StorageUtil.getBackupTempDirPath() + "/" + jsonFileName);
-        if(!jsonFile.exists()) {
+        DocumentFile jsonFile = backupTempDir.findFile(jsonFileName);
+        if(jsonFile == null || !jsonFile.exists())
             throw new FileNotFoundException();
-        }
         readJsonData(jsonFile);
     }
 
-    private void readJsonData(File file) throws IOException {
-        try (InputStream inputStream = new FileInputStream(file)) {
+    private void readJsonData(DocumentFile file) throws IOException {
+        try (InputStream inputStream = getContentResolver().openInputStream(file.getUri())) {
             try(JsonReader reader = new JsonReader(new InputStreamReader(inputStream))) {
                 reader.beginObject();
                 while (reader.hasNext()) {

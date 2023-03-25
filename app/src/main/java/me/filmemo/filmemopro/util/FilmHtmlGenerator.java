@@ -33,7 +33,8 @@ public class FilmHtmlGenerator {
         this.resources = resources;
         this.frameList = frameList;
         this.developmentInfo = developmentInfo;
-        String scale = preferences.getString(PreferencesConstants.KEY_TEMP_SCALE, PreferencesConstants.TEMP_SCALE_CELSIUS);
+        String scale = preferences.getString(resources.getString(R.string.PREF_KEY_TEMP_SCALE),
+                PreferencesConstants.TEMP_SCALE_CELSIUS);
         tempUnit = PreferencesConstants.TEMP_SCALE_CELSIUS.equals(scale)
                 ? StringUtil.HTML_SYMBOL_CELSIUS
                 : StringUtil.HTML_SYMBOL_FAHRENHEIT;

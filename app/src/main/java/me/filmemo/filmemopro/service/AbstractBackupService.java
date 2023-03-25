@@ -1,25 +1,28 @@
 package me.filmemo.filmemopro.service;
 
 import android.content.Intent;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.documentfile.provider.DocumentFile;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
-import java.io.File;
 import java.io.FileNotFoundException;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.ReadOnlyStorageException;
+import me.filmemo.filmemopro.exception.StorageException;
+import me.filmemo.filmemopro.util.StorageManager;
 import me.filmemo.filmemopro.util.StorageUtil;
 
 abstract public class AbstractBackupService extends AbstractService {
 
     public static final String EXTRA_BACKUP_STATUS = "me.filmemo.filmemopro.service.BACKUP_STATUS";
     public static final String EXTRA_BACKUP_STATUS_MESS = "me.filmemo.filmemopro.service.BACKUP_STATUS_MESSAGE";
-    public static final String EXTRA_BACKUP_FILE_PATH = "me.filmemo.filmemopro.service.BACKUP_FILE_PATH";
+    public static final String EXTRA_BACKUP_FILE_URI = "me.filmemo.filmemopro.service.BACKUP_FILE_PATH";
 
     private static final String TAG = "AbstractBackupService";
+
+    private StorageManager storageManager;
 
     protected interface JsonProperties {
         String FILMS = "films";
@@ -28,6 +31,12 @@ abstract public class AbstractBackupService extends AbstractService {
         String FILTERS = "filters";
         String CHEMISTRY = "chemistry";
         String DEV_INFO = "development";
+    }
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        storageManager = new StorageManager(getApplicationContext());
     }
 
     protected abstract String getBroadcastAction();
@@ -49,15 +58,16 @@ abstract public class AbstractBackupService extends AbstractService {
                 doWork(workIntent);
             }
         } catch (FileNotFoundException ex) {
-            Log.e(TAG,"Service failed", ex);
             failed = true;
             message = getResources().getString(R.string.error_file_not_found);
         } catch (ReadOnlyStorageException ex) {
-            Log.e(TAG,"Service failed", ex);
             failed = true;
             message = getResources().getString(R.string.error_storage_not_writable);
-        } catch (Exception ex) {
-            Log.e(TAG,"Service failed", ex);
+        } catch (StorageException ex) {
+            failed = true;
+            message = getResources().getString(R.string.error_storage_dir_undefined);
+        }
+        catch (Exception ex) {
             failed = true;
         }
 
@@ -68,15 +78,15 @@ abstract public class AbstractBackupService extends AbstractService {
     /**
      * Removes existent temp directory with all content and creates new dir.
      *
-     * @return New temp dir
+     * @return New temp dir path or NULL in case of failure.
      */
-    protected File flushTmpDir() {
-        File tmpDir = new File(StorageUtil.getBackupTempDirPath());
-        if(tmpDir.exists()) {
-            StorageUtil.deleteDirectory(tmpDir);
+    protected DocumentFile flushTmpDir() throws StorageException {
+        DocumentFile backupTempDir = storageManager.getBackupTempDir();
+        if(backupTempDir.listFiles().length > 0) {
+            storageManager.deleteResource(backupTempDir);
+            return storageManager.getBackupTempDir();
         }
-        tmpDir.mkdirs();
-        return tmpDir;
+        return backupTempDir;
     }
 
     protected void broadcastIntent(boolean status, String message) {
@@ -98,4 +108,7 @@ abstract public class AbstractBackupService extends AbstractService {
         postStatus(title, message, 601);
     }
 
+    protected StorageManager getStorageManager() {
+        return storageManager;
+    }
 }

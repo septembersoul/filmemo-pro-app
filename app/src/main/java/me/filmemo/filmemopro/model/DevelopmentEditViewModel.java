@@ -15,6 +15,7 @@ import androidx.lifecycle.MediatorLiveData;
 import java.util.List;
 import java.util.TimeZone;
 
+import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.db.AbstractCUDAsyncTask;
 import me.filmemo.filmemopro.db.Chemistry;
 import me.filmemo.filmemopro.db.DB;
@@ -56,21 +57,23 @@ public class DevelopmentEditViewModel extends AndroidViewModel {
     public void init(final String filmId, final String defaultIso, List<String> dilutionList, SharedPreferences preferences) {
 
         this.dilutionList = dilutionList;
+        Application app = getApplication();
         if(liveDevelopmentInfo == null) {
             liveDevelopmentInfo = new MediatorLiveData<>();
             liveDevelopmentInfo.addSource(database.developmentInfoDao().forFilm(filmId), (data) -> {
                 if (data == null) {
-                    String scale = preferences.getString(PreferencesConstants.KEY_TEMP_SCALE, PreferencesConstants.TEMP_SCALE_CELSIUS);
+                    String scale = preferences.getString(app.getString(R.string.PREF_KEY_TEMP_SCALE),
+                            PreferencesConstants.TEMP_SCALE_CELSIUS);
                     data = new DevelopmentInfo();
                     data.setFilmId(filmId);
                     data.setDevelTemp(scale.equals(PreferencesConstants.TEMP_SCALE_CELSIUS) ? "20.0" : "68.0");
                     data.setDilution("stock");
-                    data.setAgitationStart(preferences.getString(PreferencesConstants.KEY_AGITATION_START, "").trim());
-                    data.setAgitationFurther(preferences.getString(PreferencesConstants.KEY_AGITATION_FURTHER, "").trim());
-                    data.setAgitationRepeat(preferences.getString(PreferencesConstants.KEY_AGITATION_REPEAT, "").trim());
-                    data.setFixTimeA(preferences.getString(PreferencesConstants.KEY_FIX_TIME, "").trim());
-                    data.setFinalWashTime(preferences.getString(PreferencesConstants.KEY_WASH_TIME, "").trim());
-                    data.setRinseAidTime(preferences.getString(PreferencesConstants.KEY_RINSE_TIME, "").trim());
+                    data.setAgitationStart(preferences.getString(app.getString(R.string.PREF_KEY_AGITATION_START), "").trim());
+                    data.setAgitationFurther(preferences.getString(app.getString(R.string.PREF_KEY_AGITATION_FURTHER), "").trim());
+                    data.setAgitationRepeat(preferences.getString(app.getString(R.string.PREF_KEY_AGITATION_REPEAT), "").trim());
+                    data.setFixTimeA(preferences.getString(app.getString(R.string.PREF_KEY_FIX_TIME), "").trim());
+                    data.setFinalWashTime(preferences.getString(app.getString(R.string.PREF_KEY_WASH_TIME), "").trim());
+                    data.setRinseAidTime(preferences.getString(app.getString(R.string.PREF_KEY_RINSE_TIME), "").trim());
                     data.setCreated(System.currentTimeMillis());
                     data.setTimeZoneId(TimeZone.getDefault().getID());
                     data.setIso(defaultIso);

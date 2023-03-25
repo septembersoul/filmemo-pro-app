@@ -8,6 +8,7 @@ import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -29,6 +30,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.codemybrainsout.ratingdialog.RatingDialog;
 
+import java.io.File;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
@@ -107,6 +109,14 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
 
         filmExporter = new FilmExporter(this, findViewById(R.id.coordinator));
         filmExporter.init();
+
+        File DIR = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS);
+        boolean exists1 = DIR.exists();
+        File dir2 = new File(DIR, "FilmemoPRO");
+        dir2.mkdirs();
+        boolean exists2 = DIR.exists();
+        boolean exists = dir2.exists();
+        int i = 0;
     }
 
     @Override
@@ -119,37 +129,36 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
         FilmRoll tag = (FilmRoll) v.getTag();
         PopupMenu popup = new PopupMenu(this, v);
         popup.setOnMenuItemClickListener(item -> {
-            switch (item.getItemId()) {
-                case R.id.view:
-                    viewFilm(tag);
-                    return true;
-                case R.id.edit:
-                    editFilm(tag);
-                    return true;
-                case R.id.remove:
-                    confirmAndRemove(tag);
-                    return true;
-                case R.id.viewFrames:
-                    showFrameList(tag);
-                    return true;
-                case R.id.editFrames:
-                    editFrames(tag);
-                    return true;
-                case R.id.editDevelopment:
-                    viewDevelopment(tag);
-                    return true;
-                case R.id.pdf_export:
-                    filmExporter.exportToPDF(tag.getId());
-                    return true;
-                case R.id.to_archive:
-                    updateState(tag, FilmState.ARCHIVED);
-                    return true;
-                case R.id.from_archive:
-                    updateState(tag, FilmState.ACTIVE);
-                    return true;
-                default:
-                    return false;
+            int itemId = item.getItemId();
+            if (itemId == R.id.view) {
+                viewFilm(tag);
+                return true;
+            } else if (itemId == R.id.edit) {
+                editFilm(tag);
+                return true;
+            } else if (itemId == R.id.remove) {
+                confirmAndRemove(tag);
+                return true;
+            } else if (itemId == R.id.viewFrames) {
+                showFrameList(tag);
+                return true;
+            } else if (itemId == R.id.editFrames) {
+                editFrames(tag);
+                return true;
+            } else if (itemId == R.id.editDevelopment) {
+                viewDevelopment(tag);
+                return true;
+            } else if (itemId == R.id.pdf_export) {
+                filmExporter.exportToPDF(tag.getId());
+                return true;
+            } else if (itemId == R.id.to_archive) {
+                updateState(tag, FilmState.ARCHIVED);
+                return true;
+            } else if (itemId == R.id.from_archive) {
+                updateState(tag, FilmState.ACTIVE);
+                return true;
             }
+            return false;
         });
         MenuInflater inflater = popup.getMenuInflater();
         inflater.inflate(R.menu.menu_film_list_item, popup.getMenu());
@@ -354,12 +363,12 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
 
     private void checkPermissions() {
         if (!PERMISSIONS_CHECKED) {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                    != PackageManager.PERMISSION_GRANTED) {
-                ActivityCompat.requestPermissions(this,
-                        new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},
-                        PERM_REQ_CODE_WRITE_STORAGE);
-            }
+//            if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+//                    != PackageManager.PERMISSION_GRANTED) {
+//                ActivityCompat.requestPermissions(this,
+//                        new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},
+//                        PERM_REQ_CODE_WRITE_STORAGE);
+//            }
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.WAKE_LOCK)
                     != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(this,

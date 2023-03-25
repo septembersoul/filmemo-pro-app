@@ -1,26 +1,31 @@
 package me.filmemo.filmemopro.async;
 
-import java.io.File;
+import android.content.Context;
+
+import androidx.documentfile.provider.DocumentFile;
 
 import me.filmemo.filmemopro.Constants;
-import me.filmemo.filmemopro.util.StorageUtil;
+import me.filmemo.filmemopro.exception.StorageException;
 
 public class BackupFileListLoader extends AbstractFileListLoader {
 
-
-    public BackupFileListLoader() {
+    public BackupFileListLoader(Context context) {
+        super(context);
     }
 
     @Override
-    protected boolean testFile(File file) {
-        return file.isFile()
-                && file.getName().startsWith(Constants.BACKUP_NAME_PREFIX)
-                && file.getName().endsWith(".zip");
+    protected boolean testFile(DocumentFile file) {
+        if(file != null && file.getName() != null) {
+            return file.isFile()
+                    && file.getName().startsWith(Constants.BACKUP_NAME_PREFIX)
+                    && file.getName().endsWith(".zip");
+        }
+        return false;
     }
 
     @Override
-    protected String sourceDirPath() {
-        return StorageUtil.getBackupDirPath();
+    protected DocumentFile sourceDir() throws StorageException {
+        return getStorageManager().getBackupDir();
     }
 
 }

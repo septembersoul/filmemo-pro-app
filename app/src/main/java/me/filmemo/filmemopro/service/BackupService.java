@@ -1,17 +1,18 @@
 package me.filmemo.filmemopro.service;
 
 import android.content.Intent;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.documentfile.provider.DocumentFile;
 
 import com.google.gson.Gson;
 import com.google.gson.stream.JsonWriter;
 
-import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.List;
@@ -27,7 +28,8 @@ import me.filmemo.filmemopro.db.DevelopmentInfo;
 import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.db.Filter;
 import me.filmemo.filmemopro.db.Lens;
-import me.filmemo.filmemopro.util.StorageUtil;
+import me.filmemo.filmemopro.exception.StorageException;
+import me.filmemo.filmemopro.util.StorageManager;
 import me.filmemo.filmemopro.util.ZipManager;
 
 /**
@@ -37,10 +39,7 @@ public class BackupService extends AbstractBackupService {
 
     public static final String BROADCAST_ACTION = "me.filmemo.filmemopro.service.BACKUP_RESULT";
 
-    private Gson gson = new Gson();
-
-
-    public BackupService() {}
+    private final Gson gson = new Gson();
 
     @Override
     protected String getBroadcastAction() {
@@ -59,16 +58,28 @@ public class BackupService extends AbstractBackupService {
 
     @Override
     protected void doWork(@NonNull Intent workIntent) throws Exception {
-        String fileName = createFileName();
-        String jsonFileName = fileName + ".json";
+        DocumentFile backupDir = getStorageManager().getBackupDir();
+        if(backupDir != null) {
+            String fileName = createFileName();
+            String jsonFileName = fileName + ".json";
 
-        File jsonFile = createJsonFile(jsonFileName);
-        writeJsonData(jsonFile);
+            DocumentFile jsonFile = createJsonFile(jsonFileName);
+            writeJsonData(jsonFile);
 
-        String zipFileName = fileName + ".zip";
-        String zipPath = StorageUtil.getBackupTempDirPath() + "/" + zipFileName;
-        ZipManager.zip(new String[]{jsonFile.getAbsolutePath()}, zipPath);
-        (new File(zipPath)).renameTo(new File(StorageUtil.getBackupDirPath() + "/" + zipFileName));
+            String zipFileName = fileName + ".zip";
+//            String zipPath = StorageUtil.getBackupTempDirPath() + "/" + zipFileName;
+            ZipManager.zip(
+                    getApplicationContext(),
+                    new DocumentFile[]{jsonFile},
+                    backupDir,
+                    zipFileName
+            );
+//            (new File(zipPath)).renameTo(new File(StorageUtil.getBackupDirPath() + "/" + zipFileName));
+        } else {
+            Toast.makeText(this, getResources()
+                            .getString(R.string.error_storage_dir_undefined), Toast.LENGTH_SHORT)
+                    .show();
+        }
     }
 
     /**
@@ -78,12 +89,11 @@ public class BackupService extends AbstractBackupService {
      * @return Created file
      * @throws IOException If failed to create file
      */
-    private File createJsonFile(String fileName) throws IOException {
-        File dir = flushTmpDir();
-        File file = new File(dir, fileName);
-        boolean newFile = file.createNewFile();
-        if(!newFile) {
-            throw new IOException("Failed to create file: " + file.getAbsolutePath());
+    private DocumentFile createJsonFile(String fileName) throws IOException, StorageException {
+        DocumentFile dir = flushTmpDir();
+        DocumentFile file = dir.createFile("application/json", fileName);
+        if(file == null || !file.exists()) {
+            throw new IOException("Failed to create temp file: " + fileName);
         }
         return file;
     }
@@ -94,10 +104,10 @@ public class BackupService extends AbstractBackupService {
      * @param jsonFile JSON file
      * @throws IOException In case of errors
      */
-    private void writeJsonData(File jsonFile) throws IOException {
+    private void writeJsonData(DocumentFile jsonFile) throws IOException {
         DB database = DB.getDatabase(this);
-        try (OutputStream outputStream = new FileOutputStream(jsonFile)) {
-            try(JsonWriter writer = new JsonWriter(new OutputStreamWriter(outputStream, "UTF-8"))) {
+        try (OutputStream outputStream = getContentResolver().openOutputStream(jsonFile.getUri()) ) {
+            try(JsonWriter writer = new JsonWriter(new OutputStreamWriter(outputStream, StandardCharsets.UTF_8))) {
                 writer.beginObject();
                 /////////////////////////////////
                 writer.name(JsonProperties.FILMS);
@@ -162,7 +172,7 @@ public class BackupService extends AbstractBackupService {
      * @return File name
      */
     private String createFileName() {
-        return Constants.BACKUP_NAME_PREFIX + (new SimpleDateFormat(StorageUtil.FILE_NAME_DATE_PATTERN, Locale.getDefault()))
+        return Constants.BACKUP_NAME_PREFIX + (new SimpleDateFormat(StorageManager.FILE_NAME_DATE_PATTERN, Locale.getDefault()))
                 .format(Calendar.getInstance().getTime());
     }
 

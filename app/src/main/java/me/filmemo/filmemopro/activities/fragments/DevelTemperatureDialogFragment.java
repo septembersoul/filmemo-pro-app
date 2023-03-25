@@ -58,7 +58,7 @@ public class DevelTemperatureDialogFragment extends DialogFragment {
         View view = inflater.inflate(R.layout.dialog_temperature_picker, null);
 
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(getActivity());
-        String scale = preferences.getString(PreferencesConstants.KEY_TEMP_SCALE, PreferencesConstants.TEMP_SCALE_CELSIUS);
+        String scale = preferences.getString(getString(R.string.PREF_KEY_TEMP_SCALE), PreferencesConstants.TEMP_SCALE_CELSIUS);
         int tempMin = scale.equals(PreferencesConstants.TEMP_SCALE_CELSIUS) ? 0 : 32;
         int tempMax = scale.equals(PreferencesConstants.TEMP_SCALE_CELSIUS) ? 50 : 122;
 

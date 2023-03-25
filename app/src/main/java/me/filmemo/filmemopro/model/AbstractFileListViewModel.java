@@ -7,11 +7,11 @@ import android.app.Application;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.documentfile.provider.DocumentFile;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,14 +20,14 @@ import me.filmemo.filmemopro.async.AbstractFileListLoader;
 
 public abstract class AbstractFileListViewModel extends AndroidViewModel {
 
-    private MutableLiveData<List<File>> fileList;
+    private MutableLiveData<List<DocumentFile>> fileList;
 
     public AbstractFileListViewModel(@NonNull Application application) {
         super(application);
         this.fileList = new MutableLiveData<>(new ArrayList<>());
     }
 
-    public LiveData<List<File>> getFileList() {
+    public LiveData<List<DocumentFile>> getFileList() {
         return fileList;
     }
 
@@ -47,8 +47,8 @@ public abstract class AbstractFileListViewModel extends AndroidViewModel {
      *
      * @param file File to be removed
      */
-    public void removeFile(File file) {
-        List<File> val = fileList.getValue();
+    public void removeFile(DocumentFile file) {
+        List<DocumentFile> val = fileList.getValue();
         if(val != null && val.contains(file)) {
             val.remove(file);
             fileList.postValue(val);

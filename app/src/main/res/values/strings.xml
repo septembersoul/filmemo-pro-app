@@ -180,5 +180,15 @@
     <string name="menu_move_to_archive">Move to archive</string>
     <string name="menu_move_from_archive">Move from archive</string>
     <string name="retry">Retry</string>
+    <string name="PREF_KEY_TEMP_SCALE" translatable="false">temperature_scale</string>
+    <string name="PREF_KEY_FIX_TIME" translatable="false">fix_time</string>
+    <string name="PREF_KEY_WASH_TIME" translatable="false">wash_time</string>
+    <string name="PREF_KEY_AGITATION_START" translatable="false">agitation_start</string>
+    <string name="PREF_KEY_AGITATION_FURTHER" translatable="false">agitation_further</string>
+    <string name="PREF_KEY_AGITATION_REPEAT" translatable="false">agitation_repeat</string>
+    <string name="PREF_KEY_RINSE_TIME" translatable="false">rinse_aid_time</string>
+    <string name="PREF_KEY_STORAGE_PATH" translatable="false">pref_storage_path</string>
+    <string name="error_storage_dir_undefined">Storage path is not set</string>
+    <string name="pref_change_storage">Change storage directory</string>
 
 </resources>

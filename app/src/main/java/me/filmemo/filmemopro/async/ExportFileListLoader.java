@@ -3,20 +3,29 @@ package me.filmemo.filmemopro.async;
  * Created by Taras Kortunov on 11.06.2020.
  */
 
-import java.io.File;
+import android.content.Context;
 
-import me.filmemo.filmemopro.util.StorageUtil;
+import androidx.documentfile.provider.DocumentFile;
+
+import me.filmemo.filmemopro.exception.StorageException;
 
 public class ExportFileListLoader extends AbstractFileListLoader {
 
-    @Override
-    protected boolean testFile(File file) {
-        return file.isFile()
-                && file.getName().endsWith(".pdf");
+    public ExportFileListLoader(Context context) {
+        super(context);
     }
 
     @Override
-    protected String sourceDirPath() {
-        return StorageUtil.getExportDirPath();
+    protected boolean testFile(DocumentFile file) {
+        if(file != null && file.getName() != null) {
+            return file.isFile()
+                    && file.getName().endsWith(".pdf");
+        }
+        return false;
+    }
+
+    @Override
+    protected DocumentFile sourceDir() throws StorageException {
+        return getStorageManager().getExportDir();
     }
 }

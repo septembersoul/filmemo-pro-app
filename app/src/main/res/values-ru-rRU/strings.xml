@@ -173,4 +173,6 @@
     <string name="menu_move_from_archive">Переместить из архива</string>
     <string name="menu_move_to_archive">Переместить в архив</string>
     <string name="retry">Повторить</string>
+    <string name="error_storage_dir_undefined">Не указан путь к хранилищу</string>
+    <string name="pref_change_storage">Изменить путь к хранилищу файлов</string>
 </resources>

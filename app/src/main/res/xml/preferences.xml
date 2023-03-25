@@ -6,6 +6,11 @@
         app:key="general_category"
         app:title="@string/pref_category_general">
 
+        <me.filmemo.filmemopro.activities.preferences.StorageDirectoryPreference
+            app:key="@string/PREF_KEY_STORAGE_PATH"
+            android:layout="@layout/preference_change_storage"
+            android:selectable="true"/>
+
         <ListPreference
             app:key="temperature_scale"
             app:title="@string/pref_temperature_scale"
@@ -21,33 +26,33 @@
         app:title="@string/pref_category_devel">
 
         <EditTextPreference
-            app:key="fix_time"
+            app:key="@string/PREF_KEY_FIX_TIME"
             app:title="@string/pref_fix_time"
             app:icon="@drawable/ic_kolba_24dp"
             android:inputType="time"
             app:defaultValue="05:00"/>
         <EditTextPreference
-            app:key="wash_time"
+            app:key="@string/PREF_KEY_WASH_TIME"
             app:title="@string/pref_wash_time"
             app:icon="@drawable/ic_wash_24dp"
             app:defaultValue="10:00"/>
         <EditTextPreference
-            app:key="rinse_aid_time"
+            app:key="@string/PREF_KEY_RINSE_TIME"
             app:title="@string/pref_rinse_time"
             app:icon="@drawable/ic_wash_24dp"
             app:defaultValue="00:30"/>
         <EditTextPreference
-            app:key="agitation_start"
+            app:key="@string/PREF_KEY_AGITATION_START"
             app:title="@string/pref_agitation_start"
             app:icon="@drawable/ic_reload_24"
             app:defaultValue="01:00"/>
         <EditTextPreference
-            app:key="agitation_further"
+            app:key="@string/PREF_KEY_AGITATION_FURTHER"
             app:title="@string/pref_agitation_further"
             app:icon="@drawable/ic_reload_24"
             app:defaultValue="00:10"/>
         <EditTextPreference
-            app:key="agitation_repeat"
+            app:key="@string/PREF_KEY_AGITATION_REPEAT"
             app:title="@string/pref_agitation_repeat"
             app:icon="@drawable/ic_reload_24"
             app:defaultValue="01:00"/>

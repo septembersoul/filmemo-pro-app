@@ -21,7 +21,7 @@ public class ExportFileListViewModel extends AbstractFileListViewModel {
 
     @Override
     protected AbstractFileListLoader createFileListLoader() {
-        return new ExportFileListLoader();
+        return new ExportFileListLoader(getApplication().getApplicationContext());
     }
 
 }

@@ -13,7 +13,7 @@ import android.widget.PopupMenu;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
-import androidx.core.content.FileProvider;
+import androidx.documentfile.provider.DocumentFile;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.model.AbstractFileListViewModel;
 import me.filmemo.filmemopro.model.ExportFileListViewModel;
+import me.filmemo.filmemopro.util.StorageManager;
 import me.filmemo.filmemopro.util.StorageUtil;
 import me.filmemo.filmemopro.view.BackupListRecyclerAdapter;
 
@@ -34,6 +35,8 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
     private ImageView background;
 
     private RecyclerView recyclerView;
+
+    private StorageManager storageManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,6 +58,8 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
             toggleContentView(!files.isEmpty());
         });
         viewModel.reloadFiles();
+
+        storageManager = new StorageManager(getApplicationContext());
     }
 
     @Override
@@ -81,14 +86,14 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
 
     @Override
     public void onClick(View v) {
-        File tag = (File) v.getTag();
+        DocumentFile tag = (DocumentFile) v.getTag();
         if(tag != null) {
             openFile(tag);
         }
     }
 
     public void showPopup(View v) {
-        File tag = (File) v.getTag();
+        DocumentFile tag = (DocumentFile) v.getTag();
         PopupMenu popup = new PopupMenu(this, v);
         popup.setOnMenuItemClickListener(item -> {
             switch (item.getItemId()) {
@@ -133,7 +138,7 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
                 .setNegativeButton(android.R.string.no, null).show();
     }
 
-    private void confirmRemoveFile(File file) {
+    private void confirmRemoveFile(DocumentFile file) {
         Resources resources = getResources();
         new AlertDialog.Builder(this)
                 .setTitle(resources.getString(R.string.dlg_remove_file))
@@ -145,9 +150,7 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
 
     private void flushFiles() {
         try {
-            StorageUtil.deleteDirectory(
-                    new File(StorageUtil.getExportDirPath())
-            );
+            storageManager.deleteResource(storageManager.getExportDir());
             viewModel.flushFileList();
 //            toggleFileListView(false);
         } catch (Exception ex) {
@@ -155,7 +158,7 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
         }
     }
 
-    private void removeFile(File file) {
+    private void removeFile(DocumentFile file) {
         try {
             file.delete();
             viewModel.removeFile(file);
@@ -169,15 +172,13 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
      *
      * @param file Backup file
      */
-    private void shareFile(File file) {
+    private void shareFile(DocumentFile file) {
         Intent intent = new Intent(Intent.ACTION_SEND);
-        Uri selectedUri = FileProvider.getUriForFile(this, me.filmemo.filmemopro.FileProvider.AUTHORITY, file);
+//        Uri selectedUri = FileProvider.getUriForFile(this, me.filmemo.filmemopro.FileProvider.AUTHORITY, file);
+        Uri selectedUri = file.getUri();
         if(file.exists()) {
             intent.setType("application/pdf");
-            intent.putExtra(
-                    Intent.EXTRA_STREAM,
-                    FileProvider.getUriForFile(this, me.filmemo.filmemopro.FileProvider.AUTHORITY, file)
-            );
+            intent.putExtra(Intent.EXTRA_STREAM, selectedUri);
             startActivity(intent);
         }
     }
@@ -219,10 +220,10 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
 //        Toast.makeText(getApplicationContext(), R.string.error_file_explorer_not_found, Toast.LENGTH_LONG).show();
 //    }
 
-    private void openFile(File file) {
-        Uri selectedUri = FileProvider.getUriForFile(this, me.filmemo.filmemopro.FileProvider.AUTHORITY, file);
+    private void openFile(DocumentFile file) {
+//        Uri selectedUri = FileProvider.getUriForFile(this, me.filmemo.filmemopro.FileProvider.AUTHORITY, file);
         Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setDataAndType(selectedUri, "application/pdf");
+        intent.setDataAndType(file.getUri(), "application/pdf");
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         if (intent.resolveActivityInfo(getPackageManager(), 0) != null) {
             startActivity(intent);
