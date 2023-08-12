@@ -64,7 +64,12 @@ public class FilmViewActivity extends SecondaryDrawerActivity {
                 }
                 return true;
             } else if (id == R.id.pdf_export) {
-                filmExporter.exportToPDF(film.getId());
+                testAndPickStorageDir(new StoragePickedCallback() {
+                    @Override
+                    public void call() {
+                        filmExporter.exportToPDF(film.getId());
+                    }
+                });
             }
         }
 

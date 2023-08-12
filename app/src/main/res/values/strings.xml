@@ -105,6 +105,7 @@
     <string name="notif_backup_completed">Backup completed</string>
     <string name="action_create_backup">Create backup</string>
     <string name="action_flush_backups">Remove all backups</string>
+    <string name="action_import_backup">Import from file</string>
     <string name="dlg_new_backup">Create new backup?</string>
     <string name="dlg_flush_backups">Remove all backups?</string>
     <string name="menu_import_backup">Import</string>

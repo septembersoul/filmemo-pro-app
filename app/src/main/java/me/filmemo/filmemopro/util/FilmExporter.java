@@ -12,12 +12,9 @@ import android.view.View;
 import android.widget.Toast;
 
 import androidx.core.app.JobIntentService;
-import androidx.core.content.FileProvider;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.google.android.material.snackbar.Snackbar;
-
-import java.io.File;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.activities.StdExtras;
@@ -52,10 +49,10 @@ public class FilmExporter {
         JobIntentService.enqueueWork(context, PdfExportService.class, EXPORT_JOB_ID, intent);
     }
 
-    public void openFile(String filePath) {
-        Uri selectedUri = FileProvider.getUriForFile(context, context.getPackageName() + ".fileprovider", new File(filePath));
+    public void openFile(Uri filePath) {
+        //Uri selectedUri = FileProvider.getUriForFile(context, context.getPackageName() + ".fileprovider", new File(filePath));
         Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setDataAndType(selectedUri, "application/pdf");
+        intent.setDataAndType(filePath, "application/pdf");
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         if (intent.resolveActivityInfo(context.getPackageManager(), 0) != null) {
             context.startActivity(intent);
@@ -74,7 +71,7 @@ public class FilmExporter {
                     if(StringUtil.isBlank(message)) message = context.getResources().getString(R.string.notif_pdf_export_failed);
                     Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
                 } else {
-                    String filePath = intent.getStringExtra(PdfExportService.EXTRA_FILE_PATH);
+                    Uri filePath = Uri.parse(intent.getStringExtra(PdfExportService.EXTRA_FILE_URI));
                     Snackbar snackbar = Snackbar.make(coordinatorView,
                             R.string.notif_pdf_export_completed, Snackbar.LENGTH_LONG);
                     if(filePath != null) {

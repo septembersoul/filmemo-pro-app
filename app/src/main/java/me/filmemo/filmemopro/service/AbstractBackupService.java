@@ -12,8 +12,10 @@ import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.ReadOnlyStorageException;
 import me.filmemo.filmemopro.exception.StorageException;
 import me.filmemo.filmemopro.util.StorageManager;
-import me.filmemo.filmemopro.util.StorageUtil;
 
+/**
+ * @deprecated
+ */
 abstract public class AbstractBackupService extends AbstractService {
 
     public static final String EXTRA_BACKUP_STATUS = "me.filmemo.filmemopro.service.BACKUP_STATUS";
@@ -52,11 +54,7 @@ abstract public class AbstractBackupService extends AbstractService {
         boolean failed = false;
         String message = "";
         try {
-            if (!StorageUtil.isExternalStorageWritable()) {
-                throw new ReadOnlyStorageException();
-            } else {
-                doWork(workIntent);
-            }
+            doWork(workIntent);
         } catch (FileNotFoundException ex) {
             failed = true;
             message = getResources().getString(R.string.error_file_not_found);

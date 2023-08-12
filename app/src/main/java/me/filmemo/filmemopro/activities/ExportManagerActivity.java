@@ -18,14 +18,13 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.io.File;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.exception.StorageException;
 import me.filmemo.filmemopro.model.AbstractFileListViewModel;
 import me.filmemo.filmemopro.model.ExportFileListViewModel;
 import me.filmemo.filmemopro.util.StorageManager;
-import me.filmemo.filmemopro.util.StorageUtil;
 import me.filmemo.filmemopro.view.BackupListRecyclerAdapter;
 
 public class ExportManagerActivity extends AbstractTogglePlaceholderActivity implements View.OnClickListener {
@@ -96,22 +95,24 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
         DocumentFile tag = (DocumentFile) v.getTag();
         PopupMenu popup = new PopupMenu(this, v);
         popup.setOnMenuItemClickListener(item -> {
-            switch (item.getItemId()) {
-                case R.id.view:
-                    openFile(tag);
-                    return true;
-                case R.id.send:
-                    shareFile(tag);
-                    return true;
-                case R.id.remove:
-                    confirmRemoveFile(tag);
-                    return true;
-                case R.id.show_folder:
-                    showInFolder();
-                    return true;
-                default:
-                    return false;
+            int itemId = item.getItemId();
+            if(itemId == R.id.view) {
+                openFile(tag);
+                return true;
             }
+            if(itemId == R.id.send) {
+                shareFile(tag);
+                return true;
+            }
+            if(itemId == R.id.remove) {
+                confirmRemoveFile(tag);
+                return true;
+            }
+            if(itemId == R.id.show_folder) {
+                showInFolder();
+                return true;
+            }
+            return false;
         });
         MenuInflater inflater = popup.getMenuInflater();
         inflater.inflate(R.menu.menu_export_list_item, popup.getMenu());
@@ -183,49 +184,55 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
         }
     }
 
-    private void showInFolder() {
-        Uri selectedUri = Uri.fromFile(new File(StorageUtil.getExportDirPath()));
-        Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setDataAndType(selectedUri, "resource/folder");
-        intent.putExtra("org.openintents.extra.ABSOLUTE_PATH", StorageUtil.getExportDirPath());
-
-        if (intent.resolveActivityInfo(getPackageManager(), 0) != null)
-        {
-            startActivity(intent);
-        } else {
-            intent.setDataAndType(selectedUri, "application/zip");
-            if (intent.resolveActivityInfo(getPackageManager(), 0) != null) {
-                startActivity(intent);
-            } else {
-                Toast.makeText(getApplicationContext(), R.string.error_file_explorer_not_found, Toast.LENGTH_LONG).show();
-            }
-        }
-    }
-
-    //this doesn't work !!!!!!!
 //    private void showInFolder() {
-//        File dir = new File(StorageUtil.getExportDirPath());
-//        Uri selectedUri = FileProvider.getUriForFile(this, me.filmemo.filmemopro.FileProvider.AUTHORITY, dir);
-//        String path = selectedUri.toString();
-////        Uri selectedUri = Uri.fromFile(new File(StorageUtil.getExportDirPath()));
-//        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-//        intent.setDataAndType(selectedUri, "*/*");
-//        intent.putExtra("org.openintents.extra.ABSOLUTE_PATH", dir.getAbsolutePath());
+//        Uri selectedUri = Uri.fromFile(new File(StorageUtil.getExportDirPath()));
+//        Intent intent = new Intent(Intent.ACTION_VIEW);
+//        intent.setDataAndType(selectedUri, "resource/folder");
+//        intent.putExtra("org.openintents.extra.ABSOLUTE_PATH", StorageUtil.getExportDirPath());
 //
 //        if (intent.resolveActivityInfo(getPackageManager(), 0) != null)
 //        {
 //            startActivity(intent);
-//            return;
+//        } else {
+//            intent.setDataAndType(selectedUri, "application/zip");
+//            if (intent.resolveActivityInfo(getPackageManager(), 0) != null) {
+//                startActivity(intent);
+//            } else {
+//                Toast.makeText(getApplicationContext(), R.string.error_file_explorer_not_found, Toast.LENGTH_LONG).show();
+//            }
 //        }
-//        Toast.makeText(getApplicationContext(), R.string.error_file_explorer_not_found, Toast.LENGTH_LONG).show();
 //    }
+
+    private void showInFolder() {
+        try {
+            Uri selectedUri = storageManager.getExportDir().getUri();
+            Intent intent = new Intent(Intent.ACTION_PICK);
+            intent.setDataAndType(selectedUri, "*/*");
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+//        intent.putExtra("org.openintents.extra.ABSOLUTE_PATH", StorageUtil.getExportDirPath());
+
+            if (intent.resolveActivity(getPackageManager()) != null)
+            {
+                startActivity(intent);
+            } else {
+                intent.setDataAndType(selectedUri, "application/zip");
+                if (intent.resolveActivity(getPackageManager()) != null) {
+                    startActivity(intent);
+                } else {
+                    Toast.makeText(getApplicationContext(), R.string.error_file_explorer_not_found, Toast.LENGTH_LONG).show();
+                }
+            }
+        } catch (StorageException ex) {
+            Toast.makeText(getApplicationContext(), R.string.error_storage_dir_undefined, Toast.LENGTH_LONG).show();
+        }
+    }
 
     private void openFile(DocumentFile file) {
 //        Uri selectedUri = FileProvider.getUriForFile(this, me.filmemo.filmemopro.FileProvider.AUTHORITY, file);
         Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setDataAndType(file.getUri(), "application/pdf");
+        intent.setDataAndType(file.getUri(), file.getType());
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        if (intent.resolveActivityInfo(getPackageManager(), 0) != null) {
+        if (intent.resolveActivity(getPackageManager()) != null) {
             startActivity(intent);
         } else {
             Toast.makeText(getApplicationContext(), R.string.error_cannot_open_file, Toast.LENGTH_LONG).show();

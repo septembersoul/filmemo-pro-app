@@ -8,7 +8,6 @@ import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -30,7 +29,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.codemybrainsout.ratingdialog.RatingDialog;
 
-import java.io.File;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
@@ -51,6 +49,7 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
     private static boolean PERMISSIONS_CHECKED = false;
     private static final int PERM_REQ_CODE_WRITE_STORAGE = 1;
     private static final int PERM_REQ_CODE_WAKE_LOCK = 2;
+    private static final int PERM_REQ_CODE_POST_NOTIFICATIONS = 3;
     private static final String STATE_FILM_FILTER = "filmListFilter";
 
     private FilmListRecyclerAdapter recyclerViewAdapter;
@@ -109,14 +108,6 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
 
         filmExporter = new FilmExporter(this, findViewById(R.id.coordinator));
         filmExporter.init();
-
-        File DIR = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS);
-        boolean exists1 = DIR.exists();
-        File dir2 = new File(DIR, "FilmemoPRO");
-        dir2.mkdirs();
-        boolean exists2 = DIR.exists();
-        boolean exists = dir2.exists();
-        int i = 0;
     }
 
     @Override
@@ -149,7 +140,12 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
                 viewDevelopment(tag);
                 return true;
             } else if (itemId == R.id.pdf_export) {
-                filmExporter.exportToPDF(tag.getId());
+                testAndPickStorageDir(new StoragePickedCallback() {
+                    @Override
+                    public void call() {
+                        filmExporter.exportToPDF(tag.getId());
+                    }
+                });
                 return true;
             } else if (itemId == R.id.to_archive) {
                 updateState(tag, FilmState.ARCHIVED);
@@ -175,20 +171,22 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
         // Inflate the menu; this adds items to the action bar if it is present.
         getMenuInflater().inflate(R.menu.menu_film_list, menu);
         SearchView searchView = (SearchView) menu.findItem(R.id.action_search).getActionView();
-        searchView.setImeOptions(EditorInfo.IME_ACTION_DONE);
-        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
-            @Override
-            public boolean onQueryTextSubmit(String query) {
-                // Called when user hits search button on keyboard
-                return false;
-            }
+        if (searchView != null) {
+            searchView.setImeOptions(EditorInfo.IME_ACTION_DONE);
+            searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+                @Override
+                public boolean onQueryTextSubmit(String query) {
+                    // Called when user hits search button on keyboard
+                    return false;
+                }
 
-            @Override
-            public boolean onQueryTextChange(String newText) {
-                recyclerViewAdapter.getFilter().filter(newText);
-                return false;
-            }
-        });
+                @Override
+                public boolean onQueryTextChange(String newText) {
+                    recyclerViewAdapter.getFilter().filter(newText);
+                    return false;
+                }
+            });
+        }
         return true;
     }
 
@@ -375,6 +373,12 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
                         new String[]{Manifest.permission.WAKE_LOCK},
                         PERM_REQ_CODE_WAKE_LOCK);
             }
+//            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+//                    != PackageManager.PERMISSION_GRANTED) {
+//                ActivityCompat.requestPermissions(this,
+//                        new String[]{Manifest.permission.POST_NOTIFICATIONS},
+//                        PERM_REQ_CODE_WAKE_LOCK);
+//            }
             PERMISSIONS_CHECKED = true;
         }
     }

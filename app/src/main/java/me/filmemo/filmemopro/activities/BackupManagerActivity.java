@@ -24,19 +24,20 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.work.Data;
+import androidx.work.OneTimeWorkRequest;
+import androidx.work.WorkInfo;
+import androidx.work.WorkManager;
 
-import java.io.File;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
-import me.filmemo.filmemopro.exception.StorageException;
-import me.filmemo.filmemopro.exception.UndefinedStorageDirException;
 import me.filmemo.filmemopro.model.BackupListViewModel;
 import me.filmemo.filmemopro.service.AbstractBackupService;
+import me.filmemo.filmemopro.service.AbstractBackupWorker;
+import me.filmemo.filmemopro.service.BackupExternalFileImportWorker;
 import me.filmemo.filmemopro.service.BackupRestoreService;
 import me.filmemo.filmemopro.service.BackupService;
-import me.filmemo.filmemopro.util.StorageManager;
-import me.filmemo.filmemopro.util.StorageUtil;
 import me.filmemo.filmemopro.util.StringUtil;
 import me.filmemo.filmemopro.view.BackupListRecyclerAdapter;
 
@@ -51,9 +52,7 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
     private BroadcastReceiver backupReceiver;
     private BroadcastReceiver importReceiver;
     private RecyclerView recyclerView;
-
-    private ActivityResultLauncher<Uri> storagePickerLauncher;
-    private StorageManager storageManager;
+    private ActivityResultLauncher<String[]> importFileLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -83,15 +82,13 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
         IntentFilter filter2 = new IntentFilter(BackupRestoreService.BROADCAST_ACTION);
         LocalBroadcastManager.getInstance(this).registerReceiver(importReceiver, filter2);
 
-        storageManager = new StorageManager(getApplicationContext());
-        storagePickerLauncher = registerForActivityResult(new ActivityResultContracts.OpenDocumentTree(),
+
+        importFileLauncher = registerForActivityResult(new ActivityResultContracts.OpenDocument(),
                 uri -> {
-                    if(uri != null) {
-                        storageManager.saveRootDir(uri);
-                        showConfirmBackupDialog();
+                    if (uri != null) {
+                        processSelectedExternalFile(uri);
                     }
-                }
-        );
+                });
     }
 
     @Override
@@ -116,12 +113,16 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int itemId = item.getItemId();
-        if(itemId == R.id.action_new_backup) {
+        if (itemId == R.id.action_new_backup) {
             confirmNewBackup();
             return true;
         }
-        if(itemId == R.id.action_flush_backups) {
+        if (itemId == R.id.action_flush_backups) {
             confirmFlushBackups();
+            return true;
+        }
+        if (itemId == R.id.action_import_backup) {
+            showExternalFilePicker();
             return true;
         }
         return super.onOptionsItemSelected(item);
@@ -140,22 +141,22 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
         PopupMenu popup = new PopupMenu(this, v);
         popup.setOnMenuItemClickListener(item -> {
             int itemId = item.getItemId();
-            if(itemId == R.id.restore) {
+            if (itemId == R.id.restore) {
                 confirmImport(tag);
                 return true;
             }
-            if(itemId == R.id.send) {
+            if (itemId == R.id.send) {
                 shareFile(tag);
                 return true;
             }
-            if(itemId == R.id.remove) {
+            if (itemId == R.id.remove) {
                 confirmRemoveBackup(tag);
                 return true;
             }
-            if(itemId == R.id.show_folder) {
-                showInFolder();
-                return true;
-            }
+//            if(itemId == R.id.show_folder) {
+//                showInFolder();
+//                return true;
+//            }
             return false;
         });
         MenuInflater inflater = popup.getMenuInflater();
@@ -171,6 +172,49 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
     @Override
     protected View getContentView() {
         return recyclerView;
+    }
+
+    private void showExternalFilePicker() {
+        testAndPickStorageDir(new StoragePickedCallback() {
+            @Override
+            public void call() {
+                String[] mime = {"application/zip"};
+                importFileLauncher.launch(mime);
+            }
+        });
+    }
+
+    /**
+     * Import external file using background process.
+     *
+     * @param uri External file URI
+     */
+    private void processSelectedExternalFile(Uri uri) {
+        final Context applicationContext = getApplicationContext();
+        WorkManager workerManager = WorkManager.getInstance(applicationContext);
+        //DocumentFile.fromTreeUri(applicationContext, uri);
+        OneTimeWorkRequest.Builder builder = new OneTimeWorkRequest.Builder(BackupExternalFileImportWorker.class);
+        Data.Builder dataBuilder = new Data.Builder();
+        dataBuilder.putString(BackupExternalFileImportWorker.DATA_FILE_URI, uri.toString());
+        builder.setInputData(dataBuilder.build());
+        OneTimeWorkRequest request = builder.build();
+
+        workerManager.getWorkInfoByIdLiveData(request.getId())
+                .observe(this, workInfo -> {
+                    if (workInfo.getState() == WorkInfo.State.SUCCEEDED) {
+                        viewModel.reloadFiles();
+                        Toast.makeText(getApplicationContext(), R.string.notif_restore_completed, Toast.LENGTH_SHORT)
+                                .show();
+                    } else if (workInfo.getState() == WorkInfo.State.FAILED) {
+                        Toast.makeText(
+                                getApplicationContext(),
+                                workInfo.getOutputData().getString(AbstractBackupWorker.DATA_ERROR_MESSAGE),
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                });
+
+        workerManager.enqueue(request);
     }
 
     private void confirmImport(DocumentFile file) {
@@ -191,17 +235,12 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
     }
 
     private void confirmNewBackup() {
-        try {
-            storageManager.getBackupDir();
-            showConfirmBackupDialog();
-        } catch (UndefinedStorageDirException ex) {
-            storagePickerLauncher.launch(null);
-        } catch (StorageException ex) {
-            Toast.makeText(this, getResources()
-                            .getString(R.string.mess_data_save_error) + ": " + ex.getMessage(),
-                            Toast.LENGTH_SHORT
-                    ).show();
-        }
+        testAndPickStorageDir(new StoragePickedCallback() {
+            @Override
+            public void call() {
+                showConfirmBackupDialog();
+            }
+        });
     }
 
     private void showConfirmBackupDialog() {
@@ -241,7 +280,7 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
 
     private void flushBackups() {
         try {
-            storageManager.deleteResource(storageManager.getBackupDir());
+            getStorageManager().deleteResource(getStorageManager().getBackupDir());
             viewModel.flushFileList();
 //            toggleFileListView(false);
         } catch (Exception ex) {
@@ -266,7 +305,7 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
     private void shareFile(DocumentFile file) {
         Intent intent = new Intent(Intent.ACTION_SEND);
         if (file.exists()) {
-            intent.setType("application/zip");
+            intent.setType(file.getType());
             intent.putExtra(
                     Intent.EXTRA_STREAM,
                     file.getUri()
@@ -280,23 +319,23 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
         }
     }
 
-    private void showInFolder() {
-        Uri selectedUri = Uri.fromFile(new File(StorageUtil.getBackupDirPath()));
-        Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setDataAndType(selectedUri, "resource/folder");
-        intent.putExtra("org.openintents.extra.ABSOLUTE_PATH", StorageUtil.getBackupDirPath());
-
-        if (intent.resolveActivityInfo(getPackageManager(), 0) != null) {
-            startActivity(intent);
-        } else {
-            intent.setDataAndType(selectedUri, "application/zip");
-            if (intent.resolveActivityInfo(getPackageManager(), 0) != null) {
-                startActivity(intent);
-            } else {
-                Toast.makeText(getApplicationContext(), R.string.error_file_explorer_not_found, Toast.LENGTH_LONG).show();
-            }
-        }
-    }
+//    private void showInFolder() {
+//        Uri selectedUri = Uri.fromFile(new File(StorageUtil.getBackupDirPath()));
+//        Intent intent = new Intent(Intent.ACTION_VIEW);
+//        intent.setDataAndType(selectedUri, "resource/folder");
+//        intent.putExtra("org.openintents.extra.ABSOLUTE_PATH", StorageUtil.getBackupDirPath());
+//
+//        if (intent.resolveActivityInfo(getPackageManager(), 0) != null) {
+//            startActivity(intent);
+//        } else {
+//            intent.setDataAndType(selectedUri, "application/zip");
+//            if (intent.resolveActivityInfo(getPackageManager(), 0) != null) {
+//                startActivity(intent);
+//            } else {
+//                Toast.makeText(getApplicationContext(), R.string.error_file_explorer_not_found, Toast.LENGTH_LONG).show();
+//            }
+//        }
+//    }
 
     private void initReceivers() {
         backupReceiver = new BroadcastReceiver() {

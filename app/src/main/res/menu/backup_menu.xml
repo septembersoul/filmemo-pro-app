@@ -12,11 +12,21 @@
         app:showAsAction="ifRoom" />
 
     <item
+        android:id="@+id/action_import_backup"
+        android:name="@string/action_import_backup"
+        android:checkable="false"
+        android:icon="@drawable/ic_import_24dp"
+        android:orderInCategory="101"
+        android:title="@string/action_import_backup"
+        app:iconTint="@color/white"
+        app:showAsAction="ifRoom" />
+
+    <item
         android:id="@+id/action_flush_backups"
         android:name="@string/action_flush_backups"
         android:checkable="false"
         android:icon="@drawable/ic_trash_can"
-        android:orderInCategory="100"
+        android:orderInCategory="102"
         android:title="@string/action_flush_backups"
         app:iconTint="@color/white"
         app:showAsAction="ifRoom" />

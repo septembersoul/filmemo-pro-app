@@ -13,6 +13,9 @@ import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.activities.MainActivity;
 import me.filmemo.filmemopro.util.StringUtil;
 
+/**
+ * @deprecated
+ */
 public abstract class AbstractService extends JobIntentService {
 
     /**

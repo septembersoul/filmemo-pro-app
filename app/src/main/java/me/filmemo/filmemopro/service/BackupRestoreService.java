@@ -34,6 +34,7 @@ import me.filmemo.filmemopro.util.ZipManager;
 
 /**
  * Background service for data import from backup file.
+ * @deprecated
  */
 public class BackupRestoreService extends AbstractBackupService {
 

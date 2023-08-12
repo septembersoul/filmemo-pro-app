@@ -102,10 +102,13 @@ public class StorageManager {
         if(!StringUtil.isBlank(val)) {
             Uri uri = Uri.parse(val);
             DocumentFile dir = DocumentFile.fromTreeUri(context, uri);
-            if(dir != null && dir.exists() && dir.canWrite()) {
+            if(dir != null) {
+                if(!dir.exists())
+                    throw new UndefinedStorageDirException();
+                if(!dir.canWrite())
+                    throw new NotWritableDirException();
                 return uri;
             }
-            throw new NotWritableDirException();
         }
         throw new UndefinedStorageDirException();
     }
