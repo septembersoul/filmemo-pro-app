@@ -56,9 +56,16 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
             recyclerViewAdapter.setList(files);
             toggleContentView(!files.isEmpty());
         });
-        viewModel.reloadFiles();
+//        viewModel.reloadFiles();
 
         storageManager = new StorageManager(getApplicationContext());
+
+        testAndPickStorageDir(new StoragePickedCallback() {
+            @Override
+            public void call() {
+                viewModel.reloadFiles();
+            }
+        });
     }
 
     @Override

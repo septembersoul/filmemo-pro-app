@@ -1,9 +1,7 @@
 package me.filmemo.filmemopro.activities;
 
-import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Bundle;
@@ -18,10 +16,8 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
-import androidx.core.app.JobIntentService;
 import androidx.documentfile.provider.DocumentFile;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.work.Data;
@@ -33,24 +29,17 @@ import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.model.BackupListViewModel;
-import me.filmemo.filmemopro.service.AbstractBackupService;
-import me.filmemo.filmemopro.service.AbstractBackupWorker;
+import me.filmemo.filmemopro.service.BackupCreateWorker;
 import me.filmemo.filmemopro.service.BackupExternalFileImportWorker;
-import me.filmemo.filmemopro.service.BackupRestoreService;
-import me.filmemo.filmemopro.service.BackupService;
-import me.filmemo.filmemopro.util.StringUtil;
+import me.filmemo.filmemopro.service.BackupRestoreWorker;
+import me.filmemo.filmemopro.service.BaseWorker;
 import me.filmemo.filmemopro.view.BackupListRecyclerAdapter;
 
 public class BackupManagerActivity extends AbstractTogglePlaceholderActivity implements View.OnClickListener {
 
-    private static final int BP_JOB_ID = 6666;
-    private static final int BP_IMPORT_JOB_ID = 6667;
     private BackupListViewModel viewModel;
     private BackupListRecyclerAdapter recyclerViewAdapter;
     private ImageView background;
-
-    private BroadcastReceiver backupReceiver;
-    private BroadcastReceiver importReceiver;
     private RecyclerView recyclerView;
     private ActivityResultLauncher<String[]> importFileLauncher;
 
@@ -59,8 +48,6 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
         super.onCreate(savedInstanceState);
 
         getLayoutInflater().inflate(R.layout.content_backup_manager, getContentFrame());
-
-        initReceivers();
 
         background = findViewById(R.id.background);
 
@@ -74,14 +61,7 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
             recyclerViewAdapter.setList(files);
             toggleContentView(!files.isEmpty());
         });
-        viewModel.reloadFiles();
-
-        IntentFilter filter = new IntentFilter(BackupService.BROADCAST_ACTION);
-        LocalBroadcastManager.getInstance(this).registerReceiver(backupReceiver, filter);
-
-        IntentFilter filter2 = new IntentFilter(BackupRestoreService.BROADCAST_ACTION);
-        LocalBroadcastManager.getInstance(this).registerReceiver(importReceiver, filter2);
-
+        //viewModel.reloadFiles();
 
         importFileLauncher = registerForActivityResult(new ActivityResultContracts.OpenDocument(),
                 uri -> {
@@ -89,6 +69,13 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
                         processSelectedExternalFile(uri);
                     }
                 });
+
+        testAndPickStorageDir(new StoragePickedCallback() {
+            @Override
+            public void call() {
+                viewModel.reloadFiles();
+            }
+        });
     }
 
     @Override
@@ -97,11 +84,11 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
         getNavigationView().setCheckedItem(R.id.nav_backup);
     }
 
-    @Override
-    protected void onDestroy() {
-        LocalBroadcastManager.getInstance(this).unregisterReceiver(backupReceiver);
-        super.onDestroy();
-    }
+//    @Override
+//    protected void onDestroy() {
+//        LocalBroadcastManager.getInstance(this).unregisterReceiver(backupReceiver);
+//        super.onDestroy();
+//    }
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -184,39 +171,6 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
         });
     }
 
-    /**
-     * Import external file using background process.
-     *
-     * @param uri External file URI
-     */
-    private void processSelectedExternalFile(Uri uri) {
-        final Context applicationContext = getApplicationContext();
-        WorkManager workerManager = WorkManager.getInstance(applicationContext);
-        //DocumentFile.fromTreeUri(applicationContext, uri);
-        OneTimeWorkRequest.Builder builder = new OneTimeWorkRequest.Builder(BackupExternalFileImportWorker.class);
-        Data.Builder dataBuilder = new Data.Builder();
-        dataBuilder.putString(BackupExternalFileImportWorker.DATA_FILE_URI, uri.toString());
-        builder.setInputData(dataBuilder.build());
-        OneTimeWorkRequest request = builder.build();
-
-        workerManager.getWorkInfoByIdLiveData(request.getId())
-                .observe(this, workInfo -> {
-                    if (workInfo.getState() == WorkInfo.State.SUCCEEDED) {
-                        viewModel.reloadFiles();
-                        Toast.makeText(getApplicationContext(), R.string.notif_restore_completed, Toast.LENGTH_SHORT)
-                                .show();
-                    } else if (workInfo.getState() == WorkInfo.State.FAILED) {
-                        Toast.makeText(
-                                getApplicationContext(),
-                                workInfo.getOutputData().getString(AbstractBackupWorker.DATA_ERROR_MESSAGE),
-                                Toast.LENGTH_SHORT
-                        ).show();
-                    }
-                });
-
-        workerManager.enqueue(request);
-    }
-
     private void confirmImport(DocumentFile file) {
         Resources resources = getResources();
         new AlertDialog.Builder(this)
@@ -224,9 +178,7 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
                 .setMessage(resources.getString(R.string.dlg_restore_backup_msg))
                 .setIcon(android.R.drawable.ic_dialog_info)
                 .setPositiveButton(android.R.string.ok, (dialog, whichButton) -> {
-                    Intent intent = new Intent();
-                    intent.putExtra(AbstractBackupService.EXTRA_BACKUP_FILE_URI, file.getUri().toString());
-                    JobIntentService.enqueueWork(getApplicationContext(), BackupRestoreService.class, BP_IMPORT_JOB_ID, intent);
+                    restoreBackup(file);
                     Toast.makeText(this, getResources()
                                     .getString(R.string.bp_import_service_start_message), Toast.LENGTH_SHORT)
                             .show();
@@ -250,7 +202,7 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
 //                .setMessage(resources.getString(R.string.dlg_remove_film_msg))
                 .setIcon(android.R.drawable.ic_dialog_info)
                 .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
-                    JobIntentService.enqueueWork(getApplicationContext(), BackupService.class, BP_JOB_ID, new Intent());
+                    createBackup();
                     Toast.makeText(this, getResources()
                                     .getString(R.string.bp_service_start_message), Toast.LENGTH_SHORT)
                             .show();
@@ -337,36 +289,95 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
 //        }
 //    }
 
-    private void initReceivers() {
-        backupReceiver = new BroadcastReceiver() {
-            @Override
-            public void onReceive(Context context, Intent intent) {
-                boolean status = intent.getBooleanExtra(AbstractBackupService.EXTRA_BACKUP_STATUS, false);
-                String message = intent.getStringExtra(AbstractBackupService.EXTRA_BACKUP_STATUS_MESS);
-                if (!status) {
-                    if (StringUtil.isBlank(message))
-                        message = getResources().getString(R.string.notif_backup_failed);
-                    Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show();
-                } else {
-                    viewModel.reloadFiles();
-                }
-            }
-        };
+    /**
+     * Restore data from local backup file.
+     *
+     * @param file File
+     */
+    private void restoreBackup(DocumentFile file) {
+        final Context applicationContext = getApplicationContext();
+        WorkManager workerManager = WorkManager.getInstance(applicationContext);
+        OneTimeWorkRequest.Builder builder = new OneTimeWorkRequest.Builder(BackupRestoreWorker.class);
+        Data.Builder dataBuilder = new Data.Builder();
+        dataBuilder.putString(BaseWorker.DATA_FILE_URI, file.getUri().toString());
+        builder.setInputData(dataBuilder.build());
+        OneTimeWorkRequest request = builder.build();
 
-        importReceiver = new BroadcastReceiver() {
-            @Override
-            public void onReceive(Context context, Intent intent) {
-                boolean status = intent.getBooleanExtra(AbstractBackupService.EXTRA_BACKUP_STATUS, false);
-                String message = intent.getStringExtra(AbstractBackupService.EXTRA_BACKUP_STATUS_MESS);
-                if (!status) {
-                    if (StringUtil.isBlank(message))
-                        message = getResources().getString(R.string.notif_restore_failed);
-                } else {
-                    message = getResources().getString(R.string.notif_restore_completed);
-                }
-                Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show();
-            }
-        };
+        workerManager.getWorkInfoByIdLiveData(request.getId())
+                .observe(this, workInfo -> {
+                    String message = null;
+                    if (workInfo.getState() == WorkInfo.State.SUCCEEDED) {
+                        message = getResources().getString(R.string.notif_restore_completed);
+                    } else if (workInfo.getState() == WorkInfo.State.FAILED) {
+                        message = workInfo.getOutputData().getString(BaseWorker.DATA_ERROR_MESSAGE);
+                    }
+                    if(message != null)
+                        Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show();
+                });
+
+        workerManager.enqueue(request);
+    }
+
+    /**
+     * Create new data backup
+     */
+    private void createBackup() {
+        final Context applicationContext = getApplicationContext();
+        WorkManager workerManager = WorkManager.getInstance(applicationContext);
+        OneTimeWorkRequest.Builder builder = new OneTimeWorkRequest.Builder(BackupCreateWorker.class);
+        OneTimeWorkRequest request = builder.build();
+
+        workerManager.getWorkInfoByIdLiveData(request.getId())
+                .observe(this, workInfo -> {
+                    String message = null;
+                    if (workInfo.getState() == WorkInfo.State.SUCCEEDED) {
+                        viewModel.reloadFiles();
+                        message = getResources().getString(R.string.notif_backup_completed);
+                    } else if (workInfo.getState() == WorkInfo.State.FAILED) {
+                        message = workInfo.getOutputData().getString(BaseWorker.DATA_ERROR_MESSAGE);
+                    }
+                    if(message != null)
+                        Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show();
+                });
+
+        workerManager.enqueue(request);
+    }
+
+    /**
+     * Import external file using background process.
+     *
+     * @param uri External file URI
+     */
+    private void processSelectedExternalFile(Uri uri) {
+        final Context applicationContext = getApplicationContext();
+        WorkManager workerManager = WorkManager.getInstance(applicationContext);
+        //DocumentFile.fromTreeUri(applicationContext, uri);
+        OneTimeWorkRequest.Builder builder = new OneTimeWorkRequest.Builder(BackupExternalFileImportWorker.class);
+        Data.Builder dataBuilder = new Data.Builder();
+        dataBuilder.putString(BaseWorker.DATA_FILE_URI, uri.toString());
+        builder.setInputData(dataBuilder.build());
+        OneTimeWorkRequest request = builder.build();
+
+        workerManager.getWorkInfoByIdLiveData(request.getId())
+                .observe(this, workInfo -> {
+                    if (workInfo.getState() == WorkInfo.State.SUCCEEDED) {
+                        viewModel.reloadFiles();
+                        Toast.makeText(getApplicationContext(), R.string.notif_restore_completed, Toast.LENGTH_SHORT)
+                                .show();
+                    } else if (workInfo.getState() == WorkInfo.State.FAILED) {
+                        viewModel.reloadFiles();
+                        Toast.makeText(
+                                getApplicationContext(),
+                                workInfo.getOutputData().getString(BaseWorker.DATA_ERROR_MESSAGE),
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                });
+
+        workerManager.enqueue(request);
+        Toast.makeText(this, getResources()
+                        .getString(R.string.bp_import_service_start_message), Toast.LENGTH_SHORT)
+                .show();
     }
 
 }

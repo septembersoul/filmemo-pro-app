@@ -35,9 +35,13 @@ public class FilmViewActivity extends SecondaryDrawerActivity {
             model.getLiveFilm().observe(this, filmRoll -> model.onFilmLoaded());
         }
         binding.setModel(model);
+        filmExporter = new FilmExporter(FilmViewActivity.this, findViewById(R.id.coordinator));
+    }
 
-        filmExporter = new FilmExporter(FilmViewActivity.this, findViewById(R.id.coordinator) );
-        filmExporter.init();
+    @Override
+    protected void onDestroy() {
+        filmExporter.destroy();
+        super.onDestroy();
     }
 
     @Override
@@ -49,9 +53,6 @@ public class FilmViewActivity extends SecondaryDrawerActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        // Handle action bar item clicks here. The action bar will
-        // automatically handle clicks on the Home/Up button, so long
-        // as you specify a parent activity in AndroidManifest.xml.
         int id = item.getItemId();
         //noinspection SimplifiableIfStatement
         FilmRoll film = model.getLiveFilm().getValue();

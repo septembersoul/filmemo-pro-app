@@ -47,8 +47,13 @@ public class BackupCreateWorker extends AbstractBackupWorker {
     }
 
     @Override
-    protected String getGenericError() {
+    protected String getErrorMessage() {
         return getApplicationContext().getString(R.string.notif_backup_failed);
+    }
+
+    @Override
+    protected String getSuccessMessage() {
+        return getApplicationContext().getString(R.string.notif_backup_completed);
     }
 
     @Override

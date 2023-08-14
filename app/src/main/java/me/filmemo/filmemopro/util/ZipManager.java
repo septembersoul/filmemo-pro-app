@@ -71,8 +71,14 @@ public class ZipManager {
                     DocumentFile file = dir.createFile("application/octet-stream", ze.getName());
                     if(file != null) {
                         try (OutputStream fout = context.getContentResolver().openOutputStream(file.getUri())) {
-                            for (int c = zin.read(); c != -1; c = zin.read()) {
-                                fout.write(c);
+                            //too slow
+//                            for (int c = zin.read(); c != -1; c = zin.read()) {
+//                                fout.write(c);
+//                            }
+                            byte[] buffer = new byte[16384];
+                            int bytesRead;
+                            while ((bytesRead = zin.read(buffer)) != -1) {
+                                fout.write(buffer, 0, bytesRead);
                             }
                             zin.closeEntry();
                         }

@@ -103,11 +103,15 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
         });
         setModelFilter(filmFilterData);
 
+        filmExporter = new FilmExporter(MainActivity.this, findViewById(R.id.coordinator));
         initRatingDialog();
         checkPermissions();
+    }
 
-        filmExporter = new FilmExporter(this, findViewById(R.id.coordinator));
-        filmExporter.init();
+    @Override
+    protected void onDestroy() {
+        filmExporter.destroy();
+        super.onDestroy();
     }
 
     @Override
@@ -373,12 +377,14 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
                         new String[]{Manifest.permission.WAKE_LOCK},
                         PERM_REQ_CODE_WAKE_LOCK);
             }
-//            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-//                    != PackageManager.PERMISSION_GRANTED) {
-//                ActivityCompat.requestPermissions(this,
-//                        new String[]{Manifest.permission.POST_NOTIFICATIONS},
-//                        PERM_REQ_CODE_WAKE_LOCK);
-//            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+                    ActivityCompat.requestPermissions(this,
+                            new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                            PERM_REQ_CODE_POST_NOTIFICATIONS);
+                }
+            }
             PERMISSIONS_CHECKED = true;
         }
     }

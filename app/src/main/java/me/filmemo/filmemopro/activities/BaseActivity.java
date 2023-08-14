@@ -3,6 +3,7 @@ package me.filmemo.filmemopro.activities;
  * Created by Taras Kortunov on 2019-02-03.
  */
 
+import android.content.DialogInterface;
 import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Bundle;
@@ -70,13 +71,16 @@ public abstract class BaseActivity extends AppCompatActivity {
     protected void testAndPickStorageDir(final StoragePickedCallback callback) {
         try {
             storageManager.getBackupDir();
-            callback.call();
+            if (callback != null)
+                callback.call();
         } catch (UndefinedStorageDirException ex) {
-            currentStoragePickedCallback = callback;
-            launcher.launch(null);
+            showStorageWarnDialog( (dialog, button) -> {
+                currentStoragePickedCallback = callback;
+                launcher.launch(null);
+            } );
         } catch (StorageException ex) {
             Toast.makeText(this, getResources()
-                            .getString(R.string.mess_data_save_error) + ": " + ex.getMessage(),
+                            .getString(R.string.mess_data_save_error) + ": " + ex.getLocalizedMessage(),
                     Toast.LENGTH_SHORT
             ).show();
         }
@@ -111,6 +115,16 @@ public abstract class BaseActivity extends AppCompatActivity {
                 .setCancelable(false)
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
+    }
+
+    protected void showStorageWarnDialog(final DialogInterface.OnClickListener okListener) {
+        Resources resources = getResources();
+        new AlertDialog.Builder(this)
+                .setTitle(resources.getString(R.string.error_storage_dir_undefined))
+                .setMessage("You will be prompted to select a folder to store application data.")
+                .setIcon(android.R.drawable.ic_dialog_info)
+                .setPositiveButton(android.R.string.ok, okListener).show();
+                //.setNegativeButton(android.R.string.no, null).show();
     }
 
     public abstract static class StoragePickedCallback {

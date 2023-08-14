@@ -27,12 +27,12 @@ public class BackupExternalFileImportWorker extends BackupRestoreWorker {
         DocumentFile importedFile = DocumentFile.fromSingleUri(getApplicationContext(), uri);
         if (importedFile != null && importedFile.exists()) {
             DocumentFile backupDir = getStorageManager().getBackupDir();
-            DocumentFile file = backupDir.createFile(importedFile.getType(), importedFile.getName());
-            if (file != null) {
+            DocumentFile copiedFile = backupDir.createFile(importedFile.getType(), importedFile.getName());
+            if (copiedFile != null) {
                 try (InputStream inputStream = getApplicationContext().getContentResolver()
                         .openInputStream(importedFile.getUri());
                      OutputStream outputStream = getApplicationContext().getContentResolver()
-                             .openOutputStream(file.getUri())) {
+                             .openOutputStream(copiedFile.getUri())) {
 
                     if (inputStream != null && outputStream != null) {
                         byte[] buffer = new byte[16384];
@@ -44,7 +44,7 @@ public class BackupExternalFileImportWorker extends BackupRestoreWorker {
                         throw new IOException("Failed to create streams");
                     }
                 }
-                restoreFromFile(file);
+                restoreFromFile(copiedFile);
             } else {
                 throw new Exception("Failed to create destination file");
             }

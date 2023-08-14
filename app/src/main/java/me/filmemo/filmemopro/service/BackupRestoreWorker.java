@@ -17,6 +17,8 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.db.Camera;
@@ -41,14 +43,24 @@ import me.filmemo.filmemopro.util.ZipManager;
 public class BackupRestoreWorker extends AbstractBackupWorker {
 
     private final Gson gson = new Gson();
+    /**
+     * Filename pattern for JSON data file.
+     */
+    private final Pattern jsonNamePattern;
 
     public BackupRestoreWorker(@NonNull Context context, @NonNull WorkerParameters params) {
         super(context, params);
+        jsonNamePattern = Pattern.compile("^fmb_[0-9]{8}_[0-9]{6}.json$", Pattern.CASE_INSENSITIVE);
     }
 
     @Override
-    protected String getGenericError() {
+    protected String getErrorMessage() {
         return getApplicationContext().getString(R.string.notif_restore_failed);
+    }
+
+    @Override
+    protected String getSuccessMessage() {
+        return getApplicationContext().getString(R.string.notif_restore_completed);
     }
 
     @Override
@@ -62,15 +74,33 @@ public class BackupRestoreWorker extends AbstractBackupWorker {
         if(zipFile == null || !zipFile.exists()) {
             throw new FileNotFoundException();
         }
-        String name = zipFile.getName();
+        //String name = zipFile.getName();
         flushTmpDir();
         DocumentFile backupTempDir = getStorageManager().getBackupTempDir();
         ZipManager.unzip(getApplicationContext(), zipFile, backupTempDir);
-        String jsonFileName = name.replace(".zip", ".json");
-        DocumentFile jsonFile = backupTempDir.findFile(jsonFileName);
+        //String jsonFileName = name.replace(".zip", ".json");
+//        DocumentFile jsonFile = backupTempDir.findFile(jsonFileName);
+        DocumentFile jsonFile = findJsonFile(backupTempDir);
         if(jsonFile == null || !jsonFile.exists())
             throw new FileNotFoundException();
         readJsonData(jsonFile);
+    }
+
+    private DocumentFile findJsonFile(DocumentFile backupTempDir) {
+        DocumentFile[] documentFiles = backupTempDir.listFiles();
+        for (DocumentFile f : documentFiles) {
+            if (f.isFile()) {
+                String fn = f.getName();
+                if (fn != null) {
+                    Matcher matcher;
+                    matcher = jsonNamePattern.matcher(fn);
+                    if (matcher.find()) {
+                        return f;
+                    }
+                }
+            }
+        }
+        return null;
     }
 
     private void readJsonData(DocumentFile file) throws IOException {

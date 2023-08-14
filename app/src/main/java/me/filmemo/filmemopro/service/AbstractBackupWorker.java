@@ -9,7 +9,6 @@ import android.content.res.Resources;
 import androidx.annotation.NonNull;
 import androidx.documentfile.provider.DocumentFile;
 import androidx.work.Data;
-import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 
 import java.io.FileNotFoundException;
@@ -23,10 +22,7 @@ import me.filmemo.filmemopro.util.StorageManager;
 /**
  * <a href="https://developer.android.com/guide/background/persistent/getting-started/define-work">Docs</a>
  */
-public abstract class AbstractBackupWorker extends Worker {
-
-    public static final String DATA_FILE_URI = "fileUri";
-    public static final String DATA_ERROR_MESSAGE = "error";
+public abstract class AbstractBackupWorker extends BaseWorker {
 
     private final StorageManager storageManager;
 
@@ -54,6 +50,7 @@ public abstract class AbstractBackupWorker extends Worker {
         Resources resources = getApplicationContext().getResources();
         try {
             handleWork();
+            postStatus(getSuccessMessage(), "", 600);
             return Result.success();
         } catch (FileNotFoundException ex) {
             message = resources.getString(R.string.error_file_not_found);
@@ -62,14 +59,19 @@ public abstract class AbstractBackupWorker extends Worker {
         } catch (StorageException ex) {
             message = resources.getString(R.string.error_storage_dir_undefined);
         } catch (Exception ex) {
-            message = getGenericError();
+            message = getErrorMessage();
         }
         Data.Builder dataBuilder = new Data.Builder();
         dataBuilder.putString(DATA_ERROR_MESSAGE, message);
+        String title = getErrorMessage();
+        if(message.equals(title)) message = "";
+        postStatus(title, message, 600);
         return Result.failure(dataBuilder.build());
     }
 
-    protected abstract String getGenericError();
+    protected abstract String getErrorMessage();
+
+    protected abstract String getSuccessMessage();
 
     protected abstract void handleWork() throws Exception;
 
