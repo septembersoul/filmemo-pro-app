@@ -239,11 +239,12 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
         Intent intent = new Intent(Intent.ACTION_VIEW);
         intent.setDataAndType(file.getUri(), file.getType());
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        if (intent.resolveActivity(getPackageManager()) != null) {
-            startActivity(intent);
-        } else {
-            Toast.makeText(getApplicationContext(), R.string.error_cannot_open_file, Toast.LENGTH_LONG).show();
-        }
+        startActivity(intent);
+//        if (intent.resolveActivity(getPackageManager()) != null) {
+//            startActivity(intent);
+//        } else {
+//            Toast.makeText(getApplicationContext(), R.string.error_cannot_open_file, Toast.LENGTH_LONG).show();
+//        }
     }
 
 }

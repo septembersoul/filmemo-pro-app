@@ -117,7 +117,7 @@ public class FilmEditForm extends FragmentWithDatePicker {
     }
 
     @Override
-    public void onAttach(Context context) {
+    public void onAttach(@NonNull Context context) {
         super.onAttach(context);
         if (context instanceof OnFormSubmitListener) {
             mListener = (OnFormSubmitListener) context;

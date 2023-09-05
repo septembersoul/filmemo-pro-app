@@ -119,6 +119,7 @@ public abstract class BaseActivity extends AppCompatActivity {
 
     protected void showStorageWarnDialog(final DialogInterface.OnClickListener okListener) {
         Resources resources = getResources();
+        //todo Set up correct message strings
         new AlertDialog.Builder(this)
                 .setTitle(resources.getString(R.string.error_storage_dir_undefined))
                 .setMessage("You will be prompted to select a folder to store application data.")
