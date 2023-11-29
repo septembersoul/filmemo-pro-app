@@ -17,8 +17,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.activities.fragments.LensEditDialogFragment;
+import me.filmemo.filmemopro.activities.fragments.LensViewDialogFragment;
 import me.filmemo.filmemopro.db.Lens;
 import me.filmemo.filmemopro.model.LensListViewModel;
+import me.filmemo.filmemopro.util.StringUtil;
 import me.filmemo.filmemopro.view.LensListRecyclerAdapter;
 
 public class LensListActivity extends AbstractTogglePlaceholderActivity implements View.OnClickListener {
@@ -39,10 +42,11 @@ public class LensListActivity extends AbstractTogglePlaceholderActivity implemen
         background = findViewById(R.id.background);
 
         getFab().setOnClickListener(view -> {
-            Intent intent = new Intent(LensListActivity.this, EditLensActivity.class);
-            if (intent.resolveActivity(getPackageManager()) != null) {
-                startActivityForResult(intent, StdExtras.CREATE_ENTITY_REQ_CODE);
-            }
+//            Intent intent = new Intent(LensListActivity.this, EditLensActivity.class);
+//            if (intent.resolveActivity(getPackageManager()) != null) {
+//                startActivityForResult(intent, StdExtras.CREATE_ENTITY_REQ_CODE);
+//            }
+            showEditLensDialog("");
         });
         getFab().show();
 
@@ -74,7 +78,7 @@ public class LensListActivity extends AbstractTogglePlaceholderActivity implemen
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if(resultCode == RESULT_OK) {
+        if (resultCode == RESULT_OK) {
             Toast.makeText(
                     getApplicationContext(),
                     R.string.mess_data_saved,
@@ -90,7 +94,7 @@ public class LensListActivity extends AbstractTogglePlaceholderActivity implemen
     @Override
     public void onClick(View v) {
         Lens lens = (Lens) v.getTag();
-        openLens(lens);
+        showViewLensDialog(lens.getId());
     }
 
     @Override
@@ -103,39 +107,38 @@ public class LensListActivity extends AbstractTogglePlaceholderActivity implemen
         return recyclerView;
     }
 
-    private void editLens(Lens lens) {
-        Intent intent = new Intent(LensListActivity.this, EditLensActivity.class);
-        intent.putExtra(StdExtras.EXTRA_ID, lens.getId());
-        if (intent.resolveActivity(getPackageManager()) != null) {
-            startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);
-        }
-    }
+//    private void editLens(Lens lens) {
+//        Intent intent = new Intent(LensListActivity.this, EditLensActivity.class);
+//        intent.putExtra(StdExtras.EXTRA_ID, lens.getId());
+//        if (intent.resolveActivity(getPackageManager()) != null) {
+//            startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);
+//        }
+//    }
 
-    private void openLens(Lens lens) {
-        Intent intent = new Intent(LensListActivity.this, LensViewActivity.class);
-        intent.putExtra(StdExtras.EXTRA_ID, lens.getId());
-        if (intent.resolveActivity(getPackageManager()) != null) {
-            startActivity(intent);
-        }
-    }
+//    private void openLens(Lens lens) {
+//        Intent intent = new Intent(LensListActivity.this, LensViewActivity.class);
+//        intent.putExtra(StdExtras.EXTRA_ID, lens.getId());
+//        if (intent.resolveActivity(getPackageManager()) != null) {
+//            startActivity(intent);
+//        }
+//    }
 
     public void showPopup(View v) {
         Lens tag = (Lens) v.getTag();
         PopupMenu popup = new PopupMenu(this, v);
         popup.setOnMenuItemClickListener(item -> {
-            switch (item.getItemId()) {
-                case R.id.view:
-                    openLens(tag);
-                    return true;
-                case R.id.edit:
-                    editLens(tag);
-                    return true;
-                case R.id.remove:
-                    confirmAndRemove(tag);
-                    return true;
-                default:
-                    return false;
+            int itemId = item.getItemId();
+            if (itemId == R.id.view) {
+                showViewLensDialog(tag.getId());
+                return true;
+            } else if (itemId == R.id.edit) {
+                showEditLensDialog(tag.getId());
+                return true;
+            } else if (itemId == R.id.remove) {
+                confirmAndRemove(tag);
+                return true;
             }
+            return false;
         });
         MenuInflater inflater = popup.getMenuInflater();
         inflater.inflate(R.menu.menu_edit_list_item, popup.getMenu());
@@ -152,6 +155,26 @@ public class LensListActivity extends AbstractTogglePlaceholderActivity implemen
                     viewModel.delete(lens);
                 })
                 .setNegativeButton(android.R.string.no, null).show();
+    }
+
+    private void showEditLensDialog(String id) {
+        LensEditDialogFragment fr = new LensEditDialogFragment();
+        if (!StringUtil.isBlank(id)) {
+            Bundle bundle = new Bundle();
+            bundle.putString(LensEditDialogFragment.ARG_LENS_ID, id);
+            fr.setArguments(bundle);
+        }
+        fr.show(getSupportFragmentManager(), fr.getTag());
+    }
+
+    private void showViewLensDialog(String id) {
+        LensViewDialogFragment fr = new LensViewDialogFragment();
+        if (!StringUtil.isBlank(id)) {
+            Bundle bundle = new Bundle();
+            bundle.putString(LensViewDialogFragment.ARG_LENS_ID, id);
+            fr.setArguments(bundle);
+        }
+        fr.show(getSupportFragmentManager(), fr.getTag());
     }
 
 }

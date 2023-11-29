@@ -17,8 +17,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.activities.fragments.FilterEditDialogFragment;
 import me.filmemo.filmemopro.db.Filter;
 import me.filmemo.filmemopro.model.FilterListViewModel;
+import me.filmemo.filmemopro.util.StringUtil;
 import me.filmemo.filmemopro.view.FilterListRecyclerAdapter;
 
 public class FilterListActivity extends AbstractTogglePlaceholderActivity implements View.OnClickListener {
@@ -38,12 +40,7 @@ public class FilterListActivity extends AbstractTogglePlaceholderActivity implem
 
         background = findViewById(R.id.background);
 
-        getFab().setOnClickListener(view -> {
-            Intent intent = new Intent(FilterListActivity.this, EditFilterActivity.class);
-            if (intent.resolveActivity(getPackageManager()) != null) {
-                startActivityForResult(intent, StdExtras.CREATE_ENTITY_REQ_CODE);
-            }
-        });
+        getFab().setOnClickListener(view -> showEditFilterDialog(""));
         getFab().show();
 
         recyclerView = findViewById(R.id.filterList);
@@ -104,11 +101,7 @@ public class FilterListActivity extends AbstractTogglePlaceholderActivity implem
     }
 
     private void editFilter(Filter filter) {
-        Intent intent = new Intent(FilterListActivity.this, EditFilterActivity.class);
-        intent.putExtra(StdExtras.EXTRA_ID, filter.getId());
-        if (intent.resolveActivity(getPackageManager()) != null) {
-            startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);
-        }
+        showEditFilterDialog(filter.getId());
     }
 
     private void openFilter(Filter filter) {
@@ -123,19 +116,18 @@ public class FilterListActivity extends AbstractTogglePlaceholderActivity implem
         Filter tag = (Filter) v.getTag();
         PopupMenu popup = new PopupMenu(this, v);
         popup.setOnMenuItemClickListener(item -> {
-            switch (item.getItemId()) {
-                case R.id.view:
-                    openFilter(tag);
-                    return true;
-                case R.id.edit:
-                    editFilter(tag);
-                    return true;
-                case R.id.remove:
-                    confirmAndRemove(tag);
-                    return true;
-                default:
-                    return false;
+            int itemId = item.getItemId();
+            if (itemId == R.id.view) {
+                openFilter(tag);
+                return true;
+            } else if (itemId == R.id.edit) {
+                editFilter(tag);
+                return true;
+            } else if (itemId == R.id.remove) {
+                confirmAndRemove(tag);
+                return true;
             }
+            return false;
         });
         MenuInflater inflater = popup.getMenuInflater();
         inflater.inflate(R.menu.menu_edit_list_item, popup.getMenu());
@@ -152,6 +144,16 @@ public class FilterListActivity extends AbstractTogglePlaceholderActivity implem
                     viewModel.delete(filter);
                 })
                 .setNegativeButton(android.R.string.no, null).show();
+    }
+
+    private void showEditFilterDialog(String filterId) {
+        FilterEditDialogFragment fr = new FilterEditDialogFragment();
+        if (!StringUtil.isBlank(filterId)) {
+            Bundle bundle = new Bundle();
+            bundle.putString(FilterEditDialogFragment.ARG_FILTER_ID, filterId);
+            fr.setArguments(bundle);
+        }
+        fr.show(getSupportFragmentManager(), fr.getTag());
     }
 
 }

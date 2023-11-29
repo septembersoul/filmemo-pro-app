@@ -22,6 +22,10 @@ import me.filmemo.filmemopro.db.Lens;
 import me.filmemo.filmemopro.model.LensEditViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
 
+/**
+ * @deprecated
+ */
+@Deprecated
 public class EditLensActivity extends SecondaryDrawerActivity {
 
 //    public static String EXTRA_LENS_LIST = "me.filmemo.filmemopro.activities.EditLensActivity.LENS_LIST";

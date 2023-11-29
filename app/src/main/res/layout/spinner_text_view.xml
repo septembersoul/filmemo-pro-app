@@ -7,4 +7,5 @@
     android:layout_height="wrap_content"
     android:ellipsize="end"
     android:singleLine="true"
+    android:textSize="@dimen/txt_large"
     tools:text="ggggg g gggggggg gggggggg gggggggggggggggggggggggggggggggggggg ggggggg" />

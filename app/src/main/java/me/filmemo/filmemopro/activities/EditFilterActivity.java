@@ -11,6 +11,9 @@ import me.filmemo.filmemopro.db.Filter;
 import me.filmemo.filmemopro.model.FilterViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
 
+/**
+ * @deprecated
+ */
 public class EditFilterActivity extends SecondaryDrawerActivity implements NameDescFormFragment.OnFormSubmitListener {
 
     private FilterViewModel model;

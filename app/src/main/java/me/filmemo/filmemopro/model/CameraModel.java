@@ -48,6 +48,7 @@ public class CameraModel extends AndroidViewModel {
         if(cam != null) {
             if (StringUtil.isBlank(cam.getId())) {
                 cam.setId(PrimaryKeyGenerator.nextKey());
+                //todo Check deprecated method
                 new CameraCUDTask(database, AbstractCUDAsyncTask.Action.CREATE).execute(cam);
             } else {
                 new CameraCUDTask(database, AbstractCUDAsyncTask.Action.UPDATE).execute(cam);

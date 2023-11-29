@@ -16,6 +16,7 @@ import me.filmemo.filmemopro.util.StringUtil;
  * Accepts camera ID as string extra.
  *
  * @see StdExtras
+ * @deprecated
  */
 public class EditCameraActivity extends SecondaryDrawerActivity implements NameDescFormFragment.OnFormSubmitListener {
 

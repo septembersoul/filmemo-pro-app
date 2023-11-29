@@ -17,8 +17,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.activities.fragments.CameraEditDialogFragment;
 import me.filmemo.filmemopro.db.Camera;
 import me.filmemo.filmemopro.model.CameraListViewModel;
+import me.filmemo.filmemopro.util.StringUtil;
 import me.filmemo.filmemopro.view.CameraListRecyclerAdapter;
 
 public class CameraListActivity extends AbstractTogglePlaceholderActivity implements View.OnClickListener {
@@ -36,12 +38,7 @@ public class CameraListActivity extends AbstractTogglePlaceholderActivity implem
 
         background = findViewById(R.id.background);
 
-        getFab().setOnClickListener(view -> {
-            Intent intent = new Intent(CameraListActivity.this, EditCameraActivity.class);
-            if (intent.resolveActivity(getPackageManager()) != null) {
-                startActivityForResult(intent, StdExtras.CREATE_ENTITY_REQ_CODE);
-            }
-        });
+        getFab().setOnClickListener(view -> showEditCameraDialog(""));
         getFab().show();
 
         recyclerView = findViewById(R.id.cameraList);
@@ -110,11 +107,12 @@ public class CameraListActivity extends AbstractTogglePlaceholderActivity implem
     }
 
     private void editCamera(Camera camera) {
-        Intent intent = new Intent(CameraListActivity.this, EditCameraActivity.class);
-        intent.putExtra(StdExtras.EXTRA_ID, camera.getId());
-        if (intent.resolveActivity(getPackageManager()) != null) {
-            startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);
-        }
+//        Intent intent = new Intent(CameraListActivity.this, EditCameraActivity.class);
+//        intent.putExtra(StdExtras.EXTRA_ID, camera.getId());
+//        if (intent.resolveActivity(getPackageManager()) != null) {
+//            startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);
+//        }
+        showEditCameraDialog(camera.getId());
     }
 
     private void confirmAndRemove(Camera camera) {
@@ -133,23 +131,32 @@ public class CameraListActivity extends AbstractTogglePlaceholderActivity implem
         Camera tag = (Camera) v.getTag();
         PopupMenu popup = new PopupMenu(this, v);
         popup.setOnMenuItemClickListener(item -> {
-            switch (item.getItemId()) {
-                case R.id.view:
-                    openCamera(tag);
-                    return true;
-                case R.id.edit:
-                    editCamera(tag);
-                    return true;
-                case R.id.remove:
-                    confirmAndRemove(tag);
-                    return true;
-                default:
-                    return false;
+            int itemId = item.getItemId();
+            if (itemId == R.id.view) {
+                openCamera(tag);
+                return true;
+            } else if (itemId == R.id.edit) {
+                editCamera(tag);
+                return true;
+            } else if (itemId == R.id.remove) {
+                confirmAndRemove(tag);
+                return true;
             }
+            return false;
         });
         MenuInflater inflater = popup.getMenuInflater();
         inflater.inflate(R.menu.menu_edit_list_item, popup.getMenu());
         popup.show();
+    }
+
+    private void showEditCameraDialog(String cameraId) {
+        CameraEditDialogFragment fr = new CameraEditDialogFragment();
+        if (!StringUtil.isBlank(cameraId)) {
+            Bundle bundle = new Bundle();
+            bundle.putString(CameraEditDialogFragment.ARG_CAMERA_ID, cameraId);
+            fr.setArguments(bundle);
+        }
+        fr.show(getSupportFragmentManager(), fr.getTag());
     }
 
 }

@@ -15,6 +15,7 @@ public class StorageUtil {
      * @deprecated
      * @return
      */
+    @Deprecated
     public static String getExportDirPath() {
         return Environment.getExternalStorageDirectory().toString() + "/" + APP_EXPORT_DIR;
     }
@@ -23,6 +24,7 @@ public class StorageUtil {
      * @deprecated
      * @return
      */
+    @Deprecated
     public static String getBackupDirPath() {
         return Environment.getExternalStorageDirectory().toString() + "/" + APP_BACKUP_DIR;
     }
