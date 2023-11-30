@@ -30,7 +30,7 @@ import me.filmemo.filmemopro.db.Lens;
 import me.filmemo.filmemopro.model.LensEditViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
 
-public class LensEditDialogFragment extends BottomSheetDialogFragment {
+public class LensEditSheetFragment extends BottomSheetDialogFragment {
 
     public static final String ARG_LENS_ID = "id";
 
@@ -48,10 +48,16 @@ public class LensEditDialogFragment extends BottomSheetDialogFragment {
     private LensEditViewModel model;
 //    private List<Lens> existentLenses;
 
+    private ResultListener<Boolean> resultListener;
+
+    public void setResultListener(ResultListener<Boolean> resultListener) {
+        this.resultListener = resultListener;
+    }
+
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
     {
-        super.onCreate(savedInstanceState);
+        //super.onCreateView(inflater, container, savedInstanceState);
 
         View view = inflater.inflate(R.layout.content_edit_lens, container, false);
 
@@ -150,6 +156,8 @@ public class LensEditDialogFragment extends BottomSheetDialogFragment {
     private void onSave() {
         if (validateFields() && model.getLens().getValue() != null) {
             saveData();
+            if (resultListener != null)
+                resultListener.onResult(true);
             dismiss();
         }
     }

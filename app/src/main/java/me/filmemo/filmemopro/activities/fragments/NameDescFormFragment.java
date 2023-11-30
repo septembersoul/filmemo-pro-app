@@ -20,6 +20,7 @@ import me.filmemo.filmemopro.R;
  * {@link OnFormSubmitListener} interface
  * to handle interaction events.
  */
+@Deprecated
 public class NameDescFormFragment extends Fragment {
 
     private OnFormSubmitListener mListener;

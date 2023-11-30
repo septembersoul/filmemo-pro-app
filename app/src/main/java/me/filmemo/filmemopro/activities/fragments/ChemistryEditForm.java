@@ -28,6 +28,7 @@ import me.filmemo.filmemopro.util.StringUtil;
  * {@link ChemistryEditForm.OnFormSubmitListener} interface
  * to handle interaction events.
  */
+@Deprecated
 public class ChemistryEditForm extends Fragment {
 
 

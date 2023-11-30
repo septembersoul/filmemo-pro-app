@@ -21,6 +21,7 @@ import me.filmemo.filmemopro.util.StringUtil;
  *
  * @see StdExtras
  */
+@Deprecated
 public class CameraViewActivity extends SecondaryDrawerActivity {
 
     private String cameraId;

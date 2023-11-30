@@ -1,6 +1,5 @@
 package me.filmemo.filmemopro.activities;
 
-import android.content.Intent;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.view.MenuInflater;
@@ -17,7 +16,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
-import me.filmemo.filmemopro.activities.fragments.FilterEditDialogFragment;
+import me.filmemo.filmemopro.activities.fragments.FilterEditSheetFragment;
+import me.filmemo.filmemopro.activities.fragments.FilterViewSheetFragment;
 import me.filmemo.filmemopro.db.Filter;
 import me.filmemo.filmemopro.model.FilterListViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
@@ -61,23 +61,23 @@ public class FilterListActivity extends AbstractTogglePlaceholderActivity implem
         getNavigationView().setCheckedItem(R.id.nav_filters);
     }
 
-    /**
-     * Dispatch incoming result to the correct fragment.
-     *
-     * @param requestCode
-     * @param resultCode
-     * @param data
-     */
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if(resultCode == RESULT_OK) {
-            Toast.makeText(
-                    getApplicationContext(),
-                    R.string.mess_data_saved,
-                    Toast.LENGTH_LONG).show();
-        }
-    }
+//    /**
+//     * Dispatch incoming result to the correct fragment.
+//     *
+//     * @param requestCode
+//     * @param resultCode
+//     * @param data
+//     */
+//    @Override
+//    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+//        super.onActivityResult(requestCode, resultCode, data);
+//        if(resultCode == RESULT_OK) {
+//            Toast.makeText(
+//                    getApplicationContext(),
+//                    R.string.mess_data_saved,
+//                    Toast.LENGTH_LONG).show();
+//        }
+//    }
 
     /**
      * Called when a view has been clicked.
@@ -87,7 +87,7 @@ public class FilterListActivity extends AbstractTogglePlaceholderActivity implem
     @Override
     public void onClick(View v) {
         Filter filter = (Filter) v.getTag();
-        openFilter(filter);
+        showViewFilterDialog(filter.getId());
     }
 
     @Override
@@ -100,28 +100,16 @@ public class FilterListActivity extends AbstractTogglePlaceholderActivity implem
         return recyclerView;
     }
 
-    private void editFilter(Filter filter) {
-        showEditFilterDialog(filter.getId());
-    }
-
-    private void openFilter(Filter filter) {
-        Intent intent = new Intent(this, FilterViewActivity.class);
-        intent.putExtra(StdExtras.EXTRA_ID, filter.getId());
-        if (intent.resolveActivity(getPackageManager()) != null) {
-            startActivity(intent);
-        }
-    }
-
     public void showPopup(View v) {
         Filter tag = (Filter) v.getTag();
         PopupMenu popup = new PopupMenu(this, v);
         popup.setOnMenuItemClickListener(item -> {
             int itemId = item.getItemId();
             if (itemId == R.id.view) {
-                openFilter(tag);
+                showViewFilterDialog(tag.getId());
                 return true;
             } else if (itemId == R.id.edit) {
-                editFilter(tag);
+                showEditFilterDialog(tag.getId());
                 return true;
             } else if (itemId == R.id.remove) {
                 confirmAndRemove(tag);
@@ -146,11 +134,28 @@ public class FilterListActivity extends AbstractTogglePlaceholderActivity implem
                 .setNegativeButton(android.R.string.no, null).show();
     }
 
+    private void showViewFilterDialog(String id) {
+        FilterViewSheetFragment fr = new FilterViewSheetFragment();
+        if (!StringUtil.isBlank(id)) {
+            Bundle bundle = new Bundle();
+            bundle.putString(FilterViewSheetFragment.ARG_ID, id);
+            fr.setArguments(bundle);
+        }
+        fr.show(getSupportFragmentManager(), fr.getTag());
+    }
+
     private void showEditFilterDialog(String filterId) {
-        FilterEditDialogFragment fr = new FilterEditDialogFragment();
+        FilterEditSheetFragment fr = new FilterEditSheetFragment();
+        fr.setResultListener( result -> {
+            if (result)
+                Toast.makeText(
+                        getApplicationContext(),
+                        R.string.mess_data_saved,
+                        Toast.LENGTH_SHORT).show();
+        });
         if (!StringUtil.isBlank(filterId)) {
             Bundle bundle = new Bundle();
-            bundle.putString(FilterEditDialogFragment.ARG_FILTER_ID, filterId);
+            bundle.putString(FilterEditSheetFragment.ARG_FILTER_ID, filterId);
             fr.setArguments(bundle);
         }
         fr.show(getSupportFragmentManager(), fr.getTag());

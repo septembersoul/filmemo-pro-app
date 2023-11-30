@@ -7,6 +7,7 @@ import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.activities.fragments.ChemistryEditForm;
 import me.filmemo.filmemopro.db.Chemistry;
 
+@Deprecated
 public class EditChemistryActivity extends SecondaryDrawerActivity implements ChemistryEditForm.OnFormSubmitListener {
 
 

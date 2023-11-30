@@ -20,7 +20,7 @@ import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.db.Filter;
 import me.filmemo.filmemopro.model.FilterViewModel;
 
-public class FilterEditDialogFragment extends BottomSheetDialogFragment {
+public class FilterEditSheetFragment extends BottomSheetDialogFragment {
 
     public static final String ARG_FILTER_ID = "id";
 
@@ -28,6 +28,12 @@ public class FilterEditDialogFragment extends BottomSheetDialogFragment {
 
     private EditText titleField;
     private EditText descriptionField;
+
+    private ResultListener<Boolean> resultListener;
+
+    public void setResultListener(ResultListener<Boolean> resultListener) {
+        this.resultListener = resultListener;
+    }
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
@@ -63,6 +69,8 @@ public class FilterEditDialogFragment extends BottomSheetDialogFragment {
             c.setDescription(descriptionField.getText().toString());
             model.saveFilter();
         }
+        if (resultListener != null)
+            resultListener.onResult(true);
         dismiss();
     }
 

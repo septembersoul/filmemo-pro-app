@@ -19,7 +19,7 @@ import me.filmemo.filmemopro.databinding.ContentLensViewBinding;
 import me.filmemo.filmemopro.model.LensViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
 
-public class LensViewDialogFragment extends BottomSheetDialogFragment {
+public class LensViewSheetFragment extends BottomSheetDialogFragment {
 
     public static final String ARG_LENS_ID = "id";
 

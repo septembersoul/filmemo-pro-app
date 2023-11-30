@@ -19,7 +19,7 @@ import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.db.Camera;
 import me.filmemo.filmemopro.model.CameraModel;
 
-public class CameraEditDialogFragment extends BottomSheetDialogFragment {
+public class CameraEditSheetFragment extends BottomSheetDialogFragment {
 
     public static final String ARG_CAMERA_ID = "id";
 
@@ -27,6 +27,12 @@ public class CameraEditDialogFragment extends BottomSheetDialogFragment {
 
     private EditText titleField;
     private EditText descriptionField;
+
+    private ResultListener<Boolean> resultListener;
+
+    public void setResultListener(ResultListener<Boolean> resultListener) {
+        this.resultListener = resultListener;
+    }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
@@ -62,6 +68,8 @@ public class CameraEditDialogFragment extends BottomSheetDialogFragment {
             c.setDescription(descriptionField.getText().toString());
             model.saveCamera();
         }
+        if (resultListener != null)
+            resultListener.onResult(true);
         dismiss();
     }
 

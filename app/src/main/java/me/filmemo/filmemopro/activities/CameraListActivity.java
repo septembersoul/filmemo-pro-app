@@ -1,6 +1,5 @@
 package me.filmemo.filmemopro.activities;
 
-import android.content.Intent;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.view.MenuInflater;
@@ -9,6 +8,7 @@ import android.widget.ImageView;
 import android.widget.PopupMenu;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -17,12 +17,16 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
-import me.filmemo.filmemopro.activities.fragments.CameraEditDialogFragment;
+import me.filmemo.filmemopro.activities.fragments.CameraEditSheetFragment;
+import me.filmemo.filmemopro.activities.fragments.CameraViewSheetFragment;
+import me.filmemo.filmemopro.activities.fragments.FilterViewSheetFragment;
 import me.filmemo.filmemopro.db.Camera;
 import me.filmemo.filmemopro.model.CameraListViewModel;
-import me.filmemo.filmemopro.util.StringUtil;
 import me.filmemo.filmemopro.view.CameraListRecyclerAdapter;
 
+/**
+ * Shows full camera list
+ */
 public class CameraListActivity extends AbstractTogglePlaceholderActivity implements View.OnClickListener {
 
     private CameraListRecyclerAdapter recyclerViewAdapter;
@@ -59,23 +63,24 @@ public class CameraListActivity extends AbstractTogglePlaceholderActivity implem
         getNavigationView().setCheckedItem(R.id.nav_cameras);
     }
 
-    /**
-     * Dispatch incoming result to the correct fragment.
-     *
-     * @param requestCode
-     * @param resultCode
-     * @param data
-     */
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if(resultCode == RESULT_OK) {
-            Toast.makeText(
-                    getApplicationContext(),
-                    R.string.mess_data_saved,
-                    Toast.LENGTH_LONG).show();
-        }
-    }
+//    /**
+//     * Dispatch incoming result to the correct fragment.
+//     *
+//     * @param requestCode
+//     * @param resultCode
+//     * @param data
+//     */
+//    @Deprecated
+//    @Override
+//    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+//        super.onActivityResult(requestCode, resultCode, data);
+//        if (resultCode == RESULT_OK) {
+//            Toast.makeText(
+//                    getApplicationContext(),
+//                    R.string.mess_data_saved,
+//                    Toast.LENGTH_LONG).show();
+//        }
+//    }
 
     /**
      * Called when a view has been clicked.
@@ -85,7 +90,7 @@ public class CameraListActivity extends AbstractTogglePlaceholderActivity implem
     @Override
     public void onClick(View v) {
         Camera camera = (Camera) v.getTag();
-        openCamera(camera);
+        showViewCameraDialog(camera.getId());
     }
 
     @Override
@@ -96,23 +101,6 @@ public class CameraListActivity extends AbstractTogglePlaceholderActivity implem
     @Override
     protected View getContentView() {
         return recyclerView;
-    }
-
-    private void openCamera(Camera camera) {
-        Intent intent = new Intent(CameraListActivity.this, CameraViewActivity.class);
-        intent.putExtra(StdExtras.EXTRA_ID, camera.getId());
-        if (intent.resolveActivity(getPackageManager()) != null) {
-            startActivity(intent);
-        }
-    }
-
-    private void editCamera(Camera camera) {
-//        Intent intent = new Intent(CameraListActivity.this, EditCameraActivity.class);
-//        intent.putExtra(StdExtras.EXTRA_ID, camera.getId());
-//        if (intent.resolveActivity(getPackageManager()) != null) {
-//            startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);
-//        }
-        showEditCameraDialog(camera.getId());
     }
 
     private void confirmAndRemove(Camera camera) {
@@ -133,10 +121,10 @@ public class CameraListActivity extends AbstractTogglePlaceholderActivity implem
         popup.setOnMenuItemClickListener(item -> {
             int itemId = item.getItemId();
             if (itemId == R.id.view) {
-                openCamera(tag);
+                showViewCameraDialog(tag.getId());
                 return true;
             } else if (itemId == R.id.edit) {
-                editCamera(tag);
+                showEditCameraDialog(tag.getId());
                 return true;
             } else if (itemId == R.id.remove) {
                 confirmAndRemove(tag);
@@ -149,13 +137,26 @@ public class CameraListActivity extends AbstractTogglePlaceholderActivity implem
         popup.show();
     }
 
-    private void showEditCameraDialog(String cameraId) {
-        CameraEditDialogFragment fr = new CameraEditDialogFragment();
-        if (!StringUtil.isBlank(cameraId)) {
-            Bundle bundle = new Bundle();
-            bundle.putString(CameraEditDialogFragment.ARG_CAMERA_ID, cameraId);
-            fr.setArguments(bundle);
-        }
+    private void showViewCameraDialog(@NonNull String id) {
+        var fr = new CameraViewSheetFragment();
+        Bundle bundle = new Bundle();
+        bundle.putString(FilterViewSheetFragment.ARG_ID, id);
+        fr.setArguments(bundle);
+        fr.show(getSupportFragmentManager(), fr.getTag());
+    }
+
+    private void showEditCameraDialog(@NonNull String cameraId) {
+        CameraEditSheetFragment fr = new CameraEditSheetFragment();
+        fr.setResultListener( result -> {
+            if (result)
+                Toast.makeText(
+                        getApplicationContext(),
+                        R.string.mess_data_saved,
+                        Toast.LENGTH_SHORT).show();
+        });
+        Bundle bundle = new Bundle();
+        bundle.putString(CameraEditSheetFragment.ARG_CAMERA_ID, cameraId);
+        fr.setArguments(bundle);
         fr.show(getSupportFragmentManager(), fr.getTag());
     }
 

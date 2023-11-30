@@ -14,6 +14,7 @@ import me.filmemo.filmemopro.db.Filter;
 import me.filmemo.filmemopro.model.FilterViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
 
+@Deprecated
 public class FilterViewActivity extends SecondaryDrawerActivity {
 
     private String filterId;

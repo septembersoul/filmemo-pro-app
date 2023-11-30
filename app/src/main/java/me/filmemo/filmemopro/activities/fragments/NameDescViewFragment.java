@@ -14,6 +14,7 @@ import me.filmemo.filmemopro.R;
 /**
  * Template fragment for viewing entities with name and description values.
  */
+@Deprecated
 public class NameDescViewFragment extends Fragment {
 
     public NameDescViewFragment() {

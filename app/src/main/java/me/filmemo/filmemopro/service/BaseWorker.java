@@ -41,6 +41,7 @@ public abstract class BaseWorker extends Worker {
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT);
 
         NotificationManagerCompat notificationManager = NotificationManagerCompat.from(getApplicationContext());
+        //TODO check POST_NOTIFICATIONS permission
         notificationManager.notify(id, builder.build());
     }
 

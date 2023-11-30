@@ -20,6 +20,7 @@ import me.filmemo.filmemopro.databinding.FragmentChemistryViewBinding;
 import me.filmemo.filmemopro.db.Chemistry;
 import me.filmemo.filmemopro.model.ChemistryViewModel;
 
+@Deprecated
 public class ChemistryViewFragment extends DialogFragment {
 
     private static final String EXTRA_DATA = "data";
@@ -60,7 +61,6 @@ public class ChemistryViewFragment extends DialogFragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Chemistry serializable = (Chemistry) getArguments().getSerializable(EXTRA_DATA);
         viewModel = new ViewModelProvider(this).get(ChemistryViewModel.class);
         viewModel.setChemistry((Chemistry) getArguments().getSerializable(EXTRA_DATA));
     }

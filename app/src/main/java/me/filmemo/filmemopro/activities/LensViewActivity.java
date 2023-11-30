@@ -13,6 +13,10 @@ import me.filmemo.filmemopro.databinding.ContentLensViewBinding;
 import me.filmemo.filmemopro.model.LensViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
 
+/**
+ * @deprecated
+ */
+@Deprecated
 public class LensViewActivity extends SecondaryDrawerActivity {
 
     private LensViewModel viewModel;

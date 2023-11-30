@@ -17,8 +17,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
-import me.filmemo.filmemopro.activities.fragments.LensEditDialogFragment;
-import me.filmemo.filmemopro.activities.fragments.LensViewDialogFragment;
+import me.filmemo.filmemopro.activities.fragments.LensEditSheetFragment;
+import me.filmemo.filmemopro.activities.fragments.LensViewSheetFragment;
 import me.filmemo.filmemopro.db.Lens;
 import me.filmemo.filmemopro.model.LensListViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
@@ -158,20 +158,27 @@ public class LensListActivity extends AbstractTogglePlaceholderActivity implemen
     }
 
     private void showEditLensDialog(String id) {
-        LensEditDialogFragment fr = new LensEditDialogFragment();
+        LensEditSheetFragment fr = new LensEditSheetFragment();
+        fr.setResultListener( result -> {
+            if (result)
+                Toast.makeText(
+                        getApplicationContext(),
+                        R.string.mess_data_saved,
+                        Toast.LENGTH_SHORT).show();
+        });
         if (!StringUtil.isBlank(id)) {
             Bundle bundle = new Bundle();
-            bundle.putString(LensEditDialogFragment.ARG_LENS_ID, id);
+            bundle.putString(LensEditSheetFragment.ARG_LENS_ID, id);
             fr.setArguments(bundle);
         }
         fr.show(getSupportFragmentManager(), fr.getTag());
     }
 
     private void showViewLensDialog(String id) {
-        LensViewDialogFragment fr = new LensViewDialogFragment();
+        LensViewSheetFragment fr = new LensViewSheetFragment();
         if (!StringUtil.isBlank(id)) {
             Bundle bundle = new Bundle();
-            bundle.putString(LensViewDialogFragment.ARG_LENS_ID, id);
+            bundle.putString(LensViewSheetFragment.ARG_LENS_ID, id);
             fr.setArguments(bundle);
         }
         fr.show(getSupportFragmentManager(), fr.getTag());

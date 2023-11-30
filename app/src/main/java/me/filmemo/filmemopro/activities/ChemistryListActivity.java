@@ -1,6 +1,5 @@
 package me.filmemo.filmemopro.activities;
 
-import android.content.Intent;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.view.MenuInflater;
@@ -9,6 +8,7 @@ import android.widget.ImageView;
 import android.widget.PopupMenu;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -17,11 +17,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
-import me.filmemo.filmemopro.activities.fragments.ChemistryViewFragment;
+import me.filmemo.filmemopro.activities.fragments.ChemistryEditSheetFragment;
+import me.filmemo.filmemopro.activities.fragments.ChemistryViewSheetFragment;
 import me.filmemo.filmemopro.db.Chemistry;
 import me.filmemo.filmemopro.model.ChemistryListViewModel;
 import me.filmemo.filmemopro.view.ChemistryListRecyclerAdapter;
 
+/**
+ * Shows full chemistry list.
+ */
 public class ChemistryListActivity extends AbstractTogglePlaceholderActivity implements View.OnClickListener {
 
     private ChemistryListRecyclerAdapter recyclerViewAdapter;
@@ -36,12 +40,7 @@ public class ChemistryListActivity extends AbstractTogglePlaceholderActivity imp
 
         background = findViewById(R.id.background);
 
-        getFab().setOnClickListener(view -> {
-            Intent intent = new Intent(ChemistryListActivity.this, EditChemistryActivity.class);
-            if (intent.resolveActivity(getPackageManager()) != null) {
-                startActivityForResult(intent, StdExtras.CREATE_ENTITY_REQ_CODE);
-            }
-        });
+        getFab().setOnClickListener(view -> showEditDialog(""));
         getFab().show();
 
         recyclerView = findViewById(R.id.list);
@@ -62,23 +61,24 @@ public class ChemistryListActivity extends AbstractTogglePlaceholderActivity imp
         getNavigationView().setCheckedItem(R.id.nav_chemistry);
     }
 
-    /**
-     * Dispatch incoming result to the correct fragment.
-     *
-     * @param requestCode
-     * @param resultCode
-     * @param data
-     */
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if(resultCode == RESULT_OK) {
-            Toast.makeText(
-                    getApplicationContext(),
-                    R.string.mess_data_saved,
-                    Toast.LENGTH_LONG).show();
-        }
-    }
+//    /**
+//     * Dispatch incoming result to the correct fragment.
+//     *
+//     * @param requestCode
+//     * @param resultCode
+//     * @param data
+//     */
+//    @Deprecated
+//    @Override
+//    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+//        super.onActivityResult(requestCode, resultCode, data);
+//        if (resultCode == RESULT_OK) {
+//            Toast.makeText(
+//                    getApplicationContext(),
+//                    R.string.mess_data_saved,
+//                    Toast.LENGTH_LONG).show();
+//        }
+//    }
 
     /**
      * Called when a view has been clicked.
@@ -87,8 +87,7 @@ public class ChemistryListActivity extends AbstractTogglePlaceholderActivity imp
      */
     @Override
     public void onClick(View v) {
-        Chemistry item = (Chemistry) v.getTag();
-        openChemistry(item);
+        showViewDialog((Chemistry) v.getTag());
     }
 
     @Override
@@ -99,19 +98,6 @@ public class ChemistryListActivity extends AbstractTogglePlaceholderActivity imp
     @Override
     protected View getContentView() {
         return recyclerView;
-    }
-
-    private void openChemistry(Chemistry item) {
-        ChemistryViewFragment newFragment = ChemistryViewFragment.newInstance(item);
-        newFragment.show(getSupportFragmentManager(), "chemistryView");
-    }
-
-    private void editChemistry(Chemistry item) {
-        Intent intent = new Intent(ChemistryListActivity.this, EditChemistryActivity.class);
-        intent.putExtra(StdExtras.EXTRA_ID, item.getId());
-        if (intent.resolveActivity(getPackageManager()) != null) {
-            startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);
-        }
     }
 
     private void confirmAndRemove(Chemistry item) {
@@ -130,23 +116,45 @@ public class ChemistryListActivity extends AbstractTogglePlaceholderActivity imp
         Chemistry tag = (Chemistry) v.getTag();
         PopupMenu popup = new PopupMenu(this, v);
         popup.setOnMenuItemClickListener(item -> {
-            switch (item.getItemId()) {
-                case R.id.view:
-                    openChemistry(tag);
-                    return true;
-                case R.id.edit:
-                    editChemistry(tag);
-                    return true;
-                case R.id.remove:
-                    confirmAndRemove(tag);
-                    return true;
-                default:
-                    return false;
+            int itemId = item.getItemId();
+            if (itemId == R.id.view) {
+                showViewDialog(tag);
+                return true;
+            } else if (itemId == R.id.edit) {
+                showEditDialog(tag.getId());
+                return true;
+            } else if (itemId == R.id.remove) {
+                confirmAndRemove(tag);
+                return true;
             }
+            return false;
         });
         MenuInflater inflater = popup.getMenuInflater();
         inflater.inflate(R.menu.menu_edit_list_item, popup.getMenu());
         popup.show();
+    }
+
+    private void showViewDialog(@NonNull Chemistry item) {
+        var fr = new ChemistryViewSheetFragment();
+        Bundle bundle = new Bundle();
+        bundle.putSerializable(ChemistryViewSheetFragment.ARG_OBJECT, item);
+        fr.setArguments(bundle);
+        fr.show(getSupportFragmentManager(), fr.getTag());
+    }
+
+    private void showEditDialog(@NonNull String id) {
+        var fr = new ChemistryEditSheetFragment();
+        fr.setResultListener( result -> {
+            if (result)
+                Toast.makeText(
+                        getApplicationContext(),
+                        R.string.mess_data_saved,
+                        Toast.LENGTH_LONG).show();
+        });
+        Bundle bundle = new Bundle();
+        bundle.putString(ChemistryEditSheetFragment.ARG_ID, id);
+        fr.setArguments(bundle);
+        fr.show(getSupportFragmentManager(), fr.getTag());
     }
 
 }
