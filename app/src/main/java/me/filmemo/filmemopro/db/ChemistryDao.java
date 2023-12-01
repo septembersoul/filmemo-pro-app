@@ -13,7 +13,7 @@ import java.util.List;
  * Data access object for chemistry entries.
  */
 @Dao
-public interface ChemistryDao extends ICUDDao<Chemistry> {
+public interface ChemistryDao extends ICudDao<Chemistry> {
 
     @Query("SELECT * FROM chemistry ORDER BY brand ASC, type ASC")
     LiveData<List<Chemistry>> loadAll();

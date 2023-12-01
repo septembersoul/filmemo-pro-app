@@ -6,7 +6,6 @@ import android.view.MenuInflater;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.PopupMenu;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
@@ -20,6 +19,7 @@ import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.activities.fragments.CameraEditSheetFragment;
 import me.filmemo.filmemopro.activities.fragments.CameraViewSheetFragment;
 import me.filmemo.filmemopro.activities.fragments.FilterViewSheetFragment;
+import me.filmemo.filmemopro.async.DefaultDataRemoveTaskListener;
 import me.filmemo.filmemopro.db.Camera;
 import me.filmemo.filmemopro.model.CameraListViewModel;
 import me.filmemo.filmemopro.view.CameraListRecyclerAdapter;
@@ -109,9 +109,8 @@ public class CameraListActivity extends AbstractTogglePlaceholderActivity implem
                 .setTitle(resources.getString(R.string.dlg_remove_camera))
                 .setMessage("")
                 .setIcon(android.R.drawable.ic_dialog_alert)
-                .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
-                    viewModel.deleteCamera(camera);
-                })
+                .setPositiveButton(android.R.string.yes, (dialog, whichButton)
+                        -> viewModel.deleteCamera(camera, new DefaultDataRemoveTaskListener(getApplicationContext())))
                 .setNegativeButton(android.R.string.no, null).show();
     }
 
@@ -147,13 +146,6 @@ public class CameraListActivity extends AbstractTogglePlaceholderActivity implem
 
     private void showEditCameraDialog(@NonNull String cameraId) {
         CameraEditSheetFragment fr = new CameraEditSheetFragment();
-        fr.setResultListener( result -> {
-            if (result)
-                Toast.makeText(
-                        getApplicationContext(),
-                        R.string.mess_data_saved,
-                        Toast.LENGTH_SHORT).show();
-        });
         Bundle bundle = new Bundle();
         bundle.putString(CameraEditSheetFragment.ARG_CAMERA_ID, cameraId);
         fr.setArguments(bundle);

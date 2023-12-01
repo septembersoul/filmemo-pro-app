@@ -6,18 +6,17 @@ package me.filmemo.filmemopro.model;
 import android.app.Application;
 
 import androidx.annotation.NonNull;
-import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import java.util.List;
 import java.util.TimeZone;
 
-import me.filmemo.filmemopro.db.AbstractCUDAsyncTask;
+import me.filmemo.filmemopro.async.TaskRunner;
+import me.filmemo.filmemopro.db.AbstractCudTask;
 import me.filmemo.filmemopro.db.Camera;
-import me.filmemo.filmemopro.db.DB;
-import me.filmemo.filmemopro.db.FilmCUDTask;
 import me.filmemo.filmemopro.db.FilmRoll;
+import me.filmemo.filmemopro.db.FilmRollTask;
 import me.filmemo.filmemopro.db.PrimaryKeyGenerator;
 import me.filmemo.filmemopro.util.DataUtil;
 import me.filmemo.filmemopro.util.StringUtil;
@@ -25,20 +24,18 @@ import me.filmemo.filmemopro.util.StringUtil;
 /**
  * @author OneDX LLC
  */
-public class FilmEditViewModel extends AndroidViewModel {
+public class FilmEditViewModel extends BaseViewModelWithDatabase {
 
-    private final DB database;
-    private final LiveData<List<Camera>> cameraList;
+    private LiveData<List<Camera>> cameraList;
     private LiveData<FilmRoll> liveFilm;
     private List<String> filmTypes;
 
     public FilmEditViewModel(@NonNull Application application) {
         super(application);
-        database = DB.getDatabase(getApplication());
-        cameraList = database.cameraDao().loadAll();
     }
 
     public void init(String filmId) {
+        cameraList = getDatabase().cameraDao().loadAll();
         if(liveFilm == null) {
             if (StringUtil.isBlank(filmId)) {
                 FilmRoll film = new FilmRoll();
@@ -47,7 +44,7 @@ public class FilmEditViewModel extends AndroidViewModel {
                 liveFilm = new MutableLiveData<>();
                 ((MutableLiveData<FilmRoll>) liveFilm).setValue(film);
             } else {
-                liveFilm = database.filmRollDao().loadById(filmId);
+                liveFilm = getDatabase().filmRollDao().loadById(filmId);
             }
         }
     }
@@ -106,24 +103,30 @@ public class FilmEditViewModel extends AndroidViewModel {
         this.filmTypes = filmTypes;
     }
 
-    public void updateOrCreateFilm() {
+    public void updateOrCreateFilm(TaskRunner.TaskListener<Void> listener) {
         FilmRoll film = liveFilm.getValue();
         if(film != null) {
             if (StringUtil.isBlank(film.getId())) {
-                add(film);
+                add(film, listener);
             } else {
-                update(film);
+                update(film, listener);
             }
         }
     }
 
-    public void add(FilmRoll object) {
+    public void add(FilmRoll object, TaskRunner.TaskListener<Void> listener) {
         object.setId(PrimaryKeyGenerator.nextKey());
-        new FilmCUDTask(database, AbstractCUDAsyncTask.Action.CREATE).execute(object);
+        getTaskRunner().executeAsync(
+                new FilmRollTask(getDatabase(), AbstractCudTask.Action.CREATE, new FilmRoll[]{object}),
+                listener
+        );
     }
 
-    public void update(FilmRoll object) {
-        new FilmCUDTask(database, AbstractCUDAsyncTask.Action.UPDATE).execute(object);
+    public void update(FilmRoll object, TaskRunner.TaskListener<Void> listener) {
+        getTaskRunner().executeAsync(
+                new FilmRollTask(getDatabase(), AbstractCudTask.Action.UPDATE, new FilmRoll[]{object}),
+                listener
+        );
     }
 
 }

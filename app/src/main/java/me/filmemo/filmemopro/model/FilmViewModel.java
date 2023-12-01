@@ -3,11 +3,9 @@ package me.filmemo.filmemopro.model;
 import android.app.Application;
 
 import androidx.annotation.NonNull;
-import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
-import me.filmemo.filmemopro.db.DB;
 import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.util.DateUtil;
 import me.filmemo.filmemopro.util.StringUtil;
@@ -17,16 +15,14 @@ import me.filmemo.filmemopro.util.StringUtil;
  *
  * @author Taras Kortunov 2019-05-02
  */
-public class FilmViewModel extends AndroidViewModel {
+public class FilmViewModel extends BaseViewModelWithDatabase {
 
     private LiveData<FilmRoll> liveFilm;
     private final MutableLiveData<String> date = new MutableLiveData<>();
     private String filmId;
-    private final DB database;
 
     public FilmViewModel(@NonNull Application application) {
         super(application);
-        database = DB.getDatabase(getApplication());
     }
 
     public void setFilmId(String filmId) {
@@ -40,7 +36,7 @@ public class FilmViewModel extends AndroidViewModel {
 
     public LiveData<FilmRoll> getLiveFilm() {
         if(!StringUtil.isBlank(filmId) && liveFilm == null) {
-            liveFilm = database.filmRollDao().loadById(filmId);
+            liveFilm = getDatabase().filmRollDao().loadById(filmId);
         }
         return liveFilm;
     }

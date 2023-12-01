@@ -16,6 +16,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.activities.StdExtras;
+import me.filmemo.filmemopro.async.DefaultDataSaveTaskListener;
 import me.filmemo.filmemopro.databinding.FragmentChemistryEditFormBinding;
 import me.filmemo.filmemopro.db.Chemistry;
 import me.filmemo.filmemopro.model.ChemistryEditViewModel;
@@ -97,7 +98,7 @@ public class ChemistryEditForm extends Fragment {
 
     private synchronized void onSave() {
         if(validate()) {
-            viewModel.save();
+            viewModel.save(new DefaultDataSaveTaskListener(getContext()));
             if (mListener != null) {
                 mListener.onFormSubmit(viewModel.getChemistry().getValue());
             }

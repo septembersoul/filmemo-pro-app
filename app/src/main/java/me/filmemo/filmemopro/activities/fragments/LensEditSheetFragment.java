@@ -26,6 +26,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.async.DefaultDataSaveTaskListener;
 import me.filmemo.filmemopro.db.Lens;
 import me.filmemo.filmemopro.model.LensEditViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
@@ -47,12 +48,6 @@ public class LensEditSheetFragment extends BottomSheetDialogFragment {
     private int initValCounter;
     private LensEditViewModel model;
 //    private List<Lens> existentLenses;
-
-    private ResultListener<Boolean> resultListener;
-
-    public void setResultListener(ResultListener<Boolean> resultListener) {
-        this.resultListener = resultListener;
-    }
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
@@ -156,8 +151,6 @@ public class LensEditSheetFragment extends BottomSheetDialogFragment {
     private void onSave() {
         if (validateFields() && model.getLens().getValue() != null) {
             saveData();
-            if (resultListener != null)
-                resultListener.onResult(true);
             dismiss();
         }
     }
@@ -195,7 +188,7 @@ public class LensEditSheetFragment extends BottomSheetDialogFragment {
 
     private void saveData() {
         updateLens();
-        model.saveLens();
+        model.saveLens(new DefaultDataSaveTaskListener(getContext()));
     }
 
     private void updateLens() {

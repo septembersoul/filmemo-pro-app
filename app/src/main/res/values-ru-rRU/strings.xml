@@ -26,6 +26,7 @@
     <string name="error_value_exists">Значение уже существует</string>
     <string name="error_lens_title_exists">Объектив с таким названием уже существует. Вам следует сделать эту строку уникальной</string>
     <string name="mess_data_saved">Данные успешно сохранены</string>
+    <string name="mess_data_removed">Данные успешно удалены</string>
     <string name="menu_edit">Редактировать</string>
     <string name="menu_remove">Удалить</string>
     <string name="edit_frame">Редактирование кадра</string>

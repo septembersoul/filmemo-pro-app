@@ -32,6 +32,7 @@ import me.filmemo.filmemopro.HasTitle;
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.activities.EditDevelopmentActivity;
 import me.filmemo.filmemopro.activities.StdExtras;
+import me.filmemo.filmemopro.async.DefaultDataSaveTaskListener;
 import me.filmemo.filmemopro.databinding.FragmentDevelopmentEditBinding;
 import me.filmemo.filmemopro.db.DevelopmentInfo;
 import me.filmemo.filmemopro.model.DevelopmentEditViewModel;
@@ -100,7 +101,7 @@ public class DevelopmentEditFragment extends FragmentWithDatePicker
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState)
     {
         FragmentDevelopmentEditBinding binding = DataBindingUtil
@@ -238,37 +239,26 @@ public class DevelopmentEditFragment extends FragmentWithDatePicker
 
     @Override
     public void onTimeSelected(String time, int buttonId) {
-        switch (buttonId) {
-            case R.id.develTimePickerButton:
-                develTimeText.setText(time);
-                break;
-            case R.id.fixTimeAPickerButton:
-                fixTimeAText.setText(time);
-                break;
-            case R.id.fixTimeBPickerButton:
-                fixTimeBText.setText(time);
-                break;
-            case R.id.stopTimePickerButton:
-                stopBathTimeText.setText(time);
-                break;
-            case R.id.rinseTimeButton:
-                rinseTimeText.setText(time);
-                break;
-            case R.id.washTimeButton:
-                washTimeText.setText(time);
-                break;
-            case R.id.fixRemovalTimeButton:
-                fixRemovalTimeText.setText(time);
-                break;
-            case R.id.startTimeButton:
-                agitationStartTimeText.setText(time);
-                break;
-            case R.id.furtherTimeButton:
-                agitationFurtherTimeText.setText(time);
-                break;
-            case R.id.repeatTimeButton:
-                agitationRepeatTimeText.setText(time);
-                break;
+        if (buttonId == R.id.develTimePickerButton) {
+            develTimeText.setText(time);
+        } else if (buttonId == R.id.fixTimeAPickerButton) {
+            fixTimeAText.setText(time);
+        } else if (buttonId == R.id.fixTimeBPickerButton) {
+            fixTimeBText.setText(time);
+        } else if (buttonId == R.id.stopTimePickerButton) {
+            stopBathTimeText.setText(time);
+        } else if (buttonId == R.id.rinseTimeButton) {
+            rinseTimeText.setText(time);
+        } else if (buttonId == R.id.washTimeButton) {
+            washTimeText.setText(time);
+        } else if (buttonId == R.id.fixRemovalTimeButton) {
+            fixRemovalTimeText.setText(time);
+        } else if (buttonId == R.id.startTimeButton) {
+            agitationStartTimeText.setText(time);
+        } else if (buttonId == R.id.furtherTimeButton) {
+            agitationFurtherTimeText.setText(time);
+        } else if (buttonId == R.id.repeatTimeButton) {
+            agitationRepeatTimeText.setText(time);
         }
     }
 
@@ -307,33 +297,41 @@ public class DevelopmentEditFragment extends FragmentWithDatePicker
     }
 
     private void onSave() {
-        viewModel.save();
+        viewModel.save(new DefaultDataSaveTaskListener(getContext()));
         if (mListener != null) {
             mListener.onFormSubmit(viewModel.getLiveDevelopmentInfo().getValue());
         }
     }
 
     private void openDatePicker() {
-        DevelopmentInfo info = viewModel.getLiveDevelopmentInfo().getValue();
-        if(info != null) {
-            Calendar date = DateUtil.calendarFromTimeMillis(info.getCreated());
-            DatePickerDialog dpd = createDatePicker(date);
-            dpd.show(getActivity().getSupportFragmentManager(), "DatePickerDialog");
+        if (getActivity() != null) {
+            DevelopmentInfo info = viewModel.getLiveDevelopmentInfo().getValue();
+            if (info != null) {
+                Calendar date = DateUtil.calendarFromTimeMillis(info.getCreated());
+                DatePickerDialog dpd = createDatePicker(date);
+                dpd.show(getActivity().getSupportFragmentManager(), "DatePickerDialog");
+            }
         }
     }
 
     private void openTimePicker() {
-        DevelopmentInfo info = viewModel.getLiveDevelopmentInfo().getValue();
-        Calendar date = DateUtil.calendarFromTimeMillis(info.getCreated());
-        TimePickerDialog dpd = createTimePicker(date);
-        dpd.show(getActivity().getSupportFragmentManager(), "TimePickerDialog");
+        if (getActivity() != null) {
+            DevelopmentInfo info = viewModel.getLiveDevelopmentInfo().getValue();
+            if (info != null) {
+                Calendar date = DateUtil.calendarFromTimeMillis(info.getCreated());
+                TimePickerDialog dpd = createTimePicker(date);
+                dpd.show(getActivity().getSupportFragmentManager(), "TimePickerDialog");
+            }
+        }
     }
 
     private void extractExtra() {
-        Bundle extras = getActivity().getIntent().getExtras();
-        if (extras != null) {
-            filmId = getActivity().getIntent().getStringExtra(StdExtras.EXTRA_ID);
-            defaultIso = getActivity().getIntent().getStringExtra(EditDevelopmentActivity.EXTRA_DEFAULT_ISO);
+        if (getActivity() != null) {
+            Bundle extras = getActivity().getIntent().getExtras();
+            if (extras != null) {
+                filmId = getActivity().getIntent().getStringExtra(StdExtras.EXTRA_ID);
+                defaultIso = getActivity().getIntent().getStringExtra(EditDevelopmentActivity.EXTRA_DEFAULT_ISO);
+            }
         }
     }
 

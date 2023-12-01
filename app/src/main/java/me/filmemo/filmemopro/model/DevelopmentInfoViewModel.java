@@ -7,24 +7,22 @@ import android.app.Application;
 import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
-import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Transformations;
 
 import me.filmemo.filmemopro.R;
-import me.filmemo.filmemopro.db.AbstractCUDAsyncTask;
-import me.filmemo.filmemopro.db.DB;
+import me.filmemo.filmemopro.async.TaskRunner;
+import me.filmemo.filmemopro.db.AbstractCudTask;
 import me.filmemo.filmemopro.db.DevelopmentInfo;
-import me.filmemo.filmemopro.db.DevelopmentInfoCUDTask;
+import me.filmemo.filmemopro.db.DevelopmentInfoTask;
 import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.util.DataUtil;
 import me.filmemo.filmemopro.util.PreferencesConstants;
 import me.filmemo.filmemopro.util.StringUtil;
 
-public class DevelopmentInfoViewModel extends AndroidViewModel {
+public class DevelopmentInfoViewModel extends BaseViewModelWithDatabase {
 
-    private final DB database;
     private LiveData<FilmRoll> filmRollLiveData;
     private LiveData<DevelopmentInfo> developmentInfoLiveData;
     private LiveData<String> fixTime;
@@ -36,7 +34,6 @@ public class DevelopmentInfoViewModel extends AndroidViewModel {
 
     public DevelopmentInfoViewModel(@NonNull Application application) {
         super(application);
-        database = DB.getDatabase(application);
     }
 
     public void init(String filmId, SharedPreferences preferences) {
@@ -45,8 +42,8 @@ public class DevelopmentInfoViewModel extends AndroidViewModel {
         scaleSymbol.postValue(PreferencesConstants.TEMP_SCALE_CELSIUS.equals(scale) ? StringUtil.HTML_SYMBOL_CELSIUS : StringUtil.HTML_SYMBOL_FAHRENHEIT);
 
         if(filmRollLiveData == null) {
-            filmRollLiveData = database.filmRollDao().loadById(filmId);
-            developmentInfoLiveData = database.developmentInfoDao().forFilm(filmId);
+            filmRollLiveData = getDatabase().filmRollDao().loadById(filmId);
+            developmentInfoLiveData = getDatabase().developmentInfoDao().forFilm(filmId);
 
             transformFixTime();
             transformAgitation();
@@ -100,8 +97,11 @@ public class DevelopmentInfoViewModel extends AndroidViewModel {
         return stopBath;
     }
 
-    public void delete(DevelopmentInfo entry) {
-        new DevelopmentInfoCUDTask(database, AbstractCUDAsyncTask.Action.DELETE).execute(entry);
+    public void delete(DevelopmentInfo entry, TaskRunner.TaskListener<Void> listener) {
+        getTaskRunner().executeAsync(
+                new DevelopmentInfoTask(getDatabase(), AbstractCudTask.Action.DELETE, new DevelopmentInfo[]{entry}),
+                listener
+        );
     }
 
     public MutableLiveData<String> getScaleSymbol() {

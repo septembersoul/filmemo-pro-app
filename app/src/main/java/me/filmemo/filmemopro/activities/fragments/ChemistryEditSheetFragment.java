@@ -20,6 +20,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.async.DefaultDataSaveTaskListener;
 import me.filmemo.filmemopro.databinding.FragmentChemistryEditFormBinding;
 import me.filmemo.filmemopro.model.ChemistryEditViewModel;
 import me.filmemo.filmemopro.util.DataUtil;
@@ -33,12 +34,6 @@ public class ChemistryEditSheetFragment extends BottomSheetDialogFragment {
     public static final String ARG_ID = "id";
     private ChemistryEditViewModel viewModel;
     private EditText brandText;
-
-    private ResultListener<Boolean> resultListener;
-
-    public void setResultListener(ResultListener<Boolean> resultListener) {
-        this.resultListener = resultListener;
-    }
 
     @Nullable
     @Override
@@ -73,9 +68,7 @@ public class ChemistryEditSheetFragment extends BottomSheetDialogFragment {
 
     private synchronized void onSave() {
         if(validate()) {
-            viewModel.save();
-            if (resultListener != null)
-                resultListener.onResult(true);
+            viewModel.save(new DefaultDataSaveTaskListener(getContext()));
             dismiss();
         }
     }

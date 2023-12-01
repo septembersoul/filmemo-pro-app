@@ -23,7 +23,7 @@ import java.io.Serializable;
 public class FilmRoll implements Serializable {
 
     @PrimaryKey @NonNull
-    private String id;
+    private String id = "";
     /**
      * Brand + name (Like: Ilford PANF+)
      */
@@ -158,6 +158,10 @@ public class FilmRoll implements Serializable {
         this.timeZoneId = timeZoneId;
     }
 
+    /**
+     * Returns archive state.
+     * @return archive state
+     */
     public int getState() {
         return state;
     }

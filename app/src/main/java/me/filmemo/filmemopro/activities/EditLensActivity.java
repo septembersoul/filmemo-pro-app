@@ -18,6 +18,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.async.DefaultDataSaveTaskListener;
 import me.filmemo.filmemopro.db.Lens;
 import me.filmemo.filmemopro.model.LensEditViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
@@ -183,7 +184,7 @@ public class EditLensActivity extends SecondaryDrawerActivity {
 
     private void saveData() {
         updateLens();
-        model.saveLens();
+        model.saveLens(new DefaultDataSaveTaskListener(getApplicationContext()));
     }
 
     private void updateLens() {

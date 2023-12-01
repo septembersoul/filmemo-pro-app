@@ -12,7 +12,7 @@ import androidx.sqlite.db.SupportSQLiteQuery;
 import java.util.List;
 
 @Dao
-public interface FilmRollDao extends ICUDDao<FilmRoll> {
+public interface FilmRollDao extends ICudDao<FilmRoll> {
 
     @Query("SELECT * FROM film_rolls ORDER BY created DESC")
     LiveData<List<FilmRoll>> loadAll();

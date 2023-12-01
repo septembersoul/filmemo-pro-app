@@ -8,6 +8,7 @@ import android.os.AsyncTask;
 /**
  * @author OneDX LLC
  */
+@Deprecated
 public abstract class AbstractCUDAsyncTask<T> extends AsyncTask<T, Integer, DbResult> {
 
     private DB db;
@@ -45,13 +46,13 @@ public abstract class AbstractCUDAsyncTask<T> extends AsyncTask<T, Integer, DbRe
         return result;
     }
 
-    protected abstract ICUDDao<T> getDao();
+    protected abstract ICudDao<T> getDao();
 
     @Override
     protected DbResult doInBackground(T... params) {
         DbResult result = new DbResult();
         try {
-            ICUDDao<T> dao = getDao();
+            ICudDao<T> dao = getDao();
             switch (getAction()) {
                 case CREATE:
                     dao.insert(params);

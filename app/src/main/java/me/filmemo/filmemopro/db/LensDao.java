@@ -13,7 +13,7 @@ import java.util.List;
  * @author The New Medical Product Server LLC
  */
 @Dao
-public interface LensDao extends ICUDDao<Lens> {
+public interface LensDao extends ICudDao<Lens> {
 
     @Query("SELECT * FROM lenses ORDER BY title ASC")
     LiveData<List<Lens>> loadAll();

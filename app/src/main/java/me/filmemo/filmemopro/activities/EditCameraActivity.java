@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.activities.fragments.NameDescFormFragment;
+import me.filmemo.filmemopro.async.DefaultDataSaveTaskListener;
 import me.filmemo.filmemopro.db.Camera;
 import me.filmemo.filmemopro.model.CameraModel;
 import me.filmemo.filmemopro.util.StringUtil;
@@ -60,7 +61,7 @@ public class EditCameraActivity extends SecondaryDrawerActivity implements NameD
     @Override
     public void onFormSubmit(String title, String description) {
         updateCamera();
-        model.saveCamera();
+        model.saveCamera(new DefaultDataSaveTaskListener(getApplicationContext()));
         setResult(RESULT_OK);
         finish();
     }

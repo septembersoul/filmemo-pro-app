@@ -47,6 +47,7 @@
     <string name="error_lens_title_exists">Lens with such name already exists. You should make this string unique
     </string>
     <string name="mess_data_saved">Data successfully saved</string>
+    <string name="mess_data_removed">Data successfully removed</string>
     <string name="menu_view">View</string>
     <string name="menu_edit">Edit</string>
     <string name="menu_remove">Remove</string>

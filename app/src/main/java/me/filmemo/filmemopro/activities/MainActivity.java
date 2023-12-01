@@ -33,6 +33,8 @@ import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.activities.fragments.FilmFilterDialogFragment;
+import me.filmemo.filmemopro.async.DefaultDataRemoveTaskListener;
+import me.filmemo.filmemopro.async.DefaultDataSaveTaskListener;
 import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.db.FilmState;
 import me.filmemo.filmemopro.model.FilmListViewModel;
@@ -317,14 +319,15 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
                 .setTitle(resources.getString(R.string.dlg_remove_film))
                 .setMessage(resources.getString(R.string.dlg_remove_film_msg))
                 .setIcon(android.R.drawable.ic_dialog_alert)
-                .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> viewModel.delete(film))
+                .setPositiveButton(android.R.string.yes, (dialog, whichButton)
+                        -> viewModel.delete(film, new DefaultDataRemoveTaskListener(getApplicationContext())))
                 .setNegativeButton(android.R.string.no, null).show();
     }
 
     private void updateState(FilmRoll film, int state) {
         if(film.getState() != state) {
             film.setState(state);
-            viewModel.update(film);
+            viewModel.update(film, new DefaultDataSaveTaskListener(getApplicationContext()));
         }
     }
 

@@ -6,37 +6,41 @@ package me.filmemo.filmemopro.model;
 import android.app.Application;
 
 import androidx.annotation.NonNull;
-import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 
 import java.util.List;
 
-import me.filmemo.filmemopro.db.AbstractCUDAsyncTask;
+import me.filmemo.filmemopro.async.TaskRunner;
+import me.filmemo.filmemopro.db.AbstractCudTask;
 import me.filmemo.filmemopro.db.Camera;
-import me.filmemo.filmemopro.db.CameraCUDTask;
-import me.filmemo.filmemopro.db.DB;
+import me.filmemo.filmemopro.db.CameraTask;
 
 /**
  * View model for camera list activity
  */
-public class CameraListViewModel extends AndroidViewModel {
+public class CameraListViewModel extends BaseViewModelWithDatabase {
 
-    private final LiveData<List<Camera>> cameraList;
-
-    private DB database;
+    private LiveData<List<Camera>> cameraList;
 
     public CameraListViewModel(@NonNull Application application) {
         super(application);
-        database = DB.getDatabase(getApplication());
-        cameraList = database.cameraDao().loadAll();
     }
 
     public LiveData<List<Camera>> getCameraList() {
+        if (cameraList == null)
+            cameraList = getDatabase().cameraDao().loadAll();
         return cameraList;
     }
 
     public void deleteCamera(Camera camera) {
-        new CameraCUDTask(database, AbstractCUDAsyncTask.Action.DELETE).execute(camera);
+        deleteCamera(camera, null);
+    }
+
+    public void deleteCamera(Camera camera, TaskRunner.TaskListener<Void> listener) {
+        getTaskRunner().executeAsync(
+                new CameraTask(getDatabase(), AbstractCudTask.Action.DELETE, new Camera[]{camera}),
+                listener
+        );
     }
 
 }

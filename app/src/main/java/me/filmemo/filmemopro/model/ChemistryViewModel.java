@@ -6,13 +6,12 @@ package me.filmemo.filmemopro.model;
 import android.app.Application;
 
 import androidx.annotation.NonNull;
-import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.MutableLiveData;
 
 import me.filmemo.filmemopro.db.Chemistry;
 import me.filmemo.filmemopro.util.DataUtil;
 
-public class ChemistryViewModel extends AndroidViewModel {
+public class ChemistryViewModel extends BaseViewModelWithDatabase {
 
     private MutableLiveData<Chemistry> liveChemistry = new MutableLiveData<>();
     private MutableLiveData<String> typeString = new MutableLiveData<>();

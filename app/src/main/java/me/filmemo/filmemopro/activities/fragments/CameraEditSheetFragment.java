@@ -16,6 +16,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.async.DefaultDataSaveTaskListener;
 import me.filmemo.filmemopro.db.Camera;
 import me.filmemo.filmemopro.model.CameraModel;
 
@@ -27,12 +28,6 @@ public class CameraEditSheetFragment extends BottomSheetDialogFragment {
 
     private EditText titleField;
     private EditText descriptionField;
-
-    private ResultListener<Boolean> resultListener;
-
-    public void setResultListener(ResultListener<Boolean> resultListener) {
-        this.resultListener = resultListener;
-    }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
@@ -66,10 +61,8 @@ public class CameraEditSheetFragment extends BottomSheetDialogFragment {
         if(c != null) {
             c.setTitle(titleField.getText().toString());
             c.setDescription(descriptionField.getText().toString());
-            model.saveCamera();
+            model.saveCamera(new DefaultDataSaveTaskListener(getContext()));
         }
-        if (resultListener != null)
-            resultListener.onResult(true);
         dismiss();
     }
 

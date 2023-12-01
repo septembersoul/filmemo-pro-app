@@ -8,7 +8,6 @@ import android.content.SharedPreferences;
 import android.widget.ArrayAdapter;
 
 import androidx.annotation.NonNull;
-import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MediatorLiveData;
 
@@ -16,23 +15,21 @@ import java.util.List;
 import java.util.TimeZone;
 
 import me.filmemo.filmemopro.R;
-import me.filmemo.filmemopro.db.AbstractCUDAsyncTask;
+import me.filmemo.filmemopro.async.TaskRunner;
+import me.filmemo.filmemopro.db.AbstractCudTask;
 import me.filmemo.filmemopro.db.Chemistry;
-import me.filmemo.filmemopro.db.DB;
 import me.filmemo.filmemopro.db.DevelopmentInfo;
-import me.filmemo.filmemopro.db.DevelopmentInfoCUDTask;
+import me.filmemo.filmemopro.db.DevelopmentInfoTask;
 import me.filmemo.filmemopro.db.PrimaryKeyGenerator;
 import me.filmemo.filmemopro.util.DataUtil;
 import me.filmemo.filmemopro.util.PreferencesConstants;
 import me.filmemo.filmemopro.util.StringUtil;
 
-public class DevelopmentEditViewModel extends AndroidViewModel {
+public class DevelopmentEditViewModel extends BaseViewModelWithDatabase {
 
-
-    private final DB database;
-    private final LiveData<List<Chemistry>> developerList;
-    private final LiveData<List<Chemistry>> fixerList;
-    private final LiveData<List<Chemistry>> stopBathList;
+    private LiveData<List<Chemistry>> developerList;
+    private LiveData<List<Chemistry>> fixerList;
+    private LiveData<List<Chemistry>> stopBathList;
 
     private ArrayAdapter<CharSequence> developerAdapter;
     private ArrayAdapter<CharSequence> fixerAdapter;
@@ -44,23 +41,23 @@ public class DevelopmentEditViewModel extends AndroidViewModel {
 
     public DevelopmentEditViewModel(@NonNull Application application) {
         super(application);
-        database = DB.getDatabase(application);
-        developerList = database.chemistryDao().loadByType(Chemistry.TYPE_DEVELOPER);
-        fixerList = database.chemistryDao().loadByType(Chemistry.TYPE_FIXER);
-        stopBathList = database.chemistryDao().loadByType(Chemistry.TYPE_STOP_BATH);
     }
 
     public LiveData<DevelopmentInfo> getLiveDevelopmentInfo() {
         return liveDevelopmentInfo;
     }
 
-    public void init(final String filmId, final String defaultIso, List<String> dilutionList, SharedPreferences preferences) {
+    public void init(final String filmId, final String defaultIso, List<String> dilutionList,
+                     SharedPreferences preferences) {
 
+        developerList = getDatabase().chemistryDao().loadByType(Chemistry.TYPE_DEVELOPER);
+        stopBathList = getDatabase().chemistryDao().loadByType(Chemistry.TYPE_STOP_BATH);
+        fixerList = getDatabase().chemistryDao().loadByType(Chemistry.TYPE_FIXER);
         this.dilutionList = dilutionList;
         Application app = getApplication();
         if(liveDevelopmentInfo == null) {
             liveDevelopmentInfo = new MediatorLiveData<>();
-            liveDevelopmentInfo.addSource(database.developmentInfoDao().forFilm(filmId), (data) -> {
+            liveDevelopmentInfo.addSource(getDatabase().developmentInfoDao().forFilm(filmId), (data) -> {
                 if (data == null) {
                     String scale = preferences.getString(app.getString(R.string.PREF_KEY_TEMP_SCALE),
                             PreferencesConstants.TEMP_SCALE_CELSIUS);
@@ -193,13 +190,13 @@ public class DevelopmentEditViewModel extends AndroidViewModel {
         }
     }
 
-    public void save() {
+    public void save(TaskRunner.TaskListener<Void> listener) {
         DevelopmentInfo info = liveDevelopmentInfo.getValue();
         if(info != null) {
             if (StringUtil.isBlank(info.getId())) {
-                insert(info);
+                insert(info, listener);
             } else {
-                update(info);
+                update(info, listener);
             }
         }
     }
@@ -230,12 +227,18 @@ public class DevelopmentEditViewModel extends AndroidViewModel {
 
     //////////////////////////////////////////
 
-    private void insert(DevelopmentInfo object) {
+    private void insert(DevelopmentInfo object, TaskRunner.TaskListener<Void> listener) {
         object.setId(PrimaryKeyGenerator.nextKey());
-        new DevelopmentInfoCUDTask(database, AbstractCUDAsyncTask.Action.CREATE).execute(object);
+        getTaskRunner().executeAsync(
+                new DevelopmentInfoTask(getDatabase(), AbstractCudTask.Action.CREATE, new DevelopmentInfo[]{object}),
+                listener
+        );
     }
 
-    private void update(DevelopmentInfo object) {
-        new DevelopmentInfoCUDTask(database, AbstractCUDAsyncTask.Action.UPDATE).execute(object);
+    private void update(DevelopmentInfo object, TaskRunner.TaskListener<Void> listener) {
+        getTaskRunner().executeAsync(
+                new DevelopmentInfoTask(getDatabase(), AbstractCudTask.Action.UPDATE, new DevelopmentInfo[]{object}),
+                listener
+        );
     }
 }

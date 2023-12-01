@@ -25,6 +25,7 @@ import java.util.List;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.activities.StdExtras;
+import me.filmemo.filmemopro.async.DefaultDataSaveTaskListener;
 import me.filmemo.filmemopro.databinding.FragmentFilmEditFormBinding;
 import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.model.FilmEditViewModel;
@@ -144,19 +145,25 @@ public class FilmEditForm extends FragmentWithDatePicker {
     }
 
     private void openDatePicker() {
-        FilmRoll film = viewModel.getLiveFilm().getValue();
-        if(film != null) {
-            Calendar date = DateUtil.calendarFromTimeMillis(film.getCreated());
-            DatePickerDialog dpd = createDatePicker(date);
-            dpd.show(getActivity().getSupportFragmentManager(), "DatePickerDialog");
+        if (getActivity() != null) {
+            FilmRoll film = viewModel.getLiveFilm().getValue();
+            if (film != null) {
+                Calendar date = DateUtil.calendarFromTimeMillis(film.getCreated());
+                DatePickerDialog dpd = createDatePicker(date);
+                dpd.show(getActivity().getSupportFragmentManager(), "DatePickerDialog");
+            }
         }
     }
 
     private void openTimePicker() {
-        FilmRoll film = viewModel.getLiveFilm().getValue();
-        Calendar date = DateUtil.calendarFromTimeMillis(film.getCreated());
-        TimePickerDialog dpd = createTimePicker(date);
-        dpd.show(getActivity().getSupportFragmentManager(), "TimePickerDialog");
+        if (getActivity() != null) {
+            FilmRoll film = viewModel.getLiveFilm().getValue();
+            if (film != null) {
+                Calendar date = DateUtil.calendarFromTimeMillis(film.getCreated());
+                TimePickerDialog dpd = createTimePicker(date);
+                dpd.show(getActivity().getSupportFragmentManager(), "TimePickerDialog");
+            }
+        }
     }
 
     @Override
@@ -192,7 +199,7 @@ public class FilmEditForm extends FragmentWithDatePicker {
     private synchronized void onSave() {
         if(!saveClicked && validateFields()) {
             saveClicked = true;
-            viewModel.updateOrCreateFilm();
+            viewModel.updateOrCreateFilm(new DefaultDataSaveTaskListener(getContext()));
             if (mListener != null) {
                 mListener.onFormSubmit(viewModel.getLiveFilm().getValue());
             }
@@ -213,9 +220,11 @@ public class FilmEditForm extends FragmentWithDatePicker {
     }
 
     private void extractExtra() {
-        Bundle extras = getActivity().getIntent().getExtras();
-        if (extras != null) {
-            filmId = getActivity().getIntent().getStringExtra(StdExtras.EXTRA_ID);
+        if (getActivity() != null) {
+            Bundle extras = getActivity().getIntent().getExtras();
+            if (extras != null) {
+                filmId = getActivity().getIntent().getStringExtra(StdExtras.EXTRA_ID);
+            }
         }
     }
 

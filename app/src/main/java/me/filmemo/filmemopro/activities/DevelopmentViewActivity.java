@@ -15,6 +15,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.PreferenceManager;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.async.DefaultDataRemoveTaskListener;
 import me.filmemo.filmemopro.databinding.ContentDevelopmentViewBinding;
 import me.filmemo.filmemopro.db.DevelopmentInfo;
 import me.filmemo.filmemopro.model.DevelopmentInfoViewModel;
@@ -54,13 +55,12 @@ public class DevelopmentViewActivity extends SecondaryDrawerActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
-        switch (id) {
-            case R.id.edit:
-                edit();
-                return true;
-            case R.id.remove:
-                remove();
-                return true;
+        if (id == R.id.edit) {
+            edit();
+            return true;
+        } else if (id == R.id.remove) {
+            remove();
+            return true;
         }
         return super.onOptionsItemSelected(item);
     }
@@ -80,6 +80,7 @@ public class DevelopmentViewActivity extends SecondaryDrawerActivity {
         Intent intent = new Intent(DevelopmentViewActivity.this, EditDevelopmentActivity.class);
         intent.putExtra(StdExtras.EXTRA_ID, filmId);
         intent.putExtra(EditDevelopmentActivity.EXTRA_DEFAULT_ISO, getIntent().getStringExtra(EditDevelopmentActivity.EXTRA_DEFAULT_ISO));
+        //TODO startActivityForResult deprecated
         if (intent.resolveActivity(getPackageManager()) != null) {
             startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);
         }
@@ -94,7 +95,10 @@ public class DevelopmentViewActivity extends SecondaryDrawerActivity {
                     .setMessage("")
                     .setIcon(android.R.drawable.ic_dialog_alert)
                     .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
-                        viewModel.delete(developmentInfoLiveData.getValue());
+                        viewModel.delete(
+                                developmentInfoLiveData.getValue(),
+                                new DefaultDataRemoveTaskListener(getApplicationContext())
+                        );
                         finish();
                     })
                     .setNegativeButton(android.R.string.no, null).show();

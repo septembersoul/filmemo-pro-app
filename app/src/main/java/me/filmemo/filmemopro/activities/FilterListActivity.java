@@ -6,7 +6,6 @@ import android.view.MenuInflater;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.PopupMenu;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.ViewModelProvider;
@@ -18,6 +17,7 @@ import java.util.ArrayList;
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.activities.fragments.FilterEditSheetFragment;
 import me.filmemo.filmemopro.activities.fragments.FilterViewSheetFragment;
+import me.filmemo.filmemopro.async.DefaultDataRemoveTaskListener;
 import me.filmemo.filmemopro.db.Filter;
 import me.filmemo.filmemopro.model.FilterListViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
@@ -128,9 +128,8 @@ public class FilterListActivity extends AbstractTogglePlaceholderActivity implem
                 .setTitle(resources.getString(R.string.dlg_remove_filter))
                 .setMessage("")
                 .setIcon(android.R.drawable.ic_dialog_alert)
-                .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
-                    viewModel.delete(filter);
-                })
+                .setPositiveButton(android.R.string.yes, (dialog, whichButton)
+                        -> viewModel.delete(filter, new DefaultDataRemoveTaskListener(getApplicationContext())))
                 .setNegativeButton(android.R.string.no, null).show();
     }
 
@@ -146,13 +145,6 @@ public class FilterListActivity extends AbstractTogglePlaceholderActivity implem
 
     private void showEditFilterDialog(String filterId) {
         FilterEditSheetFragment fr = new FilterEditSheetFragment();
-        fr.setResultListener( result -> {
-            if (result)
-                Toast.makeText(
-                        getApplicationContext(),
-                        R.string.mess_data_saved,
-                        Toast.LENGTH_SHORT).show();
-        });
         if (!StringUtil.isBlank(filterId)) {
             Bundle bundle = new Bundle();
             bundle.putString(FilterEditSheetFragment.ARG_FILTER_ID, filterId);

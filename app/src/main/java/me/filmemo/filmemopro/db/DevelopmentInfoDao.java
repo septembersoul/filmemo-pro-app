@@ -14,7 +14,7 @@ import java.util.List;
  * Data access object for film development entries.
  */
 @Dao
-public interface DevelopmentInfoDao extends ICUDDao<DevelopmentInfo> {
+public interface DevelopmentInfoDao extends ICudDao<DevelopmentInfo> {
 
     @Query("SELECT * FROM film_development WHERE id = :id")
     LiveData<DevelopmentInfo> loadById(String id);

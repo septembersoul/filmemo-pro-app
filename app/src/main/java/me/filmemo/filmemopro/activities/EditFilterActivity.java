@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.activities.fragments.NameDescFormFragment;
+import me.filmemo.filmemopro.async.DefaultDataSaveTaskListener;
 import me.filmemo.filmemopro.db.Filter;
 import me.filmemo.filmemopro.model.FilterViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
@@ -14,6 +15,7 @@ import me.filmemo.filmemopro.util.StringUtil;
 /**
  * @deprecated
  */
+@Deprecated
 public class EditFilterActivity extends SecondaryDrawerActivity implements NameDescFormFragment.OnFormSubmitListener {
 
     private FilterViewModel model;
@@ -55,7 +57,7 @@ public class EditFilterActivity extends SecondaryDrawerActivity implements NameD
     @Override
     public void onFormSubmit(String title, String description) {
         updateFilter();
-        model.saveFilter();
+        model.saveFilter(new DefaultDataSaveTaskListener(getApplicationContext()));
         setResult(RESULT_OK);
         finish();
     }

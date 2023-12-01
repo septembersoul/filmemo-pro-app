@@ -9,7 +9,7 @@ import androidx.room.Update;
  *
  * @author Taras Kortunov 2019-03-06
  */
-public interface ICUDDao<T> {
+public interface ICudDao<T> {
 
     @Insert
     void insert(T... params);

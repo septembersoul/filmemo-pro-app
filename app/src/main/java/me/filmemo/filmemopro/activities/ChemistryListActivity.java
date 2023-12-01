@@ -6,7 +6,6 @@ import android.view.MenuInflater;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.PopupMenu;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
@@ -19,6 +18,7 @@ import java.util.ArrayList;
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.activities.fragments.ChemistryEditSheetFragment;
 import me.filmemo.filmemopro.activities.fragments.ChemistryViewSheetFragment;
+import me.filmemo.filmemopro.async.DefaultDataRemoveTaskListener;
 import me.filmemo.filmemopro.db.Chemistry;
 import me.filmemo.filmemopro.model.ChemistryListViewModel;
 import me.filmemo.filmemopro.view.ChemistryListRecyclerAdapter;
@@ -107,7 +107,7 @@ public class ChemistryListActivity extends AbstractTogglePlaceholderActivity imp
                 .setMessage("")
                 .setIcon(android.R.drawable.ic_dialog_alert)
                 .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
-                    viewModel.delete(item);
+                    viewModel.delete(item, new DefaultDataRemoveTaskListener(getApplicationContext()));
                 })
                 .setNegativeButton(android.R.string.no, null).show();
     }
@@ -144,13 +144,6 @@ public class ChemistryListActivity extends AbstractTogglePlaceholderActivity imp
 
     private void showEditDialog(@NonNull String id) {
         var fr = new ChemistryEditSheetFragment();
-        fr.setResultListener( result -> {
-            if (result)
-                Toast.makeText(
-                        getApplicationContext(),
-                        R.string.mess_data_saved,
-                        Toast.LENGTH_LONG).show();
-        });
         Bundle bundle = new Bundle();
         bundle.putString(ChemistryEditSheetFragment.ARG_ID, id);
         fr.setArguments(bundle);

@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.activities.fragments.LensEditSheetFragment;
 import me.filmemo.filmemopro.activities.fragments.LensViewSheetFragment;
+import me.filmemo.filmemopro.async.DefaultDataRemoveTaskListener;
 import me.filmemo.filmemopro.db.Lens;
 import me.filmemo.filmemopro.model.LensListViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
@@ -152,20 +153,13 @@ public class LensListActivity extends AbstractTogglePlaceholderActivity implemen
                 .setMessage("")
                 .setIcon(android.R.drawable.ic_dialog_alert)
                 .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
-                    viewModel.delete(lens);
+                    viewModel.delete(lens, new DefaultDataRemoveTaskListener(getApplicationContext()));
                 })
                 .setNegativeButton(android.R.string.no, null).show();
     }
 
     private void showEditLensDialog(String id) {
         LensEditSheetFragment fr = new LensEditSheetFragment();
-        fr.setResultListener( result -> {
-            if (result)
-                Toast.makeText(
-                        getApplicationContext(),
-                        R.string.mess_data_saved,
-                        Toast.LENGTH_SHORT).show();
-        });
         if (!StringUtil.isBlank(id)) {
             Bundle bundle = new Bundle();
             bundle.putString(LensEditSheetFragment.ARG_LENS_ID, id);

@@ -16,8 +16,8 @@ import me.filmemo.filmemopro.db.DB;
 import me.filmemo.filmemopro.db.DbResult;
 import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.db.Frame;
-import me.filmemo.filmemopro.db.ICUDDao;
 import me.filmemo.filmemopro.db.ICUDTaskCallback;
+import me.filmemo.filmemopro.db.ICudDao;
 
 /**
  * @author OneDX LLC
@@ -86,7 +86,7 @@ public class FrameListViewModel extends AndroidViewModel implements ICUDTaskCall
         }
 
         @Override
-        protected ICUDDao<Frame> getDao() {
+        protected ICudDao<Frame> getDao() {
             return getDb().frameDao();
         }
 

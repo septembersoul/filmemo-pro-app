@@ -6,25 +6,23 @@ package me.filmemo.filmemopro.model;
 import android.app.Application;
 
 import androidx.annotation.NonNull;
-import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import java.util.List;
 
-import me.filmemo.filmemopro.db.AbstractCUDAsyncTask;
+import me.filmemo.filmemopro.async.TaskRunner;
+import me.filmemo.filmemopro.db.AbstractCudTask;
 import me.filmemo.filmemopro.db.Chemistry;
-import me.filmemo.filmemopro.db.ChemistryCUDTask;
-import me.filmemo.filmemopro.db.DB;
+import me.filmemo.filmemopro.db.ChemistryTask;
 import me.filmemo.filmemopro.db.PrimaryKeyGenerator;
 import me.filmemo.filmemopro.util.StringUtil;
 
 /**
  * View model for chemistry items.
  */
-public class ChemistryEditViewModel extends AndroidViewModel {
+public class ChemistryEditViewModel extends BaseViewModelWithDatabase {
 
-    private final DB database;
     private LiveData<Chemistry> chemistry;
 
     /**
@@ -38,7 +36,6 @@ public class ChemistryEditViewModel extends AndroidViewModel {
 
     public ChemistryEditViewModel(@NonNull Application application) {
         super(application);
-        database = DB.getDatabase(getApplication());
     }
 
     public void init(String entryId) {
@@ -48,7 +45,7 @@ public class ChemistryEditViewModel extends AndroidViewModel {
                 Chemistry val = new Chemistry();
                 ((MutableLiveData) chemistry).setValue(val);
             } else {
-                chemistry = database.chemistryDao().loadById(entryId);
+                chemistry = getDatabase().chemistryDao().loadById(entryId);
             }
         }
     }
@@ -81,15 +78,18 @@ public class ChemistryEditViewModel extends AndroidViewModel {
         return chemistry;
     }
 
-    public void save() {
+    public void save(TaskRunner.TaskListener<Void> listener) {
         Chemistry value = chemistry.getValue();
         if(value != null) {
+            AbstractCudTask.Action action = StringUtil.isBlank(value.getId())
+                    ? AbstractCudTask.Action.CREATE : AbstractCudTask.Action.UPDATE;
             if (StringUtil.isBlank(value.getId())) {
                 value.setId(PrimaryKeyGenerator.nextKey());
-                new ChemistryCUDTask(database, AbstractCUDAsyncTask.Action.CREATE).execute(value);
-            } else {
-                new ChemistryCUDTask(database, AbstractCUDAsyncTask.Action.UPDATE).execute(value);
             }
+            getTaskRunner().executeAsync(
+                    new ChemistryTask(getDatabase(), action, new Chemistry[]{value}),
+                    listener
+            );
         }
     }
 }

@@ -13,7 +13,7 @@ import java.util.List;
  * @author OneDX LLC
  */
 @Dao
-public interface FrameDao extends ICUDDao<Frame> {
+public interface FrameDao extends ICudDao<Frame> {
 
     @Query("SELECT * FROM frames WHERE filmId=:filmId ORDER BY number ASC")
     LiveData<List<Frame>> framesForFilm(final String filmId);

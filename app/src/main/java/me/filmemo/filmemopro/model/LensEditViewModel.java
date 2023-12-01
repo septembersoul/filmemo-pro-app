@@ -3,29 +3,26 @@ package me.filmemo.filmemopro.model;
 import android.app.Application;
 
 import androidx.annotation.NonNull;
-import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
-import me.filmemo.filmemopro.db.AbstractCUDAsyncTask;
-import me.filmemo.filmemopro.db.DB;
+import me.filmemo.filmemopro.async.TaskRunner;
+import me.filmemo.filmemopro.db.AbstractCudTask;
 import me.filmemo.filmemopro.db.Lens;
-import me.filmemo.filmemopro.db.LensCUDTask;
+import me.filmemo.filmemopro.db.LensTask;
 import me.filmemo.filmemopro.db.PrimaryKeyGenerator;
 import me.filmemo.filmemopro.util.StringUtil;
 
 /**
  * @author Taras Kortunov 2019-05-30
  */
-public class LensEditViewModel extends AndroidViewModel {
+public class LensEditViewModel extends BaseViewModelWithDatabase {
 
     private LiveData<Lens> lens;
 //    private String lensId;
-    private DB database;
 
     public LensEditViewModel(@NonNull Application application) {
         super(application);
-        database = DB.getDatabase(application);
     }
 
     public void init(String lensId) {
@@ -35,7 +32,7 @@ public class LensEditViewModel extends AndroidViewModel {
                 Lens val = new Lens();
                 ((MutableLiveData) lens).setValue(val);
             } else {
-                lens = database.lensDao().loadById(lensId);
+                lens = getDatabase().lensDao().loadById(lensId);
             }
         }
     }
@@ -44,15 +41,17 @@ public class LensEditViewModel extends AndroidViewModel {
         return lens;
     }
 
-    public void saveLens() {
+    public void saveLens(TaskRunner.TaskListener<Void> listener) {
         Lens val = lens.getValue();
         if(val != null) {
+            AbstractCudTask<Lens> task;
             if (StringUtil.isBlank(val.getId())) {
                 val.setId(PrimaryKeyGenerator.nextKey());
-                new LensCUDTask(database, AbstractCUDAsyncTask.Action.CREATE).execute(val);
+                task = new LensTask(getDatabase(), AbstractCudTask.Action.CREATE, new Lens[]{val});
             } else {
-                new LensCUDTask(database, AbstractCUDAsyncTask.Action.UPDATE).execute(val);
+                task = new LensTask(getDatabase(), AbstractCudTask.Action.UPDATE, new Lens[]{val});
             }
+            getTaskRunner().executeAsync(task, listener);
         }
     }
 

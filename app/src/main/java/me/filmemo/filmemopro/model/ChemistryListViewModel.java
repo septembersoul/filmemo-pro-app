@@ -6,35 +6,35 @@ package me.filmemo.filmemopro.model;
 import android.app.Application;
 
 import androidx.annotation.NonNull;
-import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 
 import java.util.List;
 
-import me.filmemo.filmemopro.db.AbstractCUDAsyncTask;
+import me.filmemo.filmemopro.async.TaskRunner;
+import me.filmemo.filmemopro.db.AbstractCudTask;
 import me.filmemo.filmemopro.db.Chemistry;
-import me.filmemo.filmemopro.db.ChemistryCUDTask;
-import me.filmemo.filmemopro.db.DB;
+import me.filmemo.filmemopro.db.ChemistryTask;
 
 /**
  * View model for chemistry list activity.
  */
-public class ChemistryListViewModel extends AndroidViewModel {
+public class ChemistryListViewModel extends BaseViewModelWithDatabase {
 
-    private final LiveData<List<Chemistry>> list;
-    private final DB database;
+    private LiveData<List<Chemistry>> list;
 
     public ChemistryListViewModel(@NonNull Application application) {
         super(application);
-        database = DB.getDatabase(application);
-        list = database.chemistryDao().loadAll();
     }
 
     public LiveData<List<Chemistry>> getList() {
+        if (list == null) list = getDatabase().chemistryDao().loadAll();
         return list;
     }
 
-    public void delete(Chemistry item) {
-        new ChemistryCUDTask(database, AbstractCUDAsyncTask.Action.DELETE).execute(item);
+    public void delete(Chemistry item, TaskRunner.TaskListener<Void> listener) {
+        getTaskRunner().executeAsync(
+                new ChemistryTask(getDatabase(), AbstractCudTask.Action.DELETE, new Chemistry[]{item}),
+                listener
+        );
     }
 }

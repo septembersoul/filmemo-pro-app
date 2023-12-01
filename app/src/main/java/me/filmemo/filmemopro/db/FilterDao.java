@@ -13,7 +13,7 @@ import java.util.List;
  * @author The New Medical Product Server LLC
  */
 @Dao
-public interface FilterDao extends ICUDDao<Filter> {
+public interface FilterDao extends ICudDao<Filter> {
 
     @Query("SELECT * FROM filters ORDER BY title ASC")
     LiveData<List<Filter>> loadAll();

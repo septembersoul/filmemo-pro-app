@@ -20,9 +20,9 @@ import me.filmemo.filmemopro.HasTitle;
 public class Filter implements HasTitle, Serializable {
 
     @PrimaryKey @NonNull
-    private String id;
-    private String title;
-    private String description;
+    private String id = "";
+    private String title = "";
+    private String description = "";
 
     public Filter() {
     }
