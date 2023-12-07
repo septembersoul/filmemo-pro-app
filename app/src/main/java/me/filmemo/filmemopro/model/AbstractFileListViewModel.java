@@ -8,7 +8,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.documentfile.provider.DocumentFile;
-import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
@@ -16,11 +15,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 import me.filmemo.filmemopro.R;
-import me.filmemo.filmemopro.async.AbstractFileListLoader;
+import me.filmemo.filmemopro.async.AbstractFileListLoaderTask;
+import me.filmemo.filmemopro.async.TaskRunner;
+import me.filmemo.filmemopro.exception.StorageException;
 
-public abstract class AbstractFileListViewModel extends AndroidViewModel {
+public abstract class AbstractFileListViewModel extends BaseViewModel {
 
-    private MutableLiveData<List<DocumentFile>> fileList;
+    private final MutableLiveData<List<DocumentFile>> fileList;
 
     public AbstractFileListViewModel(@NonNull Application application) {
         super(application);
@@ -32,14 +33,32 @@ public abstract class AbstractFileListViewModel extends AndroidViewModel {
     }
 
     public void reloadFiles() {
-        try {
-            fileList.postValue( createFileListLoader().execute().get());
-        } catch (Exception e) {
-            Toast.makeText(getApplication(), getApplication().getResources()
-                    .getString(R.string.dlg_failed_load_file_list), Toast.LENGTH_LONG)
-                    .show();
-            e.printStackTrace();
-        }
+        getTaskRunner().executeAsync(
+                createFileListLoader(),
+                new TaskRunner.TaskListener<>() {
+                    @Override
+                    public void onTaskPreExecute() {
+                        //
+                    }
+
+                    @Override
+                    public void onTaskComplete(List<DocumentFile> result) {
+                        fileList.postValue(result);
+                    }
+
+                    @Override
+                    public void onTaskError(Throwable exception) {
+                        if (exception instanceof StorageException) {
+                            Toast.makeText(getApplication(), R.string.error_storage_dir_undefined, Toast.LENGTH_LONG).show();
+                        } else {
+                            Toast.makeText(getApplication(), getApplication().getResources()
+                                            .getString(R.string.dlg_failed_load_file_list), Toast.LENGTH_SHORT)
+                                    .show();
+                        }
+                        exception.printStackTrace();
+                    }
+                }
+        );
     }
 
     /**
@@ -49,7 +68,7 @@ public abstract class AbstractFileListViewModel extends AndroidViewModel {
      */
     public void removeFile(DocumentFile file) {
         List<DocumentFile> val = fileList.getValue();
-        if(val != null && val.contains(file)) {
+        if (val != null && val.contains(file)) {
             val.remove(file);
             fileList.postValue(val);
         }
@@ -59,6 +78,6 @@ public abstract class AbstractFileListViewModel extends AndroidViewModel {
         this.fileList.postValue(new ArrayList<>());
     }
 
-    protected abstract AbstractFileListLoader createFileListLoader();
+    protected abstract AbstractFileListLoaderTask createFileListLoader();
 
 }

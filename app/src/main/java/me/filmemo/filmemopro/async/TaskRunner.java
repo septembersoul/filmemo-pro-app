@@ -19,22 +19,22 @@ public class TaskRunner {
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     public interface TaskListener<Result> {
-        void onPreExecute();
-        void onComplete(Result result);
-        void onError(Throwable exception);
+        void onTaskPreExecute();
+        void onTaskComplete(Result result);
+        void onTaskError(Throwable exception);
     }
 
     public <Result> void executeAsync(@NonNull final Callable<Result> task, @Nullable final TaskListener<Result> listener) {
         executor.execute(() -> {
             if (listener != null)
-                handler.post(listener::onPreExecute);
+                handler.post(listener::onTaskPreExecute);
             try {
                 final Result result = task.call();
                 if (listener != null)
-                    handler.post(() -> listener.onComplete(result));
+                    handler.post(() -> listener.onTaskComplete(result));
             } catch (Exception ex) {
                 if (listener != null)
-                    handler.post(() -> listener.onError(ex));
+                    handler.post(() -> listener.onTaskError(ex));
             }
         });
     }

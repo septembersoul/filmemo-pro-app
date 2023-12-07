@@ -16,15 +16,14 @@ import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.activities.fragments.FrameEditForm;
 import me.filmemo.filmemopro.activities.fragments.ShutterLongDialogFragment;
 import me.filmemo.filmemopro.activities.fragments.ShutterShortDialogFragment;
-import me.filmemo.filmemopro.db.DbResult;
+import me.filmemo.filmemopro.async.TaskRunner;
 import me.filmemo.filmemopro.db.Frame;
 import me.filmemo.filmemopro.db.PrimaryKeyGenerator;
 import me.filmemo.filmemopro.model.FrameListViewModel;
-import me.filmemo.filmemopro.model.IViewModelListener;
 import me.filmemo.filmemopro.util.StringUtil;
 
 public class EditFramesActivity extends BaseActivity
-        implements IViewModelListener<DbResult>,
+        implements TaskRunner.TaskListener<Void>,
         ShutterShortDialogFragment.ShutterShortDialogListener,
         ShutterLongDialogFragment.ShutterLongDialogListener
 {
@@ -62,22 +61,35 @@ public class EditFramesActivity extends BaseActivity
     private int currentFrameIndex;
     private boolean initFrameWasOpened = false;
 
+    /**
+     * Task listener
+     * @see TaskRunner
+     */
     @Override
-    public void onWorkStarted() {
-//        waitDialogFragment.show(getSupportFragmentManager(), "WaitDialog");
+    public void onTaskPreExecute() {
+        // Do nothing
     }
 
+    /**
+     * Task listener
+     * @see TaskRunner
+     */
     @Override
-    public void onWorkFinished(DbResult result) {
-        if(result.getStatus() == DbResult.STATUS_SUCCESS) {
-            fragment.startColorAnimation(false);
-        } else {
-            fragment.startColorAnimation(true);
-            Toast.makeText(
-                    getApplicationContext(),
-                    R.string.mess_data_save_error,
-                    Toast.LENGTH_LONG).show();
-        }
+    public void onTaskComplete(Void unused) {
+        fragment.startColorAnimation(false);
+    }
+
+    /**
+     * Task listener
+     * @see TaskRunner
+     */
+    @Override
+    public void onTaskError(Throwable exception) {
+        fragment.startColorAnimation(true);
+        Toast.makeText(
+                getApplicationContext(),
+                R.string.mess_data_save_error,
+                Toast.LENGTH_LONG).show();
     }
 
     @Override
@@ -118,7 +130,6 @@ public class EditFramesActivity extends BaseActivity
 //        frameListModel = ViewModelProviders.of(this).get(FrameListViewModel.class);
         frameListModel = new ViewModelProvider(this).get(FrameListViewModel.class);
         frameListModel.init(filmId);
-        frameListModel.setModelListener(this);
         frameListModel.getFrames().observe(EditFramesActivity.this, frames -> {
             this.frames = frames;
             updateFabVisibility();
@@ -238,9 +249,9 @@ public class EditFramesActivity extends BaseActivity
                 if (StringUtil.isBlank(currentFrame.getId())) {
                     currentFrame.setId(PrimaryKeyGenerator.nextKey());
 //                    currentFrame.setCreated(System.currentTimeMillis());
-                    frameListModel.add(currentFrame);
+                    frameListModel.add(currentFrame, this);
                 } else {
-                    frameListModel.update(currentFrame);
+                    frameListModel.update(currentFrame, this);
                 }
                 if (frames.size() > currentFrameIndex + 1) {
                     switchToNextExistentFrame();

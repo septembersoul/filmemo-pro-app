@@ -1,18 +1,23 @@
 package me.filmemo.filmemopro.async;
-
-import android.content.Context;
+/*
+ * Created by Taras Kortunov on 01.12.2023.
+ */
 
 import androidx.documentfile.provider.DocumentFile;
 
 import me.filmemo.filmemopro.Constants;
 import me.filmemo.filmemopro.exception.StorageException;
+import me.filmemo.filmemopro.util.StorageManager;
 
-public class BackupFileListLoader extends AbstractFileListLoader {
+public class BackupFileListLoaderTask extends AbstractFileListLoaderTask {
 
-    public BackupFileListLoader(Context context) {
-        super(context);
+    public BackupFileListLoaderTask(StorageManager storageManager) {
+        super(storageManager);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected boolean testFile(DocumentFile file) {
         if(file != null && file.getName() != null) {
@@ -23,6 +28,9 @@ public class BackupFileListLoader extends AbstractFileListLoader {
         return false;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected DocumentFile sourceDir() throws StorageException {
         return getStorageManager().getBackupDir();

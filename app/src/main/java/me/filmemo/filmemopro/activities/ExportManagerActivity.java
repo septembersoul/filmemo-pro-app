@@ -170,6 +170,7 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
         try {
             file.delete();
             viewModel.removeFile(file);
+            Toast.makeText(getApplicationContext(), R.string.mess_file_removed, Toast.LENGTH_SHORT).show();
         } catch (Exception ex) {
             Toast.makeText(getApplicationContext(), R.string.error_rm_file_failed, Toast.LENGTH_SHORT).show();
         }

@@ -7,8 +7,9 @@ import android.app.Application;
 
 import androidx.annotation.NonNull;
 
-import me.filmemo.filmemopro.async.AbstractFileListLoader;
-import me.filmemo.filmemopro.async.ExportFileListLoader;
+import me.filmemo.filmemopro.async.AbstractFileListLoaderTask;
+import me.filmemo.filmemopro.async.ExportFileListLoaderTask;
+import me.filmemo.filmemopro.util.StorageManager;
 
 /**
  * View model for exported file list.
@@ -20,8 +21,8 @@ public class ExportFileListViewModel extends AbstractFileListViewModel {
     }
 
     @Override
-    protected AbstractFileListLoader createFileListLoader() {
-        return new ExportFileListLoader(getApplication().getApplicationContext());
+    protected AbstractFileListLoaderTask createFileListLoader() {
+        return new ExportFileListLoaderTask(new StorageManager(getApplication()));
     }
 
 }

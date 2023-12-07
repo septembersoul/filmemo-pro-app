@@ -17,16 +17,16 @@ public class DefaultDataRemoveTaskListener implements TaskRunner.TaskListener<Vo
     }
 
     @Override
-    public void onPreExecute() {}
+    public void onTaskPreExecute() {}
 
     @Override
-    public void onComplete(Void ___) {
+    public void onTaskComplete(Void ___) {
         Toast.makeText(context, R.string.mess_data_removed, Toast.LENGTH_SHORT)
                 .show();
     }
 
     @Override
-    public void onError(Throwable exception) {
+    public void onTaskError(Throwable exception) {
         String mess = context.getString(R.string.mess_data_save_error)
                 + ": " + exception.getMessage();
         Toast.makeText(context, mess, Toast.LENGTH_LONG).show();

@@ -48,6 +48,7 @@
     </string>
     <string name="mess_data_saved">Data successfully saved</string>
     <string name="mess_data_removed">Data successfully removed</string>
+    <string name="mess_file_removed">File successfully removed</string>
     <string name="menu_view">View</string>
     <string name="menu_edit">Edit</string>
     <string name="menu_remove">Remove</string>

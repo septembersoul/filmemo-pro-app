@@ -4,8 +4,9 @@ import android.app.Application;
 
 import androidx.annotation.NonNull;
 
-import me.filmemo.filmemopro.async.AbstractFileListLoader;
-import me.filmemo.filmemopro.async.BackupFileListLoader;
+import me.filmemo.filmemopro.async.AbstractFileListLoaderTask;
+import me.filmemo.filmemopro.async.BackupFileListLoaderTask;
+import me.filmemo.filmemopro.util.StorageManager;
 
 /**
  * View model for backup file list
@@ -17,7 +18,7 @@ public class BackupListViewModel extends AbstractFileListViewModel {
     }
 
     @Override
-    protected AbstractFileListLoader createFileListLoader() {
-        return new BackupFileListLoader(getApplication().getApplicationContext());
+    protected AbstractFileListLoaderTask createFileListLoader() {
+        return new BackupFileListLoaderTask(new StorageManager(getApplication()));
     }
 }
