@@ -1,84 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
-                                    xmlns:app="http://schemas.android.com/apk/res-auto"
-                                    xmlns:card_view="http://schemas.android.com/tools"
-                                    android:layout_height="wrap_content"
-                                    android:layout_width="match_parent"
-                                    app:cardCornerRadius="0dp"
-                                    app:cardElevation="2dp"
-                                    card_view:cardBackgroundColor="@android:color/white"
-                                    android:layout_marginStart="@dimen/card_list_margin_horiz"
-                                    android:layout_marginEnd="@dimen/card_list_margin_horiz"
-                                    android:layout_marginTop="@dimen/card_list_margin_vert"
-                                    android:layout_marginBottom="@dimen/card_list_margin_vert">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:card_view="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/card_list_margin_horiz"
+    android:layout_marginTop="@dimen/card_list_margin_vert"
+    android:layout_marginEnd="@dimen/card_list_margin_horiz"
+    android:layout_marginBottom="@dimen/card_list_margin_vert"
+    app:cardCornerRadius="0dp"
+    app:cardElevation="2dp"
+    card_view:cardBackgroundColor="@android:color/white">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="?android:attr/selectableItemBackground">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?android:attr/selectableItemBackground">
 
         <ImageButton
-                android:id="@+id/menuButton"
-                android:layout_width="wrap_content"
-                android:layout_height="0dp"
-                app:srcCompat="@drawable/ic_more_vert_black_24dp"
-                android:contentDescription="context menu"
-                android:onClick="showPopup" app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                android:background="?android:selectableItemBackground" android:paddingStart="2dp"
-                android:paddingEnd="2dp"/>
+            android:id="@+id/menuButton"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:background="?android:selectableItemBackground"
+            android:contentDescription="context menu"
+            android:onClick="showPopup"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_more_vert_black_24dp" />
 
         <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:id="@+id/filmDateText"
-                app:layout_constraintTop_toTopOf="parent"
-                android:layout_marginTop="8dp" app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginStart="8dp"
-                android:textStyle="bold" card_view:text="2018-11-12" android:textSize="@dimen/txt_large"/>
+            android:id="@+id/filmDateText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:textSize="@dimen/txt_large"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            card_view:text="2018-11-12" />
+
         <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:id="@+id/filmDescText"
-                android:ellipsize="end" android:maxLines="1"
-                app:layout_constraintStart_toEndOf="@+id/filmDateText"
-                android:layout_marginStart="8dp" app:layout_constraintEnd_toStartOf="@+id/menuButton"
-                android:layout_marginEnd="8dp" app:layout_constraintTop_toTopOf="parent"
-                android:layout_marginTop="8dp"
-                android:textSize="@dimen/txt_large" card_view:text="Balaklava - Simeiz"/>
+            android:id="@+id/filmDescText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="@dimen/txt_large"
+            app:layout_constraintEnd_toStartOf="@+id/menuButton"
+            app:layout_constraintStart_toEndOf="@+id/filmDateText"
+            app:layout_constraintTop_toTopOf="parent"
+            card_view:text="Balaklava - Simeiz" />
+
         <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/filmTypeText" android:layout_marginTop="8dp"
-                app:layout_constraintTop_toBottomOf="@+id/filmDateText" app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginStart="8dp" app:layout_constraintBottom_toBottomOf="parent"
-                android:layout_marginBottom="8dp" android:maxLines="1" android:textStyle="bold" card_view:text="135"/>
+            android:id="@+id/filmTypeText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:maxLines="1"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/filmDateText"
+            card_view:text="135" />
+
         <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/filmNameText" app:layout_constraintStart_toEndOf="@+id/filmTypeText"
-                android:layout_marginStart="8dp" android:layout_marginTop="8dp"
-                app:layout_constraintTop_toBottomOf="@+id/filmDateText"
-                app:layout_constraintBottom_toBottomOf="parent" android:layout_marginBottom="8dp" android:maxLines="1"
-                card_view:text="Ilford PANF+" android:ellipsize="end"/>
+            android:id="@+id/filmNameText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/filmTypeText"
+            app:layout_constraintTop_toBottomOf="@+id/filmDateText"
+            card_view:text="Ilford PANF+" />
+
         <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:id="@+id/filmIsoText"
-                android:layout_marginTop="8dp"
-                app:layout_constraintTop_toBottomOf="@+id/filmDescText"
-                app:layout_constraintEnd_toStartOf="@+id/menuButton"
-                android:layout_marginEnd="8dp" android:maxLines="1" android:ellipsize="end"
-                app:layout_constraintStart_toEndOf="@+id/labelISO" android:layout_marginStart="8dp"
-                card_view:text="400"/>
+            android:id="@+id/filmIsoText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:layout_constraintEnd_toStartOf="@+id/menuButton"
+            app:layout_constraintStart_toEndOf="@+id/labelISO"
+            app:layout_constraintTop_toBottomOf="@+id/filmDescText"
+            card_view:text="400" />
+
         <TextView
-                android:text="@string/label_iso"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/labelISO" app:layout_constraintStart_toEndOf="@+id/filmNameText"
-                android:layout_marginStart="8dp" android:layout_marginTop="8dp"
-                app:layout_constraintTop_toBottomOf="@+id/filmDateText" android:textStyle="bold"/>
+            android:id="@+id/labelISO"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/label_iso"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@+id/filmNameText"
+            app:layout_constraintTop_toBottomOf="@+id/filmDateText" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

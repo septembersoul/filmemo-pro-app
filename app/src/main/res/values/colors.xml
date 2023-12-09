@@ -16,4 +16,6 @@
     <color name="bgSuccess">#9FF8C8</color>
     <color name="bgError">#FFA3A3</color>
     <color name="colorWhite">#FFFFFF</color>
+
+    <color name="textSecondaryDark">#E8E8E8</color>
 </resources>
