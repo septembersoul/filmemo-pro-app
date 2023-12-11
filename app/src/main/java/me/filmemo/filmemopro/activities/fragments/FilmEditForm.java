@@ -42,6 +42,7 @@ import me.filmemo.filmemopro.util.StringUtil;
  * to handle interaction events.
  * create an instance of this fragment.
  */
+@Deprecated
 public class FilmEditForm extends FragmentWithDatePicker {
 
     private Spinner typeSelect;
@@ -149,7 +150,7 @@ public class FilmEditForm extends FragmentWithDatePicker {
             FilmRoll film = viewModel.getLiveFilm().getValue();
             if (film != null) {
                 Calendar date = DateUtil.calendarFromTimeMillis(film.getCreated());
-                DatePickerDialog dpd = createDatePicker(date);
+                DatePickerDialog dpd = getDatePickerManager().createDatePicker(date);
                 dpd.show(getActivity().getSupportFragmentManager(), "DatePickerDialog");
             }
         }
@@ -160,7 +161,7 @@ public class FilmEditForm extends FragmentWithDatePicker {
             FilmRoll film = viewModel.getLiveFilm().getValue();
             if (film != null) {
                 Calendar date = DateUtil.calendarFromTimeMillis(film.getCreated());
-                TimePickerDialog dpd = createTimePicker(date);
+                TimePickerDialog dpd = getDatePickerManager().createTimePicker(date);
                 dpd.show(getActivity().getSupportFragmentManager(), "TimePickerDialog");
             }
         }

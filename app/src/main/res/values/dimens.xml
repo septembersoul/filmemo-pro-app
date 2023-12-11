@@ -29,4 +29,5 @@
     <dimen name="txt_large">18sp</dimen>
     <dimen name="txt_xlarge">20sp</dimen>
     <dimen name="txt_xxlarge">22sp</dimen>
+    <dimen name="txt_xxxlarge">24sp</dimen>
 </resources>

@@ -1,306 +1,439 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:tools="http://schemas.android.com/tools"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:android="http://schemas.android.com/apk/res/android">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-        <import type="android.view.View"/>
-        <variable name="model" type="me.filmemo.filmemopro.model.FrameViewModel"/>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="model"
+            type="me.filmemo.filmemopro.model.FrameViewModel" />
     </data>
 
-    <androidx.core.widget.NestedScrollView
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:id="@+id/frameNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/circle_frame_num"
+            android:gravity="center"
+            android:maxLines="2"
+            android:text="@{`` + model.liveFrame.number}"
+            android:textColor="@color/frameNumberText"
+            android:textSize="@dimen/txt_xxxlarge"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@id/barrier11"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="36" />
+
+        <TextView
+            android:id="@+id/dateText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:background="@drawable/background_rounded_chip"
+            android:text="@{model.date}"
+            android:textColor="@color/textSecondaryDark"
+            android:textSize="@dimen/txt_normal"
+            app:layout_constraintBottom_toBottomOf="@+id/frameNumber"
+            app:layout_constraintStart_toEndOf="@+id/frameNumber"
+            app:layout_constraintTop_toTopOf="@+id/frameNumber"
+            tools:text="2018-01-01 13:00" />
+
+        <!--            <TextView-->
+        <!--                    android:text="@{model.liveFrame.timeZoneId}"-->
+        <!--                    android:layout_width="wrap_content"-->
+        <!--                    android:layout_height="wrap_content"-->
+        <!--                    android:id="@+id/timeText" app:layout_constraintStart_toEndOf="@+id/frameNumber"-->
+        <!--                    android:layout_marginStart="16dp"-->
+        <!--                    android:textSize="@dimen/txt_normal"-->
+        <!--                    app:layout_constraintBottom_toBottomOf="@+id/frameNumber"-->
+        <!--                    android:layout_marginBottom="2dp" tools:text="Europe/Moscow"/>-->
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrier11"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="frameNumber,dateText"
+            tools:layout_editor_absoluteY="675dp" />
+
+        <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
-        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:layout_constrainedHeight="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/barrier11"
+            app:layout_constraintVertical_bias="0.0">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                tools:context=".activities.FrameViewActivity">
+                android:layout_height="match_parent">
 
-            <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:maxLines="2"
-                    android:textSize="22sp"
-                    android:background="@drawable/circle_frame_num"
-                    android:textColor="@color/frameNumberText"
-                    android:gravity="center"
-                    android:id="@+id/frameNumber"
-                    android:textStyle="bold"
-                    android:text="@{`` + model.liveFrame.number}"
-                    android:layout_marginTop="16dp"
+                <ImageView
+                    android:id="@+id/imageView2"
+                    android:layout_width="@dimen/icon_large"
+                    android:layout_height="@dimen/icon_large"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginTop="8dp"
+                    android:contentDescription="@string/label_shutter"
+                    app:layout_constraintStart_toEndOf="@+id/apertureText"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginBottom="8dp" app:layout_constraintBottom_toTopOf="@+id/barrier11"
-                    tools:text="12"/>
+                    app:srcCompat="@drawable/ic_timer_24dp"
+                    app:tint="@color/colorPrimaryDark" />
 
-            <TextView
-                    android:text="@{model.date}"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/dateText"
-                    app:layout_constraintStart_toEndOf="@+id/frameNumber"
-                    android:layout_marginStart="16dp"
-                    android:textSize="@dimen/txt_normal" app:layout_constraintTop_toTopOf="@+id/frameNumber"
-                    android:layout_marginTop="2dp" tools:text="2018-01-01"/>
-            <TextView
-                    android:text="@{model.liveFrame.timeZoneId}"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/timeText" app:layout_constraintStart_toEndOf="@+id/frameNumber"
-                    android:layout_marginStart="16dp"
-                    android:textSize="@dimen/txt_normal"
-                    app:layout_constraintBottom_toBottomOf="@+id/frameNumber"
-                    android:layout_marginBottom="2dp" tools:text="Europe/Moscow"/>
-
-            <androidx.constraintlayout.widget.Barrier android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                                android:id="@+id/barrier11" app:barrierDirection="bottom"
-                                                app:constraint_referenced_ids="frameNumber,dateText,timeText"
-                                                tools:layout_editor_absoluteY="675dp"/>
-
-            <ImageView
-                android:id="@+id/imageView2"
-                android:layout_width="@dimen/icon_large"
-                android:layout_height="@dimen/icon_large"
-                android:layout_marginStart="12dp"
-                android:layout_marginTop="24dp"
-                android:tint="@color/colorPrimaryDark"
-                app:layout_constraintStart_toEndOf="@+id/apertureText"
-                app:layout_constraintTop_toTopOf="@+id/barrier11"
-                app:srcCompat="@drawable/ic_timer_24dp" />
-            <TextView
-                    android:text="@{model.liveFrame.shutterSpeed}"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                <TextView
                     android:id="@+id/shutterSpeedText"
-                    app:layout_constraintTop_toTopOf="@+id/imageView2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@{model.liveFrame.shutterSpeed}"
+                    android:textSize="@dimen/txt_large"
                     app:layout_constraintBottom_toBottomOf="@+id/imageView2"
-                    app:layout_constraintVertical_bias="0.523" app:layout_constraintStart_toEndOf="@+id/imageView2"
-                    android:layout_marginStart="8dp" tools:text="1/4000" android:textSize="@dimen/txt_normal"/>
+                    app:layout_constraintStart_toEndOf="@+id/imageView2"
+                    app:layout_constraintTop_toTopOf="@+id/imageView2"
+                    app:layout_constraintVertical_bias="0.523"
+                    tools:text="1/4000" />
 
-            <ImageView
-                android:id="@+id/imageView6"
-                android:layout_width="@dimen/icon_large"
-                android:layout_height="@dimen/icon_large"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="24dp"
-                android:tint="@color/colorPrimaryDark"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/barrier11"
-                app:srcCompat="@drawable/ic_apert_24dp" />
-            <TextView
-                    android:text='@{"f/"+model.liveFrame.aperture}'
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                <ImageView
+                    android:id="@+id/imageView6"
+                    android:layout_width="@dimen/icon_large"
+                    android:layout_height="@dimen/icon_large"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:contentDescription="@string/label_aperture"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ic_apert_24dp"
+                    app:tint="@color/colorPrimaryDark" />
+
+                <TextView
                     android:id="@+id/apertureText"
-                    app:layout_constraintBottom_toBottomOf="@+id/imageView6"
-                    app:layout_constraintTop_toTopOf="@+id/imageView6"
-                    app:layout_constraintVertical_bias="0.523" app:layout_constraintStart_toEndOf="@+id/imageView6"
-                    android:layout_marginStart="8dp" tools:text="f/8" android:textSize="@dimen/txt_normal"/>
-
-            <ImageView
-                android:id="@+id/imageView9"
-                android:layout_width="@dimen/icon_large"
-                android:layout_height="@dimen/icon_large"
-                android:layout_marginStart="12dp"
-                android:layout_marginTop="24dp"
-                android:tint="@color/colorPrimaryDark"
-                app:layout_constraintStart_toEndOf="@+id/shutterSpeedText"
-                app:layout_constraintTop_toTopOf="@+id/barrier11"
-                app:srcCompat="@drawable/ic_focal_len_24dp" />
-            <TextView
-                    android:text='@{model.liveFrame.focus + "mm"}'
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text='@{"f/"+model.liveFrame.aperture}'
+                    android:textSize="@dimen/txt_large"
+                    app:layout_constraintBottom_toBottomOf="@+id/imageView6"
+                    app:layout_constraintStart_toEndOf="@+id/imageView6"
+                    app:layout_constraintTop_toTopOf="@+id/imageView6"
+                    app:layout_constraintVertical_bias="0.523"
+                    tools:text="f/8" />
+
+                <ImageView
+                    android:id="@+id/imageView9"
+                    android:layout_width="@dimen/icon_large"
+                    android:layout_height="@dimen/icon_large"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginTop="8dp"
+                    android:contentDescription="@string/label_focus"
+                    app:layout_constraintStart_toEndOf="@+id/shutterSpeedText"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ic_focal_len_24dp"
+                    app:tint="@color/colorPrimaryDark" />
+
+                <TextView
                     android:id="@+id/focalLengthText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text='@{model.liveFrame.focus + "mm"}'
+                    android:textSize="@dimen/txt_large"
                     app:layout_constraintBottom_toBottomOf="@+id/imageView9"
+                    app:layout_constraintStart_toEndOf="@+id/imageView9"
                     app:layout_constraintTop_toTopOf="@+id/imageView9"
-                    app:layout_constraintVertical_bias="0.523" app:layout_constraintStart_toEndOf="@+id/imageView9"
-                    android:layout_marginStart="8dp" tools:text="300mm" android:textSize="@dimen/txt_normal"/>
-            <androidx.constraintlayout.widget.Barrier android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                                android:id="@+id/underShutter" app:barrierDirection="bottom"
-                                                tools:layout_editor_absoluteY="602dp"
-                                                app:constraint_referenced_ids="apertureText,shutterSpeedText,imageView9,imageView6,focalLengthText,imageView2"/>
+                    app:layout_constraintVertical_bias="0.523"
+                    tools:text="300mm" />
 
-            <ImageView
-                android:id="@+id/imageView10"
-                android:layout_width="@dimen/icon_large"
-                android:layout_height="@dimen/icon_large"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="16dp"
-                android:tint="@color/colorPrimaryDark"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/underShutter"
-                app:srcCompat="@drawable/ic_camera_24dp" />
-            <TextView
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/underShutter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="apertureText,shutterSpeedText,imageView9,imageView6,focalLengthText,imageView2"
+                    tools:layout_editor_absoluteY="602dp" />
+
+                <ImageView
+                    android:id="@+id/imageView10"
+                    android:layout_width="@dimen/icon_large"
+                    android:layout_height="@dimen/icon_large"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="16dp"
+                    android:contentDescription="@string/label_camera"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/underShutter"
+                    app:srcCompat="@drawable/ic_camera_24dp"
+                    app:tint="@color/colorPrimaryDark" />
+
+                <TextView
+                    android:id="@+id/cameraNameText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:ellipsize="end"
+                    android:lines="1"
                     android:text='@{model.liveFrame.camera != "" ? model.liveFrame.camera : "----"}'
+                    android:textSize="@dimen/txt_large"
+                    app:layout_constraintBottom_toBottomOf="@+id/imageView10"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="@+id/imageView10"
+                    app:layout_constraintTop_toTopOf="@+id/imageView10"
+                    tools:text="Dynax" />
+
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/underCamera"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="cameraNameText,imageView10"
+                    tools:layout_editor_absoluteY="602dp" />
+
+                <ImageView
+                    android:id="@+id/imageView11"
+                    android:layout_width="@dimen/icon_large"
+                    android:layout_height="@dimen/icon_large"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="16dp"
+                    android:contentDescription="@string/label_lens"
+                    android:rotation="-90"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/underCamera"
+                    app:srcCompat="@drawable/ic_focal_len_24dp"
+                    app:tint="@color/colorPrimaryDark" />
+
+                <TextView
+                    android:id="@+id/lensNameText"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:id="@+id/cameraNameText" app:layout_constraintStart_toEndOf="@+id/imageView10"
-                    android:layout_marginStart="8dp" app:layout_constraintBottom_toBottomOf="@+id/imageView10"
-                    app:layout_constraintTop_toTopOf="@+id/imageView10" app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_marginEnd="8dp" app:layout_constraintHorizontal_bias="0.0" android:lines="1"
-                    android:ellipsize="end" tools:text="Dynax" android:textSize="@dimen/txt_normal"/>
-            <androidx.constraintlayout.widget.Barrier android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                                android:id="@+id/underCamera" app:barrierDirection="bottom"
-                                                tools:layout_editor_absoluteY="602dp"
-                                                app:constraint_referenced_ids="cameraNameText,imageView10"/>
-
-            <ImageView
-                android:id="@+id/imageView11"
-                android:layout_width="@dimen/icon_large"
-                android:layout_height="@dimen/icon_large"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="16dp"
-                android:rotation="-90"
-                android:tint="@color/colorPrimaryDark"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/underCamera"
-                app:srcCompat="@drawable/ic_focal_len_24dp" />
-            <TextView
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:ellipsize="end"
+                    android:lines="1"
                     android:text='@{model.liveFrame.lens != "" ? model.liveFrame.lens : "----"}'
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/lensNameText" app:layout_constraintStart_toEndOf="@+id/imageView11"
-                    android:layout_marginStart="8dp" app:layout_constraintTop_toTopOf="@+id/imageView11"
-                    app:layout_constraintBottom_toBottomOf="@+id/imageView11" android:layout_marginBottom="8dp"
-                    app:layout_constraintEnd_toEndOf="parent" android:layout_marginEnd="8dp" android:ellipsize="end"
-                    android:lines="1" tools:text="Rokkor 50mm" android:textSize="@dimen/txt_normal"/>
-            <androidx.constraintlayout.widget.Barrier android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                                android:id="@+id/underLens" app:barrierDirection="bottom"
-                                                tools:layout_editor_absoluteY="602dp"
-                                                app:constraint_referenced_ids="imageView11,lensNameText"/>
+                    android:textSize="@dimen/txt_large"
+                    app:layout_constraintBottom_toBottomOf="@+id/imageView11"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/imageView11"
+                    app:layout_constraintTop_toTopOf="@+id/imageView11"
+                    tools:text="Rokkor 50mm" />
 
-            <ImageView
-                android:id="@+id/imageView12"
-                android:layout_width="@dimen/icon_large"
-                android:layout_height="@dimen/icon_large"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="16dp"
-                android:tint="@color/colorPrimaryDark"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/underLens"
-                app:srcCompat="@drawable/ic_photo_filter_24dp" />
-            <TextView
-                    android:text="@{model.filter1}"
-                    android:layout_width="0dp"
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/underLens"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="imageView11,lensNameText"
+                    tools:layout_editor_absoluteY="602dp" />
+
+                <ImageView
+                    android:id="@+id/imageView12"
+                    android:layout_width="@dimen/icon_large"
+                    android:layout_height="@dimen/icon_large"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="16dp"
+                    android:contentDescription="@string/label_filter"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/underLens"
+                    app:srcCompat="@drawable/ic_photo_filter_24dp"
+                    app:tint="@color/colorPrimaryDark" />
+
+                <TextView
                     android:id="@+id/filter1Text"
-                    app:layout_constraintTop_toTopOf="@+id/imageView12"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:ellipsize="end"
+                    android:lines="1"
+                    android:text="@{model.filter1}"
+                    android:textSize="@dimen/txt_large"
                     app:layout_constraintBottom_toBottomOf="@+id/imageView12"
-                    app:layout_constraintStart_toEndOf="@+id/imageView12" android:layout_marginStart="8dp"
-                    app:layout_constraintEnd_toEndOf="parent" android:layout_marginEnd="8dp" android:ellipsize="end"
-                    android:lines="1" tools:text="Manfrotto ND500" android:textSize="@dimen/txt_normal"/>
-            <androidx.constraintlayout.widget.Group android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                              android:id="@+id/filter1Group"
-                                              app:constraint_referenced_ids="filter1Text,imageView12"
-                                              android:visibility="@{model.filter1Visible ? View.VISIBLE : View.GONE}"/>
-            <androidx.constraintlayout.widget.Barrier android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                                android:id="@+id/underFilter1" app:barrierDirection="bottom"
-                                                tools:layout_editor_absoluteY="602dp"
-                                                app:constraint_referenced_ids="filter1Text,imageView12"/>
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/imageView12"
+                    app:layout_constraintTop_toTopOf="@+id/imageView12"
+                    tools:text="Manfrotto ND500" />
 
-            <ImageView
-                android:id="@+id/imageView13"
-                android:layout_width="@dimen/icon_large"
-                android:layout_height="@dimen/icon_large"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="16dp"
-                android:tint="@color/colorPrimaryDark"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/underFilter1"
-                app:srcCompat="@drawable/ic_photo_filter_24dp" />
-            <TextView
+                <androidx.constraintlayout.widget.Group
+                    android:id="@+id/filter1Group"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="@{model.filter1Visible ? View.VISIBLE : View.GONE}"
+                    app:constraint_referenced_ids="filter1Text,imageView12" />
+
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/underFilter1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="filter1Text,imageView12"
+                    tools:layout_editor_absoluteY="602dp" />
+
+                <ImageView
+                    android:id="@+id/imageView13"
+                    android:layout_width="@dimen/icon_large"
+                    android:layout_height="@dimen/icon_large"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="16dp"
+                    android:contentDescription="@string/label_filter"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/underFilter1"
+                    app:srcCompat="@drawable/ic_photo_filter_24dp"
+                    app:tint="@color/colorPrimaryDark" />
+
+                <TextView
+                    android:id="@+id/filter2Text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:ellipsize="end"
+                    android:lines="1"
                     android:text="@{model.filter2}"
+                    android:textSize="@dimen/txt_large"
+                    app:layout_constraintBottom_toBottomOf="@+id/imageView13"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/imageView13"
+                    app:layout_constraintTop_toTopOf="@+id/imageView13" />
+
+                <androidx.constraintlayout.widget.Group
+                    android:id="@+id/filter2Group"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="@{model.filter2Visible ? View.VISIBLE : View.GONE}"
+                    app:constraint_referenced_ids="filter2Text,imageView13" />
+
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/underFilter2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="filter2Text,imageView13"
+                    tools:layout_editor_absoluteY="602dp" />
+
+                <ImageView
+                    android:id="@+id/imageView14"
+                    android:layout_width="@dimen/icon_large"
+                    android:layout_height="@dimen/icon_large"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="16dp"
+                    android:contentDescription="@string/label_filter"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/underFilter2"
+                    app:srcCompat="@drawable/ic_photo_filter_24dp"
+                    app:tint="@color/colorPrimaryDark" />
+
+                <TextView
+                    android:id="@+id/filter3Text"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:id="@+id/filter2Text" app:layout_constraintStart_toEndOf="@+id/imageView13"
-                    android:layout_marginStart="8dp" app:layout_constraintTop_toTopOf="@+id/imageView13"
-                    android:layout_marginTop="8dp" app:layout_constraintBottom_toBottomOf="@+id/imageView13"
-                    android:layout_marginBottom="8dp" app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="8dp"
-                    android:lines="1" android:ellipsize="end" android:textSize="@dimen/txt_normal"/>
-            <androidx.constraintlayout.widget.Group android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                              android:id="@+id/filter2Group"
-                                              app:constraint_referenced_ids="filter2Text,imageView13"
-                                              android:visibility="@{model.filter2Visible ? View.VISIBLE : View.GONE}"/>
-            <androidx.constraintlayout.widget.Barrier android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                                android:id="@+id/underFilter2" app:barrierDirection="bottom"
-                                                tools:layout_editor_absoluteY="602dp"
-                                                app:constraint_referenced_ids="filter2Text,imageView13"/>
-
-            <ImageView
-                android:id="@+id/imageView14"
-                android:layout_width="@dimen/icon_large"
-                android:layout_height="@dimen/icon_large"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="16dp"
-                android:tint="@color/colorPrimaryDark"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/underFilter2"
-                app:srcCompat="@drawable/ic_photo_filter_24dp" />
-            <TextView
+                    android:layout_marginBottom="8dp"
+                    android:ellipsize="end"
+                    android:lines="1"
                     android:text="@{model.filter3}"
+                    android:textSize="@dimen/txt_large"
+                    app:layout_constraintBottom_toBottomOf="@+id/imageView14"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/imageView14"
+                    app:layout_constraintTop_toTopOf="@+id/imageView14" />
+
+                <androidx.constraintlayout.widget.Group
+                    android:id="@+id/filter3Group"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="@{model.filter3Visible ? View.VISIBLE : View.GONE}"
+                    app:constraint_referenced_ids="filter3Text,imageView14" />
+
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/underFilter3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="filter3Text,imageView14"
+                    tools:layout_editor_absoluteY="602dp" />
+
+                <ImageView
+                    android:id="@+id/imageView15"
+                    android:layout_width="@dimen/icon_large"
+                    android:layout_height="@dimen/icon_large"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="16dp"
+                    android:contentDescription="@string/label_filter"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/underFilter3"
+                    app:srcCompat="@drawable/ic_photo_filter_24dp"
+                    app:tint="@color/colorPrimaryDark" />
+
+                <TextView
+                    android:id="@+id/filter4Text"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:id="@+id/filter3Text" app:layout_constraintStart_toEndOf="@+id/imageView14"
-                    android:layout_marginStart="8dp" app:layout_constraintTop_toTopOf="@+id/imageView14"
-                    android:layout_marginTop="8dp" app:layout_constraintBottom_toBottomOf="@+id/imageView14"
-                    android:layout_marginBottom="8dp" app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="8dp"
-                    android:lines="1" android:ellipsize="end" android:textSize="@dimen/txt_normal"/>
-            <androidx.constraintlayout.widget.Group android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                              android:id="@+id/filter3Group"
-                                              app:constraint_referenced_ids="filter3Text,imageView14"
-                                              android:visibility="@{model.filter3Visible ? View.VISIBLE : View.GONE}"/>
-            <androidx.constraintlayout.widget.Barrier android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                                android:id="@+id/underFilter3" app:barrierDirection="bottom"
-                                                tools:layout_editor_absoluteY="602dp"
-                                                app:constraint_referenced_ids="filter3Text,imageView14"/>
-
-            <ImageView
-                android:id="@+id/imageView15"
-                android:layout_width="@dimen/icon_large"
-                android:layout_height="@dimen/icon_large"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="16dp"
-                android:tint="@color/colorPrimaryDark"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/underFilter3"
-                app:srcCompat="@drawable/ic_photo_filter_24dp" />
-            <TextView
+                    android:layout_marginBottom="8dp"
+                    android:ellipsize="end"
+                    android:lines="1"
                     android:text="@{model.filter4}"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/filter4Text" app:layout_constraintStart_toEndOf="@+id/imageView15"
-                    android:layout_marginStart="8dp" app:layout_constraintTop_toTopOf="@+id/imageView15"
-                    android:layout_marginTop="8dp" app:layout_constraintBottom_toBottomOf="@+id/imageView15"
-                    android:layout_marginBottom="8dp" app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_marginEnd="8dp"
-                    android:lines="1" android:ellipsize="end" android:textSize="@dimen/txt_normal"/>
-            <androidx.constraintlayout.widget.Group android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                              android:id="@+id/filter4Group"
-                                              app:constraint_referenced_ids="filter4Text,imageView15"
-                                              android:visibility="@{model.filter4Visible ? View.VISIBLE : View.GONE}"/>
-            <androidx.constraintlayout.widget.Barrier android:layout_width="wrap_content" android:layout_height="wrap_content"
-                                                android:id="@+id/underFilter4" app:barrierDirection="bottom"
-                                                tools:layout_editor_absoluteY="602dp"
-                                                app:constraint_referenced_ids="filter4Text,imageView15"/>
+                    android:textSize="@dimen/txt_large"
+                    app:layout_constraintBottom_toBottomOf="@+id/imageView15"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/imageView15"
+                    app:layout_constraintTop_toTopOf="@+id/imageView15" />
 
-            <TextView
-                    android:text="@{model.liveFrame.notes}"
-                    android:layout_width="0dp"
+                <androidx.constraintlayout.widget.Group
+                    android:id="@+id/filter4Group"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:visibility="@{model.filter4Visible ? View.VISIBLE : View.GONE}"
+                    app:constraint_referenced_ids="filter4Text,imageView15" />
+
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/underFilter4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="filter4Text,imageView15"
+                    tools:layout_editor_absoluteY="602dp" />
+
+                <TextView
                     android:id="@+id/notesText"
-                    app:layout_constraintTop_toTopOf="@+id/underFilter4"
-                    app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_marginEnd="8dp" app:layout_constraintBottom_toBottomOf="parent"
-                    android:layout_marginBottom="16dp" android:layout_marginStart="8dp" android:layout_marginTop="16dp"
-                    android:textSize="@dimen/txt_normal"/>
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="@{model.liveFrame.notes}"
+                    android:textSize="@dimen/txt_large"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/underFilter4" />
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-    </androidx.core.widget.NestedScrollView>
+        </androidx.core.widget.NestedScrollView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>
 

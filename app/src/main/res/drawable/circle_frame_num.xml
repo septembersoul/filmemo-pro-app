@@ -4,7 +4,7 @@
         <shape android:shape="oval">
             <solid android:color="@color/frameNumberBG"/>
             <stroke android:width="4dp" android:color="@color/frameNumberText"/>
-            <size android:height="60dp" android:width="60dp" />
+            <size android:height="64dp" android:width="64dp" />
         </shape>
     </item>
 </selector>

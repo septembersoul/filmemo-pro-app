@@ -205,7 +205,7 @@ public class FrameEditForm extends FragmentWithDatePicker
         Frame frame = viewModel.getLiveFrame().getValue();
         if(frame != null) {
             Calendar date = DateUtil.calendarFromTimeMillis(frame.getCreated());
-            DatePickerDialog dpd = createDatePicker(date);
+            DatePickerDialog dpd = getDatePickerManager().createDatePicker(date);
             dpd.show(getActivity().getSupportFragmentManager(), "DatePickerDialog");
         }
     }
@@ -213,7 +213,7 @@ public class FrameEditForm extends FragmentWithDatePicker
     private void openTimePicker() {
         Frame frame = viewModel.getLiveFrame().getValue();
         Calendar date = DateUtil.calendarFromTimeMillis(frame.getCreated());
-        TimePickerDialog dpd = createTimePicker(date);
+        TimePickerDialog dpd = getDatePickerManager().createTimePicker(date);
         dpd.show(getActivity().getSupportFragmentManager(), "TimePickerDialog");
     }
 

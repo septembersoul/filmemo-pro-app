@@ -15,6 +15,7 @@ import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.model.FilmViewModel;
 import me.filmemo.filmemopro.util.FilmExporter;
 
+@Deprecated
 public class FilmViewActivity extends SecondaryDrawerActivity {
 
     private FilmViewModel model;

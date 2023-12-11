@@ -1,7 +1,6 @@
 package me.filmemo.filmemopro.activities.fragments;
 
 import android.app.Dialog;
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -40,6 +39,10 @@ public class PredefinedFilmsDialogFragment extends DialogFragment {
 
     public static PredefinedFilmsDialogFragment getInstance() {
         return new PredefinedFilmsDialogFragment();
+    }
+
+    public void setListener(PredefinedFilmsDialogListener listener) {
+        this.listener = listener;
     }
 
     @NonNull
@@ -88,37 +91,25 @@ public class PredefinedFilmsDialogFragment extends DialogFragment {
             }
         });
 
-//        filmSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-//            @Override
-//            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-//                int dummy = 0;
-//            }
-//
-//            @Override
-//            public void onNothingSelected(AdapterView<?> parent) {
-//
-//            }
-//        });
-
         return builder.create();
     }
 
-    @Override
-    public void onAttach(Context context) {
-        super.onAttach(context);
-        try {
-            listener = (PredefinedFilmsDialogListener) context;
-        } catch (ClassCastException e) {
-            throw new ClassCastException(getActivity().toString()
-                    + " must implement PredefinedFilmsDialogListener");
-        }
-    }
-
 //    @Override
-//    public void onSaveInstanceState(@NonNull Bundle outState) {
-//        super.onSaveInstanceState(outState);
-//        outState.putInt(STATE_KEY_BRAND_POSITION, filmSpinner.getSelectedItemPosition());
+//    public void onAttach(Context context) {
+//        super.onAttach(context);
+//        try {
+//            listener = (PredefinedFilmsDialogListener) context;
+//        } catch (ClassCastException e) {
+//            throw new ClassCastException(getActivity().toString()
+//                    + " must implement PredefinedFilmsDialogListener");
+//        }
 //    }
+//
+    @Override
+    public void onDetach() {
+        super.onDetach();
+        listener = null;
+    }
 
     private ArrayAdapter<CharSequence> createFilmAdapter(List<PredefinedFilmItem> films) {
         ArrayAdapter<CharSequence> adapter2 =

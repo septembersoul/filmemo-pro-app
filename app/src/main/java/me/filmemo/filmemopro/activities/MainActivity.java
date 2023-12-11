@@ -32,13 +32,16 @@ import com.codemybrainsout.ratingdialog.RatingDialog;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.activities.fragments.FilmEditSheetFragment;
 import me.filmemo.filmemopro.activities.fragments.FilmFilterDialogFragment;
+import me.filmemo.filmemopro.activities.fragments.FilmViewSheetFragment;
 import me.filmemo.filmemopro.async.DefaultDataRemoveTaskListener;
 import me.filmemo.filmemopro.async.DefaultDataSaveTaskListener;
 import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.db.FilmState;
 import me.filmemo.filmemopro.model.FilmListViewModel;
 import me.filmemo.filmemopro.util.FilmExporter;
+import me.filmemo.filmemopro.util.StringUtil;
 import me.filmemo.filmemopro.view.FilmListRecyclerAdapter;
 import me.filmemo.filmemopro.vo.FilmFilterData;
 
@@ -128,10 +131,10 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
         popup.setOnMenuItemClickListener(item -> {
             int itemId = item.getItemId();
             if (itemId == R.id.view) {
-                viewFilm(tag);
+                showViewDialog(tag.getId());
                 return true;
             } else if (itemId == R.id.edit) {
-                editFilm(tag);
+                showEditDialog(tag.getId());
                 return true;
             } else if (itemId == R.id.remove) {
                 confirmAndRemove(tag);
@@ -270,22 +273,6 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
         }
     }
 
-    private void viewFilm(FilmRoll film) {
-        Intent intent = new Intent(MainActivity.this, FilmViewActivity.class);
-        intent.putExtra(StdExtras.EXTRA_ID, film.getId());
-        if (intent.resolveActivity(getPackageManager()) != null) {
-            startActivity(intent);
-        }
-    }
-
-    private void editFilm(FilmRoll film) {
-        Intent intent = new Intent(MainActivity.this, EditFilmRollActivity.class);
-        intent.putExtra(StdExtras.EXTRA_ID, film.getId());
-        if (intent.resolveActivity(getPackageManager()) != null) {
-            startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);
-        }
-    }
-
     private void editFrames(FilmRoll film) {
         Intent intent = new Intent(MainActivity.this, EditFramesActivity.class);
         intent.putExtra(EditFramesActivity.EXTRA_FILM_ID, film.getId());
@@ -295,14 +282,14 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
         }
     }
 
-    private void editDevelopment(FilmRoll film) {
-        Intent intent = new Intent(MainActivity.this, EditDevelopmentActivity.class);
-        intent.putExtra(StdExtras.EXTRA_ID, film.getId());
-        intent.putExtra(EditDevelopmentActivity.EXTRA_DEFAULT_ISO, film.getIso());
-        if (intent.resolveActivity(getPackageManager()) != null) {
-            startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);
-        }
-    }
+//    private void editDevelopment(FilmRoll film) {
+//        Intent intent = new Intent(MainActivity.this, EditDevelopmentActivity.class);
+//        intent.putExtra(StdExtras.EXTRA_ID, film.getId());
+//        intent.putExtra(EditDevelopmentActivity.EXTRA_DEFAULT_ISO, film.getIso());
+//        if (intent.resolveActivity(getPackageManager()) != null) {
+//            startActivityForResult(intent, StdExtras.UPDATE_ENTITY_REQ_CODE);
+//        }
+//    }
 
     private void viewDevelopment(FilmRoll film) {
         Intent intent = new Intent(MainActivity.this, DevelopmentViewActivity.class);
@@ -322,6 +309,26 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
                 .setPositiveButton(android.R.string.yes, (dialog, whichButton)
                         -> viewModel.delete(film, new DefaultDataRemoveTaskListener(getApplicationContext())))
                 .setNegativeButton(android.R.string.no, null).show();
+    }
+
+    private void showEditDialog(String id) {
+        var fr = new FilmEditSheetFragment();
+        if (!StringUtil.isBlank(id)) {
+            Bundle bundle = new Bundle();
+            bundle.putString(FilmEditSheetFragment.ARG_ID, id);
+            fr.setArguments(bundle);
+        }
+        fr.show(getSupportFragmentManager(), fr.getTag());
+    }
+
+    private void showViewDialog(String id) {
+        var fr = new FilmViewSheetFragment();
+        if (!StringUtil.isBlank(id)) {
+            Bundle bundle = new Bundle();
+            bundle.putString(FilmViewSheetFragment.ARG_ID, id);
+            fr.setArguments(bundle);
+        }
+        fr.show(getSupportFragmentManager(), fr.getTag());
     }
 
     private void updateState(FilmRoll film, int state) {
@@ -355,7 +362,7 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
         if (!RATE_DIALOG_SHOWN) {
             final RatingDialog ratingDialog = new RatingDialog.Builder(this)
 //                .threshold(3)
-                    .session(5)
+                    .session(10)
                     .title(getResources().getString(R.string.rate_message))
                     .positiveButtonText(getResources().getString(R.string.not_now))
                     .negativeButtonText(getResources().getString(R.string.never))

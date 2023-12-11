@@ -14,6 +14,7 @@ import me.filmemo.filmemopro.db.Frame;
 import me.filmemo.filmemopro.model.FrameViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
 
+@Deprecated
 public class FrameViewActivity extends SecondaryDrawerActivity {
 
     private FrameViewModel viewModel;
@@ -22,11 +23,6 @@ public class FrameViewActivity extends SecondaryDrawerActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-//        ActivityFrameViewBinding binding = DataBindingUtil.setContentView(this, R.layout.activity_frame_view);
-//        binding.setLifecycleOwner(this);
-//        setContentView(binding.getRoot());
-//        setupToolbar(findViewById(R.id.toolbar));
 
         ContentFrameViewBinding binding = DataBindingUtil.inflate(getLayoutInflater(), R.layout.content_frame_view, getContentFrame(), true);
         binding.setLifecycleOwner(this);

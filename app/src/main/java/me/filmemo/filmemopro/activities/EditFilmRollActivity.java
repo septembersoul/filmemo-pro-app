@@ -11,6 +11,7 @@ import me.filmemo.filmemopro.activities.fragments.PredefinedFilmsDialogFragment;
 import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.util.PredefinedFilmItem;
 
+@Deprecated
 public class EditFilmRollActivity extends SecondaryDrawerActivity
         implements FilmEditForm.OnFormSubmitListener, PredefinedFilmsDialogFragment.PredefinedFilmsDialogListener
 {

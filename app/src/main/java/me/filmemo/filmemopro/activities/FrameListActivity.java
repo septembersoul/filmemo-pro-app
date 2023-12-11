@@ -14,13 +14,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.activities.fragments.FrameViewSheetFragment;
 import me.filmemo.filmemopro.db.Frame;
 import me.filmemo.filmemopro.model.FrameListViewModel;
 import me.filmemo.filmemopro.view.FrameListRecyclerAdapter;
 
 public class FrameListActivity extends AbstractTogglePlaceholderActivity implements View.OnClickListener {
 
-    private static String EXTRA_PREFIX = "me.filmemo.filmemopro.activities.FrameListActivity";
+    private static final String EXTRA_PREFIX = "me.filmemo.filmemopro.activities.FrameListActivity";
     public static String EXTRA_FILM_ID = EXTRA_PREFIX + ".filmId";
 
     private FrameListRecyclerAdapter recyclerAdapter;
@@ -34,16 +35,15 @@ public class FrameListActivity extends AbstractTogglePlaceholderActivity impleme
         Frame tag = (Frame) v.getTag();
         PopupMenu popup = new PopupMenu(this, v);
         popup.setOnMenuItemClickListener(item -> {
-            switch (item.getItemId()) {
-                case R.id.view:
-                    openFrame(tag);
-                    return true;
-                case R.id.edit:
-                    editFrame(tag.getNumber() - 1);
-                    return true;
-                default:
-                    return false;
+            int itemId = item.getItemId();
+            if (itemId == R.id.view) {
+                openFrame(tag);
+                return true;
+            } else if (itemId == R.id.edit) {
+                editFrame(tag.getNumber() - 1);
+                return true;
             }
+            return false;
         });
         MenuInflater inflater = popup.getMenuInflater();
         inflater.inflate(R.menu.menu_frame_list_item, popup.getMenu());
@@ -100,11 +100,16 @@ public class FrameListActivity extends AbstractTogglePlaceholderActivity impleme
     }
 
     private void openFrame(Frame frame) {
-        Intent intent = new Intent(FrameListActivity.this, FrameViewActivity.class);
-        intent.putExtra(StdExtras.EXTRA_ID, frame.getId());
-        if (intent.resolveActivity(getPackageManager()) != null) {
-            startActivity(intent);
-        }
+//        Intent intent = new Intent(FrameListActivity.this, FrameViewActivity.class);
+//        intent.putExtra(StdExtras.EXTRA_ID, frame.getId());
+//        if (intent.resolveActivity(getPackageManager()) != null) {
+//            startActivity(intent);
+//        }
+        var dialog = new FrameViewSheetFragment();
+        Bundle bundle = new Bundle();
+        bundle.putSerializable(FrameViewSheetFragment.ARG_ID, frame.getId());
+        dialog.setArguments(bundle);
+        dialog.show(getSupportFragmentManager(), dialog.getTag());
     }
 
     private void editFrame(int frameIndex) {

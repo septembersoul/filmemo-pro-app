@@ -308,7 +308,7 @@ public class DevelopmentEditFragment extends FragmentWithDatePicker
             DevelopmentInfo info = viewModel.getLiveDevelopmentInfo().getValue();
             if (info != null) {
                 Calendar date = DateUtil.calendarFromTimeMillis(info.getCreated());
-                DatePickerDialog dpd = createDatePicker(date);
+                DatePickerDialog dpd = getDatePickerManager().createDatePicker(date);
                 dpd.show(getActivity().getSupportFragmentManager(), "DatePickerDialog");
             }
         }
@@ -319,7 +319,7 @@ public class DevelopmentEditFragment extends FragmentWithDatePicker
             DevelopmentInfo info = viewModel.getLiveDevelopmentInfo().getValue();
             if (info != null) {
                 Calendar date = DateUtil.calendarFromTimeMillis(info.getCreated());
-                TimePickerDialog dpd = createTimePicker(date);
+                TimePickerDialog dpd = getDatePickerManager().createTimePicker(date);
                 dpd.show(getActivity().getSupportFragmentManager(), "TimePickerDialog");
             }
         }
