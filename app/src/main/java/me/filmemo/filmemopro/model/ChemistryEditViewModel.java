@@ -9,13 +9,12 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
-import java.util.List;
-
 import me.filmemo.filmemopro.async.TaskRunner;
 import me.filmemo.filmemopro.db.AbstractCudTask;
 import me.filmemo.filmemopro.db.Chemistry;
 import me.filmemo.filmemopro.db.ChemistryTask;
 import me.filmemo.filmemopro.db.PrimaryKeyGenerator;
+import me.filmemo.filmemopro.util.DataUtil;
 import me.filmemo.filmemopro.util.StringUtil;
 
 /**
@@ -25,14 +24,14 @@ public class ChemistryEditViewModel extends BaseViewModelWithDatabase {
 
     private LiveData<Chemistry> chemistry;
 
-    /**
-     * List of translated string representations of chemistry types.
-     */
-    private List<String> typeValues;
-    /**
-     * List of chemistry type keys stored to DB.
-     */
-    private List<String> typeKeys;
+//    /**
+//     * List of translated string representations of chemistry types.
+//     */
+//    private List<String> typeValues;
+//    /**
+//     * List of chemistry type keys stored to DB.
+//     */
+//    private List<String> typeKeys;
 
     public ChemistryEditViewModel(@NonNull Application application) {
         super(application);
@@ -50,29 +49,54 @@ public class ChemistryEditViewModel extends BaseViewModelWithDatabase {
         }
     }
 
-    public void setTypeKeys(List<String> typeKeys) {
-        this.typeKeys = typeKeys;
+//    public void setTypeKeys(List<String> typeKeys) {
+//        this.typeKeys = typeKeys;
+//    }
+
+    public String getChemistryType() {
+        Chemistry object = chemistry.getValue();
+        if (object != null) {
+            String s = DataUtil.chemistryTypeToTranslatedString(object.getType(), this.getApplication().getResources());
+            return DataUtil.chemistryTypeToTranslatedString(object.getType(), this.getApplication().getResources());
+        }
+        return "";
     }
 
-    public int getTypeSelection() {
+    public void setChemistryType(String type) {
         Chemistry object = chemistry.getValue();
-        if(object != null && !StringUtil.isBlank(object.getType()) ) {
-            int index = typeKeys.indexOf(object.getType());
-            return index > -1 ? index : 0;
+        if (object != null) {
+            object.setType(DataUtil.chemistryTranslatedStringToType(type, getApplication().getResources()));
         }
-        return 0;
     }
 
-    public void setTypeSelection(int index) {
-        Chemistry object = chemistry.getValue();
-        String selected = typeKeys.get(index);
-        if(object != null) {
-            if (object.getType().equals(selected)) {
-                return;
-            }
-            object.setType(selected);
-        }
-    }
+//    /**
+//     * @deprecated
+//     * @return
+//     */
+//    public int getTypeSelection() {
+//        Chemistry object = chemistry.getValue();
+//        if(object != null && !StringUtil.isBlank(object.getType()) ) {
+//            int index = typeKeys.indexOf(object.getType());
+//            return index > -1 ? index : 0;
+//        }
+//        return 0;
+//    }
+//
+//    /**
+//     *
+//     * @param index
+//     * @deprecated
+//     */
+//    public void setTypeSelection(int index) {
+//        Chemistry object = chemistry.getValue();
+//        String selected = typeKeys.get(index);
+//        if(object != null) {
+//            if (object.getType().equals(selected)) {
+//                return;
+//            }
+//            object.setType(selected);
+//        }
+//    }
 
     public LiveData<Chemistry> getChemistry() {
         return chemistry;

@@ -9,11 +9,11 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.EditText;
 
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.google.android.material.textfield.TextInputLayout;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.async.DefaultDataSaveTaskListener;
@@ -26,8 +26,8 @@ public class CameraEditSheetFragment extends BottomSheetDialogFragment {
 
     private CameraModel model;
 
-    private EditText titleField;
-    private EditText descriptionField;
+    private TextInputLayout titleField;
+    private TextInputLayout descriptionField;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
@@ -40,14 +40,15 @@ public class CameraEditSheetFragment extends BottomSheetDialogFragment {
         model = new ViewModelProvider(this).get(CameraModel.class);
         String cameraId = getArguments() != null ? getArguments().getString(ARG_CAMERA_ID) : "";
         model.init(cameraId);
+        //todo Changes won't survive screen rotation
         model.getCamera().observe(this, camera -> {
             if(camera != null) {
-                titleField.setText(camera.getTitle());
-                descriptionField.setText(camera.getDescription());
+                titleField.getEditText().setText(camera.getTitle());
+                descriptionField.getEditText().setText(camera.getDescription());
             }
         });
         saveButton.setOnClickListener(viewObj -> {
-            if(TextUtils.isEmpty(titleField.getText())) {
+            if(TextUtils.isEmpty(titleField.getEditText().getText())) {
                 titleField.setError(getString(R.string.error_empty_field));
             } else {
                 save();
@@ -59,8 +60,8 @@ public class CameraEditSheetFragment extends BottomSheetDialogFragment {
     private void save() {
         Camera c = model.getCamera().getValue();
         if(c != null) {
-            c.setTitle(titleField.getText().toString());
-            c.setDescription(descriptionField.getText().toString());
+            c.setTitle(titleField.getEditText().getText().toString());
+            c.setDescription(descriptionField.getEditText().getText().toString());
             model.saveCamera(new DefaultDataSaveTaskListener(getContext()));
         }
         dismiss();

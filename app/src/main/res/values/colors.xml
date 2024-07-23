@@ -3,9 +3,9 @@
 <!--    <color name="colorPrimary">#a54e4e</color>-->
 <!--    <color name="colorPrimaryDark">#8B4141</color>-->
 <!--    <color name="colorAccent">#da4175</color>-->
-    <color name="colorPrimary">#838383</color>
-    <color name="colorPrimaryDark">#353535</color>
-    <color name="colorAccent">#6B0000</color>
+    <color name="colorPrimary">#673AB7</color>
+    <color name="colorPrimaryDark">#3D2568</color>
+    <color name="colorAccent">#D84747</color>
     <color name="frameNumberText">#b1b1b1</color>
     <color name="frameNumberBG">#2e2e2e</color>
     <color name="mainGreen">#4ea573</color>

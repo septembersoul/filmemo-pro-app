@@ -15,6 +15,7 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.google.android.material.textfield.TextInputLayout;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.async.DefaultDataSaveTaskListener;
@@ -27,8 +28,8 @@ public class FilterEditSheetFragment extends BottomSheetDialogFragment {
 
     private FilterViewModel model;
 
-    private EditText titleField;
-    private EditText descriptionField;
+    private TextInputLayout titleField;
+    private TextInputLayout descriptionField;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
@@ -41,14 +42,16 @@ public class FilterEditSheetFragment extends BottomSheetDialogFragment {
         model = new ViewModelProvider(this).get(FilterViewModel.class);
         String cameraId = getArguments() != null ? getArguments().getString(ARG_FILTER_ID) : "";
         model.init(cameraId);
+        //todo Changes won't survive screen rotation
         model.getFilter().observe(this, camera -> {
             if(camera != null) {
-                titleField.setText(camera.getTitle());
-                descriptionField.setText(camera.getDescription());
+                titleField.getEditText().setText(camera.getTitle());
+                descriptionField.getEditText().setText(camera.getDescription());
             }
         });
         saveButton.setOnClickListener(viewObj -> {
-            if(TextUtils.isEmpty(titleField.getText())) {
+            EditText editText = titleField.getEditText();
+            if(editText != null && TextUtils.isEmpty(editText.getText())) {
                 titleField.setError(getString(R.string.error_empty_field));
             } else {
                 save();
@@ -60,8 +63,8 @@ public class FilterEditSheetFragment extends BottomSheetDialogFragment {
     private void save() {
         Filter c = model.getFilter().getValue();
         if(c != null) {
-            c.setTitle(titleField.getText().toString());
-            c.setDescription(descriptionField.getText().toString());
+            c.setTitle(titleField.getEditText().getText().toString());
+            c.setDescription(descriptionField.getEditText().getText().toString());
             model.saveFilter(new DefaultDataSaveTaskListener(getContext()));
         }
         dismiss();

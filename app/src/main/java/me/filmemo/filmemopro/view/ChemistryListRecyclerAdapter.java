@@ -74,7 +74,7 @@ public class ChemistryListRecyclerAdapter extends RecyclerView.Adapter<Chemistry
         void updateUI () {
             Chemistry object = (Chemistry) itemView.getTag();
             brand.setText(object.getBrand());
-            type.setText(DataUtil.chemistryTypeString(object.getType(), itemView.getResources()));
+            type.setText(DataUtil.chemistryTypeToTranslatedString(object.getType(), itemView.getResources()));
         }
 
         ImageButton getMenuButton() {

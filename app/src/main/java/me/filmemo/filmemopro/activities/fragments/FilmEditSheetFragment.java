@@ -3,15 +3,14 @@ package me.filmemo.filmemopro.activities.fragments;
  * Created by Taras Kortunov on 10.12.2023.
  */
 
-import android.content.res.Resources;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.ImageButton;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -19,6 +18,7 @@ import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.android.material.textfield.TextInputLayout;
 import com.wdullaer.materialdatetimepicker.date.DatePickerDialog;
 import com.wdullaer.materialdatetimepicker.time.TimePickerDialog;
 
@@ -33,6 +33,7 @@ import me.filmemo.filmemopro.db.FilmRoll;
 import me.filmemo.filmemopro.model.FilmEditViewModel;
 import me.filmemo.filmemopro.util.DataUtil;
 import me.filmemo.filmemopro.util.DateUtil;
+import me.filmemo.filmemopro.util.NoFilterArrayAdapter;
 import me.filmemo.filmemopro.util.PredefinedFilmItem;
 import me.filmemo.filmemopro.util.StringUtil;
 
@@ -44,12 +45,12 @@ public class FilmEditSheetFragment extends BottomSheetDialogFragmentWithDatePick
 
     public static final String ARG_ID = "id";
 
-    private Spinner typeSelect;
-    private Spinner cameraSelect;
-    private TextView descriptionText;
-    private TextView brandText;
-    private TextView isoText;
-    private TextView dateText;
+    //private TextInputLayout typeSelect;
+    //private TextInputLayout cameraSelect;
+    private TextInputLayout descriptionText;
+    private TextInputLayout brandText;
+    private TextInputLayout isoText;
+    private TextInputLayout dateText;
 
 //    private FilmEditForm.OnFormSubmitListener mListener;
     private FilmEditViewModel viewModel;
@@ -63,12 +64,12 @@ public class FilmEditSheetFragment extends BottomSheetDialogFragmentWithDatePick
         if (getArguments() != null) {
             filmId = getArguments().getString(ARG_ID);
         }
-        Resources resources = getResources();
-        List<String> filmTypes = Arrays.asList(resources.getStringArray(R.array.filmTypes));
+        //Resources resources = getResources();
+        //List<String> filmTypes = Arrays.asList(resources.getStringArray(R.array.filmTypes));
         viewModel = new ViewModelProvider(this).get(FilmEditViewModel.class);
 //        viewModel.setFilm(film);
         viewModel.init(filmId);
-        viewModel.setFilmTypes(filmTypes);
+        //viewModel.setFilmTypes(filmTypes);
     }
 
     @Override
@@ -86,8 +87,8 @@ public class FilmEditSheetFragment extends BottomSheetDialogFragmentWithDatePick
         isoText = view.findViewById(R.id.editIso);
         descriptionText = view.findViewById(R.id.editDesc);
         brandText = view.findViewById(R.id.editFilmBrand);
-        typeSelect = view.findViewById(R.id.spinnerFilmType);
-        cameraSelect = view.findViewById(R.id.spinnerCamera);
+        //typeSelect = view.findViewById(R.id.spinnerFilmType);
+        //cameraSelect = view.findViewById(R.id.spinnerCamera);
         Button saveButton = view.findViewById(R.id.saveButton);
         saveButton.setOnClickListener(viewObj -> onSave());
         ImageButton dateButton = view.findViewById(R.id.datePickerButton);
@@ -100,31 +101,37 @@ public class FilmEditSheetFragment extends BottomSheetDialogFragmentWithDatePick
         });
 
         viewModel.getCameraList().observe(getViewLifecycleOwner(), cameras -> {
-            ArrayAdapter<String> cameraSpinAdapter = new ArrayAdapter<>(
-                    getContext(),
-                    android.R.layout.simple_spinner_item,
+            ArrayAdapter<String> cameraSpinAdapter = new NoFilterArrayAdapter(
+                    requireContext(),
+                    R.layout.spinner_text_view,
                     DataUtil.collectTitles(cameras)
             );
-            cameraSpinAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            cameraSelect.setAdapter(cameraSpinAdapter);
-            cameraSelect.setSelection(viewModel.getCameraSelection());
+            var cameraList = (AutoCompleteTextView)binding.spinnerCamera.getEditText();
+            if (cameraList != null) {
+                cameraList.setAdapter(cameraSpinAdapter);
+            }
         });
 
-        ArrayAdapter<CharSequence> typeSpinAdapter = ArrayAdapter.createFromResource(getContext(),
-                R.array.filmTypes, android.R.layout.simple_spinner_item);
-        typeSpinAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        typeSelect.setAdapter(typeSpinAdapter);
+        ArrayAdapter<String> typeSpinAdapter = new NoFilterArrayAdapter(
+                requireContext(),
+                R.layout.spinner_text_view,
+                Arrays.asList(getResources().getStringArray(R.array.filmTypes))
+        );
+        var typeList = (AutoCompleteTextView)binding.spinnerFilmType.getEditText();
+        if (typeList != null) {
+            typeList.setAdapter(typeSpinAdapter);
+        }
 
         return view;
     }
 
     public void setFilmBrand(String val) {
-        brandText.setText(val);
+        brandText.getEditText().setText(val);
         brandText.setError(null);
     }
 
     public void setIso(int iso) {
-        isoText.setText(String.valueOf(iso));
+        isoText.getEditText().setText(String.valueOf(iso));
         isoText.setError(null);
     }
 
@@ -177,7 +184,7 @@ public class FilmEditSheetFragment extends BottomSheetDialogFragmentWithDatePick
 
     @Override
     protected TextView getDateTextField() {
-        return dateText;
+        return dateText.getEditText();
     }
 
     private synchronized void onSave() {
@@ -194,9 +201,9 @@ public class FilmEditSheetFragment extends BottomSheetDialogFragmentWithDatePick
 
     private boolean validateFields() {
         boolean valid = true;
-        List<TextView> requiredText = Arrays.asList(isoText, descriptionText, brandText);
-        for (TextView view : requiredText) {
-            if (StringUtil.isBlank(view.getText())) {
+        List<TextInputLayout> requiredText = Arrays.asList(isoText, descriptionText, brandText);
+        for (TextInputLayout view : requiredText) {
+            if (StringUtil.isBlank(view.getEditText().getText())) {
                 view.setError(getString(R.string.error_empty_field));
                 valid = false;
             }

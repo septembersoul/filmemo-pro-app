@@ -25,7 +25,7 @@ import me.filmemo.filmemopro.service.PdfExportWorker;
  * PDF exporter for film data.
  * Should be used within activities and similar contexts.
  *
- * @see me.filmemo.filmemopro.activities.FilmViewActivity Usage example
+ * @see me.filmemo.filmemopro.activities.MainActivity Usage example
  */
 public class FilmExporter {
 

@@ -42,7 +42,13 @@ public class DataUtil {
         return Optional.ofNullable(lens);
     }
 
-    public static String chemistryTypeString(String machineType, Resources resources) {
+    /**
+     * Translates chemistry type to i18n string.
+     * @param machineType Chemistry type
+     * @param resources   Resources object
+     * @return  i18n string
+     */
+    public static String chemistryTypeToTranslatedString(String machineType, Resources resources) {
         switch (machineType) {
             case Chemistry.TYPE_DEVELOPER:
                 return resources.getString(R.string.type_developer);
@@ -50,6 +56,17 @@ public class DataUtil {
                 return resources.getString(R.string.type_fixer);
             case Chemistry.TYPE_STOP_BATH:
                 return resources.getString(R.string.type_stop_bath);
+        }
+        return "";
+    }
+
+    public static String chemistryTranslatedStringToType(String i18nString, Resources resources) {
+        if (resources.getString(R.string.type_developer).equals(i18nString)) {
+            return Chemistry.TYPE_DEVELOPER;
+        } else if (resources.getString(R.string.type_fixer).equals(i18nString)) {
+            return Chemistry.TYPE_FIXER;
+        } else if (resources.getString(R.string.type_stop_bath).equals(i18nString)) {
+            return Chemistry.TYPE_STOP_BATH;
         }
         return "";
     }
@@ -74,7 +91,7 @@ public class DataUtil {
     public static List<String> chemistryTypeStrings(Resources resources) {
         List<String> translated = new ArrayList<>();
         for (String type: chemistryTypes()) {
-            translated.add(chemistryTypeString(type, resources));
+            translated.add(chemistryTypeToTranslatedString(type, resources));
         }
         return translated;
     }

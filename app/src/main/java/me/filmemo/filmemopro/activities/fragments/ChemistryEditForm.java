@@ -47,7 +47,7 @@ public class ChemistryEditForm extends Fragment {
         super.onCreate(savedInstanceState);
         extractExtra();
         viewModel = new ViewModelProvider(this).get(ChemistryEditViewModel.class);
-        viewModel.setTypeKeys(DataUtil.chemistryTypes());
+        //viewModel.setTypeKeys(DataUtil.chemistryTypes());
         viewModel.init(chemistryId);
     }
 

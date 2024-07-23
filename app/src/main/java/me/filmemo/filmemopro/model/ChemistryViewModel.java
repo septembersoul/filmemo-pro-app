@@ -22,7 +22,7 @@ public class ChemistryViewModel extends BaseViewModelWithDatabase {
 
     public void setChemistry(Chemistry chemistry) {
         liveChemistry.postValue(chemistry);
-        typeString.postValue(DataUtil.chemistryTypeString(chemistry.getType(), getApplication().getResources()));
+        typeString.postValue(DataUtil.chemistryTypeToTranslatedString(chemistry.getType(), getApplication().getResources()));
     }
 
     public MutableLiveData<Chemistry> getLiveChemistry() {

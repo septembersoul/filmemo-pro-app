@@ -20,19 +20,20 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
+            app:layout_constrainedHeight="true"
             app:layout_constraintBottom_toTopOf="@+id/saveButton"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.0"
-            app:layout_constrainedHeight="true">
+            app:layout_constraintVertical_bias="0.0">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
-                <EditText
+                <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/dateTimeText"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
@@ -42,11 +43,18 @@
                     android:ems="10"
                     android:hint="@string/label_date"
                     android:inputType="datetime"
-                    android:text="@={StdDateTimestampConverter.toString(dateTimeText, model.liveFilm.created, model.liveFilm.timeZoneId, model.liveFilm.created)}"
                     app:layout_constraintEnd_toStartOf="@+id/datePickerButton"
                     app:layout_constraintHorizontal_bias="1.0"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/editDesc" />
+                    app:layout_constraintTop_toBottomOf="@+id/editDesc">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/dateTimeTextInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@={StdDateTimestampConverter.toString(dateTimeTextInput, model.liveFilm.created, model.liveFilm.timeZoneId, model.liveFilm.created)}" />
+
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <ImageButton
                     android:id="@+id/datePickerButton"
@@ -60,22 +68,28 @@
                     app:layout_constraintTop_toTopOf="@+id/dateTimeText"
                     app:srcCompat="@drawable/ic_calendar1_24dp" />
 
-                <EditText
+                <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/editDesc"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:layout_marginTop="16dp"
                     android:layout_marginEnd="8dp"
-                    android:autofillHints=""
-                    android:ems="10"
                     android:hint="@string/hint_film_title"
                     android:inputType="textCapSentences|textMultiLine"
-                    android:text="@={model.liveFilm.description}"
+                    app:endIconMode="clear_text"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_bias="1.0"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@={model.liveFilm.description}"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <androidx.constraintlayout.widget.Barrier
                     android:id="@+id/underDate"
@@ -85,8 +99,9 @@
                     app:constraint_referenced_ids="editDesc"
                     tools:layout_editor_absoluteY="694dp" />
 
-                <EditText
+                <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/editFilmBrand"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
@@ -95,11 +110,17 @@
                     android:ems="10"
                     android:hint="@string/label_film_brand"
                     android:inputType="text|textCapSentences"
-                    android:text="@={model.liveFilm.name}"
                     app:layout_constraintEnd_toStartOf="@+id/buttonPredefFilms"
                     app:layout_constraintHorizontal_bias="1.0"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/dateTimeText" />
+                    app:layout_constraintTop_toBottomOf="@+id/dateTimeText">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@={model.liveFilm.name}"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <ImageButton
                     android:id="@+id/buttonPredefFilms"
@@ -118,121 +139,52 @@
                     android:orientation="vertical"
                     app:layout_constraintGuide_percent="0.5" />
 
-                <TextView
-                    android:id="@+id/labelIso"
-                    style="@style/FormLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginEnd="8dp"
-                    android:labelFor="@id/editIso"
-                    android:text="@string/label_iso"
-                    android:textSize="@dimen/txt_normal"
-                    app:layout_constraintEnd_toStartOf="@+id/guideline2"
-                    app:layout_constraintHorizontal_bias="0.525"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/editFilmBrand" />
-
-                <TextView
-                    android:id="@+id/labelExpAs"
-                    style="@style/FormLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginEnd="8dp"
-                    android:labelFor="@+id/editExpIso"
-                    android:text="@string/label_exposed_as"
-                    android:textSize="@dimen/txt_normal"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_bias="0.453"
-                    app:layout_constraintStart_toStartOf="@+id/guideline2"
-                    app:layout_constraintTop_toBottomOf="@+id/editFilmBrand" />
-
-                <TextView
-                    android:id="@+id/labelType"
-                    style="@style/FormLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginEnd="8dp"
-                    android:labelFor="@id/spinnerFilmType"
-                    android:text="@string/label_type"
-                    android:textSize="@dimen/txt_normal"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="@+id/guideline2"
-                    app:layout_constraintTop_toBottomOf="@+id/editExpIso" />
-
-                <Spinner
+                <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/spinnerFilmType"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginEnd="8dp"
-                    android:selection="@={model.typeSelection}"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="@+id/guideline2"
-                    app:layout_constraintTop_toBottomOf="@+id/labelType" />
-
-                <Spinner
-                    android:id="@+id/spinnerCamera"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginEnd="8dp"
-                    android:selection="@={model.cameraSelection}"
-                    app:layout_constraintEnd_toStartOf="@+id/guideline2"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/labelCamera" />
-
-                <TextView
-                    android:id="@+id/labelCamera"
-                    style="@style/FormLabel"
-                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:layout_marginTop="16dp"
                     android:layout_marginEnd="8dp"
-                    android:labelFor="@id/spinnerCamera"
-                    android:text="@string/label_camera"
-                    android:textSize="@dimen/txt_normal"
-                    app:layout_constraintEnd_toStartOf="@+id/guideline2"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/editIso" />
-
-                <EditText
-                    android:id="@+id/editIso"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginEnd="8dp"
                     android:ems="10"
-                    android:inputType="number"
-                    android:text="@={model.liveFilm.iso}"
-                    android:textAlignment="center"
-                    app:layout_constraintEnd_toStartOf="@+id/guideline2"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/labelIso" />
-
-                <EditText
-                    android:id="@+id/editExpIso"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginEnd="8dp"
-                    android:ems="10"
-                    android:inputType="number"
-                    android:text="@={model.liveFilm.isoExposed}"
-                    android:textAlignment="center"
+                    android:inputType="none"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@+id/guideline2"
-                    app:layout_constraintTop_toBottomOf="@+id/labelExpAs" />
+                    app:layout_constraintTop_toBottomOf="@+id/underIso">
+
+                    <AutoCompleteTextView
+                        android:hint="@string/label_type"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:text="@={model.liveFilm.type}"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/spinnerCamera"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="8dp"
+                    android:ems="10"
+                    android:inputType="none"
+                    app:layout_constraintEnd_toStartOf="@+id/guideline2"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/underIso">
+
+                    <AutoCompleteTextView
+                        android:hint="@string/label_camera"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:ellipsize="middle"
+                        android:text="@={model.liveFilm.camera}"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <androidx.constraintlayout.widget.Barrier
                     android:id="@+id/underCameraType"
@@ -243,9 +195,63 @@
                     tools:layout_editor_absoluteX="275dp"
                     tools:layout_editor_absoluteY="560dp" />
 
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/editIso"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="8dp"
+                    android:ems="10"
+                    android:hint="@string/label_iso"
+                    android:inputType="number"
+                    android:textAlignment="center"
+                    app:layout_constraintEnd_toStartOf="@+id/guideline2"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/editFilmBrand">
 
-                <EditText
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@={model.liveFilm.iso}" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/editExpIso"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="8dp"
+                    android:ems="10"
+                    android:inputType="number"
+                    android:textAlignment="center"
+                    android:text="@string/label_exposed_as"
+                    android:hint="@string/label_exposed_as"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@+id/guideline2"
+                    app:layout_constraintTop_toBottomOf="@+id/editFilmBrand">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@={model.liveFilm.isoExposed}"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/underIso"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="editIso, editExpIso"/>
+
+                <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/editNotes"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
@@ -254,10 +260,17 @@
                     android:ems="10"
                     android:hint="@string/label_notes"
                     android:inputType="textCapSentences|textMultiLine"
-                    android:text="@={model.liveFilm.notes}"
+                    app:endIconMode="clear_text"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/underCameraType" />
+                    app:layout_constraintTop_toTopOf="@+id/underCameraType" >
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@={model.liveFilm.notes}"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -265,6 +278,7 @@
 
         <Button
             android:id="@+id/saveButton"
+            style="?attr/materialButtonOutlinedStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"

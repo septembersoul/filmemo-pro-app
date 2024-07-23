@@ -52,7 +52,7 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
     private static boolean CHANNELS_CREATED = false;
     private static boolean RATE_DIALOG_SHOWN = false;
     private static boolean PERMISSIONS_CHECKED = false;
-    private static final int PERM_REQ_CODE_WRITE_STORAGE = 1;
+    //private static final int PERM_REQ_CODE_WRITE_STORAGE = 1;
     private static final int PERM_REQ_CODE_WAKE_LOCK = 2;
     private static final int PERM_REQ_CODE_POST_NOTIFICATIONS = 3;
     private static final String STATE_FILM_FILTER = "filmListFilter";
@@ -89,10 +89,11 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
         background = findViewById(R.id.background);
 
         getFab().setOnClickListener(view -> {
-            Intent intent = new Intent(this, EditFilmRollActivity.class);
-            if (intent.resolveActivity(getPackageManager()) != null) {
-                startActivityForResult(intent, StdExtras.CREATE_ENTITY_REQ_CODE);
-            }
+//            Intent intent = new Intent(this, EditFilmRollActivity.class);
+//            if (intent.resolveActivity(getPackageManager()) != null) {
+//                startActivityForResult(intent, StdExtras.CREATE_ENTITY_REQ_CODE);
+//            }
+            showEditDialog(null);
         });
         getFab().show();
 

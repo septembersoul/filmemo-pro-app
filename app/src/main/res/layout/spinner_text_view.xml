@@ -2,10 +2,11 @@
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@android:id/text1"
-    style="?android:attr/spinnerDropDownItemStyle"
+    android:textAppearance="?attr/textAppearanceSubtitle1"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:ellipsize="end"
     android:singleLine="true"
-    android:textSize="@dimen/txt_large"
+    android:textSize="@dimen/txt_normal"
+    android:padding="8dp"
     tools:text="ggggg g gggggggg gggggggg gggggggggggggggggggggggggggggggggggg ggggggg" />
