@@ -10,25 +10,26 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Button;
-import android.widget.CheckBox;
-import android.widget.EditText;
-import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.google.android.material.switchmaterial.SwitchMaterial;
+import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.async.DefaultDataSaveTaskListener;
 import me.filmemo.filmemopro.db.Lens;
 import me.filmemo.filmemopro.model.LensEditViewModel;
+import me.filmemo.filmemopro.util.NoFilterArrayAdapter;
 import me.filmemo.filmemopro.util.StringUtil;
 
 public class LensEditSheetFragment extends BottomSheetDialogFragment {
@@ -36,15 +37,15 @@ public class LensEditSheetFragment extends BottomSheetDialogFragment {
     public static final String ARG_LENS_ID = "id";
 
     private String lensId;
-    private EditText lensBrand;
-    private EditText lensDesc;
-    private EditText lensTitle;
-    private EditText focus1;
-    private EditText focus2;
-    private Spinner apert1;
-    private Spinner apert2;
+    private TextInputLayout lensBrand;
+    private TextInputLayout lensDesc;
+    private TextInputLayout lensTitle;
+    private TextInputLayout focus1;
+    private TextInputLayout focus2;
+    private AutoCompleteTextView apert1;
+    private AutoCompleteTextView apert2;
     private Button saveButton;
-    private CheckBox zoom;
+    private SwitchMaterial zoom;
     private int initValCounter;
     private LensEditViewModel model;
 //    private List<Lens> existentLenses;
@@ -63,12 +64,12 @@ public class LensEditSheetFragment extends BottomSheetDialogFragment {
         focus2 = view.findViewById(R.id.focus2);
         saveButton = view.findViewById(R.id.lensSave);
 
-        apert1 = view.findViewById(R.id.apert1);
-        apert2 = view.findViewById(R.id.apert2);
+        apert1 = view.findViewById(R.id.apertureSelect1);
+        apert2 = view.findViewById(R.id.apertureSelect2);
 
-        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(getContext(),
+        ArrayAdapter<CharSequence> adapter = NoFilterArrayAdapter.createFromResource(requireContext(),
                 R.array.apertures, R.layout.spinner_text_view);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        //adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         apert1.setAdapter(adapter);
         apert2.setAdapter(adapter);
         zoom = view.findViewById(R.id.zoomCheck);
@@ -110,7 +111,7 @@ public class LensEditSheetFragment extends BottomSheetDialogFragment {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if(initValCounter <= 0) lensTitle.setText(generateTitle());
+                if(initValCounter <= 0) Objects.requireNonNull(lensTitle.getEditText()).setText(generateTitle());
                 initValCounter--;
             }
 
@@ -118,25 +119,16 @@ public class LensEditSheetFragment extends BottomSheetDialogFragment {
             public void afterTextChanged(Editable s) {
             }
         };
-        lensBrand.addTextChangedListener(textWatcher);
-        focus1.addTextChangedListener(textWatcher);
-        focus2.addTextChangedListener(textWatcher);
+        Objects.requireNonNull(lensBrand.getEditText()).addTextChangedListener(textWatcher);
+        Objects.requireNonNull(focus1.getEditText()).addTextChangedListener(textWatcher);
+        Objects.requireNonNull(focus2.getEditText()).addTextChangedListener(textWatcher);
 
-        AdapterView.OnItemSelectedListener onItemSelectedListener = new AdapterView.OnItemSelectedListener() {
-            public void onItemSelected(AdapterView<?> adapterView, View view, int position, long id) {
-                if(initValCounter <= 0) lensTitle.setText(generateTitle());
-                initValCounter--;
-            }
-
-            public void onNothingSelected(AdapterView<?> adapterView) {
-            }
-        };
-        apert1.setOnItemSelectedListener(onItemSelectedListener);
-        apert2.setOnItemSelectedListener(onItemSelectedListener);
+        apert1.addTextChangedListener(textWatcher);
+        apert2.addTextChangedListener(textWatcher);
 
         View groupFocus2 = view.findViewById(R.id.groupFocus2);
         zoom.setOnCheckedChangeListener((b, checked) -> {
-            if(initValCounter <= 0) lensTitle.setText(generateTitle());
+            if(initValCounter <= 0) Objects.requireNonNull(lensTitle.getEditText()).setText(generateTitle());
             initValCounter--;
             if (checked) {
                 groupFocus2.setVisibility(View.VISIBLE);
@@ -157,19 +149,19 @@ public class LensEditSheetFragment extends BottomSheetDialogFragment {
 
     private boolean validateFields() {
         boolean valid = true;
-        if (StringUtil.isBlank(lensBrand.getText())) {
+        if (StringUtil.isBlank(lensBrand.getEditText().getText())) {
             lensBrand.setError(getString(R.string.error_empty_field));
             valid = false;
         }
-        if (StringUtil.isBlank(lensTitle.getText())) {
+        if (StringUtil.isBlank(lensTitle.getEditText().getText())) {
             lensTitle.setError(getString(R.string.error_empty_field));
             valid = false;
         }
-        if (StringUtil.isBlank(focus1.getText())) {
+        if (StringUtil.isBlank(focus1.getEditText().getText())) {
             focus1.setError(getString(R.string.error_empty_field));
             valid = false;
         }
-        if (zoom.isChecked() && StringUtil.isBlank(focus2.getText())) {
+        if (zoom.isChecked() && StringUtil.isBlank(focus2.getEditText().getText())) {
             focus2.setError(getString(R.string.error_empty_field));
             valid = false;
         }
@@ -194,15 +186,15 @@ public class LensEditSheetFragment extends BottomSheetDialogFragment {
     private void updateLens() {
         Lens lens = model.getLens().getValue();
         if(lens != null) {
-            lens.setTitle(lensTitle.getText().toString().trim());
-            lens.setModel(lensBrand.getText().toString());
+            lens.setTitle(lensTitle.getEditText().getText().toString().trim());
+            lens.setModel(lensBrand.getEditText().getText().toString());
             lens.setZoom(zoom.isChecked() ? 1 : 0);
-            lens.setDescription(lensDesc.getText().toString().trim());
-            lens.setFocus1(focus1.getText().toString().trim());
-            lens.setApt1(apert1.getSelectedItem().toString().trim());
+            lens.setDescription(lensDesc.getEditText().getText().toString().trim());
+            lens.setFocus1(focus1.getEditText().getText().toString().trim());
+            lens.setApt1(apert1.getText().toString());
             if (zoom.isChecked()) {
-                lens.setFocus2(focus2.getText().toString().trim());
-                lens.setApt2(apert2.getSelectedItem().toString().trim());
+                lens.setFocus2(focus2.getEditText().getText().toString().trim());
+                lens.setApt2(apert2.getText().toString());
             } else {
                 lens.setFocus2("");
                 lens.setApt2("");
@@ -213,28 +205,28 @@ public class LensEditSheetFragment extends BottomSheetDialogFragment {
     private void populateData() {
         Lens lens = model.getLens().getValue();
         if (lens != null) {
-            lensTitle.setText(lens.getTitle());
-            lensBrand.setText(lens.getModel());
-            lensDesc.setText(lens.getDescription());
+            lensTitle.getEditText().setText(lens.getTitle());
+            lensBrand.getEditText().setText(lens.getModel());
+            lensDesc.getEditText().setText(lens.getDescription());
             zoom.setChecked(lens.getZoom() == 1);
-            focus1.setText(lens.getFocus1());
-            apert1.setSelection(((ArrayAdapter) apert1.getAdapter()).getPosition(lens.getApt1()));
+            focus1.getEditText().setText(lens.getFocus1());
+            apert1.setText(lens.getApt1(), false);
             if (lens.getZoom() == 1) {
-                focus2.setText(lens.getFocus2());
-                apert2.setSelection(((ArrayAdapter) apert2.getAdapter()).getPosition(lens.getApt2()));
+                focus2.getEditText().setText(lens.getFocus2());
+                apert2.setText(lens.getApt2(), false);
             }
         }
     }
 
     private String generateTitle() {
-        String model = lensBrand.getText().toString().trim();
+        String model = lensBrand.getEditText().getText().toString().trim();
         List<String> strings = Arrays.asList(model, formatFocus(), formatAperture());
         return TextUtils.join(" ", strings);
     }
 
     private String formatFocus() {
-        String f1 = focus1.getText().toString().trim();
-        String f2 = focus2.getText().toString().trim();
+        String f1 = focus1.getEditText().getText().toString().trim();
+        String f2 = focus2.getEditText().getText().toString().trim();
         boolean isZoom = zoom.isChecked();
         if (!isZoom) {
             if (!StringUtil.isBlank(f1)) return f1 + "mm";
@@ -248,13 +240,8 @@ public class LensEditSheetFragment extends BottomSheetDialogFragment {
     }
 
     private String formatAperture() {
-        String a1 = "", a2 = "";
-        if(apert1.getSelectedItem() != null) {
-            a1 = apert1.getSelectedItem().toString();
-        }
-        if(apert2.getSelectedItem() != null) {
-            a2 = apert2.getSelectedItem().toString();
-        }
+        var a1 = apert1.getText().toString();
+        var a2 = apert2.getText().toString();
         boolean isZoom = zoom.isChecked();
         if (!isZoom) {
             if (!StringUtil.isBlank(a1)) return "f/" + a1;

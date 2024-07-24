@@ -10,7 +10,6 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
-import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -91,7 +90,7 @@ public class FilmEditSheetFragment extends BottomSheetDialogFragmentWithDatePick
         //cameraSelect = view.findViewById(R.id.spinnerCamera);
         Button saveButton = view.findViewById(R.id.saveButton);
         saveButton.setOnClickListener(viewObj -> onSave());
-        ImageButton dateButton = view.findViewById(R.id.datePickerButton);
+        Button dateButton = view.findViewById(R.id.datePickerButton);
         dateButton.setOnClickListener(viewObj -> openDatePicker());
 
         view.findViewById(R.id.buttonPredefFilms).setOnClickListener(v -> {
@@ -101,7 +100,7 @@ public class FilmEditSheetFragment extends BottomSheetDialogFragmentWithDatePick
         });
 
         viewModel.getCameraList().observe(getViewLifecycleOwner(), cameras -> {
-            ArrayAdapter<String> cameraSpinAdapter = new NoFilterArrayAdapter(
+            ArrayAdapter<String> cameraSpinAdapter = new NoFilterArrayAdapter<>(
                     requireContext(),
                     R.layout.spinner_text_view,
                     DataUtil.collectTitles(cameras)
@@ -112,7 +111,7 @@ public class FilmEditSheetFragment extends BottomSheetDialogFragmentWithDatePick
             }
         });
 
-        ArrayAdapter<String> typeSpinAdapter = new NoFilterArrayAdapter(
+        ArrayAdapter<String> typeSpinAdapter = new NoFilterArrayAdapter<>(
                 requireContext(),
                 R.layout.spinner_text_view,
                 Arrays.asList(getResources().getStringArray(R.array.filmTypes))

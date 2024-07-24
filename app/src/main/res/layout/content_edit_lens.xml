@@ -28,8 +28,9 @@
                 android:layout_height="wrap_content">
 
 
-                <EditText
+                <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/lensModel"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -38,158 +39,143 @@
                     android:hint="@string/label_brand"
                     android:inputType="text|textCapSentences"
                     android:textSize="@dimen/txt_large"
+                    app:endIconMode="clear_text"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent" >
 
-                <CheckBox
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
                     android:id="@+id/zoomCheck"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_marginTop="8dp"
                     android:text="@string/label_zoom"
                     android:textSize="@dimen/txt_large"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/lensModel" />
 
-                <TextView
-                    android:id="@+id/focusLabel1"
-                    style="@style/FormLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginEnd="8dp"
-                    android:labelFor="@+id/focus1"
-                    android:text="@string/label_focus"
-                    android:textSize="@dimen/txt_large"
-                    app:layout_constraintEnd_toStartOf="@+id/barrier3"
-                    app:layout_constraintHorizontal_bias="0.0"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/zoomCheck" />
-
-                <EditText
+                <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/focus1"
-                    android:layout_width="100dp"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="8dp"
                     android:ems="10"
+                    android:hint="@string/label_focus"
                     android:inputType="numberDecimal"
                     android:textAlignment="textEnd"
                     android:textSize="@dimen/txt_large"
-                    app:layout_constraintEnd_toStartOf="@+id/barrier3"
+                    app:endIconMode="clear_text"
+                    app:layout_constraintEnd_toStartOf="@+id/centerGuide"
                     app:layout_constraintHorizontal_bias="0.0"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/focusLabel1"
-                    tools:text="1111" />
+                    app:layout_constraintTop_toBottomOf="@+id/zoomCheck">
 
-                <TextView
-                    android:id="@+id/textView3"
-                    style="@style/FormLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/label_aperture"
-                    android:textSize="@dimen/txt_large"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_bias="0.0"
-                    app:layout_constraintStart_toEndOf="@+id/barrier3"
-                    app:layout_constraintTop_toBottomOf="@+id/zoomCheck" />
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:text="1111" />
 
-                <Spinner
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/apert1"
-                    android:layout_width="100dp"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    app:layout_constraintBottom_toBottomOf="@+id/focus1"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_bias="0.0"
-                    app:layout_constraintStart_toEndOf="@+id/barrier3"
-                    app:layout_constraintTop_toTopOf="@+id/focus1" />
+                    app:layout_constraintStart_toEndOf="@+id/centerGuide"
+                    app:layout_constraintTop_toBottomOf="@+id/zoomCheck">
 
-                <TextView
-                    android:id="@+id/focusLabel2"
-                    style="@style/FormLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:labelFor="@+id/focus2"
-                    android:text="@string/label_focus"
-                    android:textSize="@dimen/txt_large"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/barrier4" />
+                    <AutoCompleteTextView
+                        android:id="@+id/apertureSelect1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/label_aperture"
+                        android:inputType="none" />
 
-                <EditText
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/focus2"
-                    android:layout_width="100dp"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:layout_marginEnd="8dp"
                     android:ems="10"
+                    android:hint="@string/label_focus"
                     android:inputType="numberDecimal"
                     android:textAlignment="textEnd"
                     android:textSize="@dimen/txt_large"
-                    app:layout_constraintEnd_toStartOf="@+id/barrier3"
+                    app:endIconMode="clear_text"
+                    app:layout_constraintEnd_toStartOf="@+id/centerGuide"
                     app:layout_constraintHorizontal_bias="0.0"
-                    app:layout_constraintStart_toEndOf="@+id/focusLabel2"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/focusLabel2" />
+                    app:layout_constraintTop_toTopOf="@+id/underFocus1">
 
-                <TextView
-                    android:id="@+id/textView5"
-                    style="@style/FormLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/label_aperture"
-                    android:textSize="@dimen/txt_large"
-                    app:layout_constraintStart_toEndOf="@+id/barrier3"
-                    app:layout_constraintTop_toTopOf="@+id/barrier4" />
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
 
-                <Spinner
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/apert2"
-                    android:layout_width="100dp"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    app:layout_constraintBottom_toBottomOf="@+id/focus2"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_bias="0.0"
-                    app:layout_constraintStart_toEndOf="@+id/barrier3"
-                    app:layout_constraintTop_toTopOf="@+id/focus2" />
+                    app:layout_constraintStart_toEndOf="@+id/centerGuide"
+                    app:layout_constraintTop_toTopOf="@+id/underFocus1">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/apertureSelect2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/label_aperture"
+                        android:inputType="none" />
+
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <androidx.constraintlayout.widget.Barrier
-                    android:id="@+id/barrier3"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:barrierDirection="end"
-                    app:constraint_referenced_ids="focusLabel1,focusLabel2,focus1,focus2" />
-
-                <androidx.constraintlayout.widget.Barrier
-                    android:id="@+id/barrier4"
+                    android:id="@+id/underFocus1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     app:barrierDirection="bottom"
-                    app:constraint_referenced_ids="focusLabel1,textView3,apert1,focus1" />
+                    app:constraint_referenced_ids="apert1,focus1" />
 
                 <androidx.constraintlayout.widget.Barrier
                     android:id="@+id/underFocus2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     app:barrierDirection="bottom"
-                    app:constraint_referenced_ids="focusLabel2,textView5,apert2,focus2" />
+                    app:constraint_referenced_ids="apert2,focus2" />
 
                 <androidx.constraintlayout.widget.Group
                     android:id="@+id/groupFocus2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:visibility="gone"
-                    app:constraint_referenced_ids="focusLabel2,textView5,apert2,focus2"
+                    app:constraint_referenced_ids="apert2,focus2"
                     tools:visibility="visible" />
 
-                <EditText
+                <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/lensTitle"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -198,12 +184,20 @@
                     android:hint="@string/label_title"
                     android:inputType="text|textCapSentences"
                     android:textSize="@dimen/txt_large"
+                    app:endIconMode="clear_text"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/underFocus2" />
+                    app:layout_constraintTop_toTopOf="@+id/underFocus2" >
 
-                <EditText
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/lensDesc"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -212,9 +206,25 @@
                     android:hint="@string/label_description"
                     android:inputType="textCapSentences|textMultiLine"
                     android:textSize="@dimen/txt_large"
+                    app:endIconMode="clear_text"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/lensTitle" />
+                    app:layout_constraintTop_toBottomOf="@+id/lensTitle">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/centerGuide"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.5"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -222,6 +232,7 @@
 
         <Button
             android:id="@+id/lensSave"
+            style="@style/Widget.MaterialComponents.Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"

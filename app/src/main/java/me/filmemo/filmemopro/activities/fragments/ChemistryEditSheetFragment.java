@@ -55,7 +55,7 @@ public class ChemistryEditSheetFragment extends BottomSheetDialogFragment {
         brandText = binding.brand;
         view.findViewById(R.id.saveButton).setOnClickListener(viewObj -> onSave());
 
-        ArrayAdapter<String> typeSpinAdapter = new NoFilterArrayAdapter(
+        ArrayAdapter<String> typeSpinAdapter = new NoFilterArrayAdapter<>(
                 requireContext(),
                 R.layout.spinner_text_view,
                 DataUtil.chemistryTypeStrings(resources)

@@ -6,13 +6,14 @@ import android.widget.Filter;
 
 import androidx.annotation.NonNull;
 
+import java.util.Arrays;
 import java.util.List;
 
-public class NoFilterArrayAdapter extends ArrayAdapter<String> {
+public class NoFilterArrayAdapter<T> extends ArrayAdapter<T> {
 
     private final Filter filter;
 
-    public NoFilterArrayAdapter(@NonNull Context context, int resource, @NonNull List<String> objects) {
+    public NoFilterArrayAdapter(@NonNull Context context, int resource, @NonNull List<T> objects) {
         super(context, resource, objects);
         filter = new Filter() {
             @Override
@@ -34,5 +35,13 @@ public class NoFilterArrayAdapter extends ArrayAdapter<String> {
     @Override
     public Filter getFilter() {
         return filter;
+    }
+
+    @NonNull
+    public static ArrayAdapter<CharSequence> createFromResource(@NonNull Context context, int textArrayResId, int textViewResId) {
+        return new NoFilterArrayAdapter<>(
+                context,
+                textViewResId,
+                Arrays.asList(context.getResources().getStringArray(textArrayResId)));
     }
 }

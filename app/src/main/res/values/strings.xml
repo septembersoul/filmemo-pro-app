@@ -193,5 +193,6 @@
     <string name="PREF_KEY_STORAGE_PATH" translatable="false">pref_storage_path</string>
     <string name="error_storage_dir_undefined">Storage path is not set</string>
     <string name="pref_change_storage">Change storage directory</string>
+    <string name="label_pick">Pick</string>
 
 </resources>
