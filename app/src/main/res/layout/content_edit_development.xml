@@ -3,8 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/fragmentDevelopmentEditForm"
-    android:name="me.filmemo.filmemopro.activities.fragments.DevelopmentEditFragment"
+    android:name="me.filmemo.filmemopro.activities.fragments.devel.DevelEditFragment"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
-    tools:layout="@layout/fragment_development_edit"/>
+    tools:layout="@layout/fragment_devel_edit"/>

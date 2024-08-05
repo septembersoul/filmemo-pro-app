@@ -38,7 +38,8 @@
                 android:layout_height="0dp"
                 app:srcCompat="@drawable/ic_more_vert_black_24dp"
                 android:contentDescription="context menu"
-                android:onClick="showPopup" app:layout_constraintEnd_toEndOf="parent"
+                android:onClick="showPopup"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
                 android:background="?android:selectableItemBackground"
@@ -51,11 +52,11 @@
             android:layout_marginStart="8dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
-            android:tint="@color/colorPrimaryDark"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@+id/valShutter"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_focal_len_24dp" />
+            app:srcCompat="@drawable/ic_focal_len_24dp"
+            app:tint="@color/colorPrimaryDark" />
         <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -74,11 +75,11 @@
             android:layout_marginStart="8dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
-            android:tint="@color/colorPrimaryDark"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@+id/valApert"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_timer_24dp" />
+            app:srcCompat="@drawable/ic_timer_24dp"
+            app:tint="@color/colorPrimaryDark" />
         <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -95,11 +96,11 @@
             android:layout_marginStart="8dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
-            android:tint="@color/colorPrimaryDark"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@+id/frameNumber"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_apert_24dp" />
+            app:srcCompat="@drawable/ic_apert_24dp"
+            app:tint="@color/colorPrimaryDark" />
         <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

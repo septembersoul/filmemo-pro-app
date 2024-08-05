@@ -37,7 +37,7 @@ public class DevelopmentEditViewModel extends BaseViewModelWithDatabase {
 
     private MediatorLiveData<DevelopmentInfo> liveDevelopmentInfo;
 
-    private List<String> dilutionList;
+    //private List<String> dilutionList;
 
     public DevelopmentEditViewModel(@NonNull Application application) {
         super(application);
@@ -47,13 +47,13 @@ public class DevelopmentEditViewModel extends BaseViewModelWithDatabase {
         return liveDevelopmentInfo;
     }
 
-    public void init(final String filmId, final String defaultIso, List<String> dilutionList,
+    public void init(final String filmId, final String defaultIso,
                      SharedPreferences preferences) {
 
         developerList = getDatabase().chemistryDao().loadByType(Chemistry.TYPE_DEVELOPER);
         stopBathList = getDatabase().chemistryDao().loadByType(Chemistry.TYPE_STOP_BATH);
         fixerList = getDatabase().chemistryDao().loadByType(Chemistry.TYPE_FIXER);
-        this.dilutionList = dilutionList;
+        //this.dilutionList = dilutionList;
         Application app = getApplication();
         if(liveDevelopmentInfo == null) {
             liveDevelopmentInfo = new MediatorLiveData<>();
@@ -92,6 +92,11 @@ public class DevelopmentEditViewModel extends BaseViewModelWithDatabase {
         return stopBathList;
     }
 
+    /**
+     *
+     * @return
+     * @deprecated
+     */
     public int getDeveloperSelection() {
         DevelopmentInfo info = liveDevelopmentInfo.getValue();
         if(info != null) {
@@ -105,6 +110,11 @@ public class DevelopmentEditViewModel extends BaseViewModelWithDatabase {
         return 0;
     }
 
+    /**
+     *
+     * @return
+     * @deprecated
+     */
     public void setDeveloperSelection(int index) {
         DevelopmentInfo info = liveDevelopmentInfo.getValue();
         String selected  = DataUtil.getSelectedValueFromAdapter(developerAdapter, index);
@@ -118,26 +128,41 @@ public class DevelopmentEditViewModel extends BaseViewModelWithDatabase {
         }
     }
 
+    /**
+     *
+     * @return
+     * @deprecated
+     */
     public int getDilutionSelection() {
-        DevelopmentInfo info = liveDevelopmentInfo.getValue();
-        if(info != null && !dilutionList.isEmpty() && !StringUtil.isBlank(info.getDilution()) ) {
-            int index = dilutionList.indexOf(info.getDilution());
-            return index > -1 ? index : 0;
-        }
+//        DevelopmentInfo info = liveDevelopmentInfo.getValue();
+//        if(info != null && !dilutionList.isEmpty() && !StringUtil.isBlank(info.getDilution()) ) {
+//            int index = dilutionList.indexOf(info.getDilution());
+//            return index > -1 ? index : 0;
+//        }
         return 0;
     }
 
+    /**
+     *
+     * @return
+     * @deprecated
+     */
     public void setDilutionSelection(int index) {
-        DevelopmentInfo info = liveDevelopmentInfo.getValue();
-        String selected = dilutionList.get(index);
-        if(info != null) {
-            if (info.getDilution().equals(selected)) {
-                return;
-            }
-            info.setDilution(selected);
-        }
+//        DevelopmentInfo info = liveDevelopmentInfo.getValue();
+//        String selected = dilutionList.get(index);
+//        if(info != null) {
+//            if (info.getDilution().equals(selected)) {
+//                return;
+//            }
+//            info.setDilution(selected);
+//        }
     }
 
+    /**
+     *
+     * @return
+     * @deprecated
+     */
     public int getFixerSelection() {
         DevelopmentInfo info = liveDevelopmentInfo.getValue();
         if(info != null) {
@@ -151,6 +176,11 @@ public class DevelopmentEditViewModel extends BaseViewModelWithDatabase {
         return 0;
     }
 
+    /**
+     *
+     * @return
+     * @deprecated
+     */
     public void setFixerSelection(int index) {
         DevelopmentInfo info = liveDevelopmentInfo.getValue();
         String selected  = DataUtil.getSelectedValueFromAdapter(fixerAdapter, index);
@@ -164,6 +194,11 @@ public class DevelopmentEditViewModel extends BaseViewModelWithDatabase {
         }
     }
 
+    /**
+     *
+     * @return
+     * @deprecated
+     */
     public int getStopBathSelection() {
         DevelopmentInfo info = liveDevelopmentInfo.getValue();
         if(info != null) {
@@ -177,6 +212,11 @@ public class DevelopmentEditViewModel extends BaseViewModelWithDatabase {
         return 0;
     }
 
+    /**
+     *
+     * @return
+     * @deprecated
+     */
     public void setStopBathSelection(int index) {
         DevelopmentInfo info = liveDevelopmentInfo.getValue();
         String selected  = DataUtil.getSelectedValueFromAdapter(stopBathAdapter, index);

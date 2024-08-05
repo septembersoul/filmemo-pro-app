@@ -4,7 +4,6 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
         <variable
             name="model"
             type="me.filmemo.filmemopro.model.DevelopmentInfoViewModel" />
@@ -76,7 +75,8 @@
                 android:contentDescription="@string/label_date"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/underFilmData"
-                app:srcCompat="@drawable/ic_calendar1_24dp" />
+                app:srcCompat="@drawable/ic_calendar1_24dp"
+                app:tint="@color/colorPrimary" />
 
             <TextView
                 android:id="@+id/dateTimeText"
@@ -108,7 +108,8 @@
                 android:contentDescription="@string/label_date"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/underDate"
-                app:srcCompat="@drawable/ic_chemistry_jar_24dp" />
+                app:srcCompat="@drawable/ic_chemistry_jar_24dp"
+                app:tint="@color/colorPrimary"/>
 
             <TextView
                 android:id="@+id/developerText"
@@ -123,6 +124,7 @@
                 app:layout_constraintHorizontal_chainStyle="packed"
                 app:layout_constraintStart_toEndOf="@+id/developmentImage"
                 app:layout_constraintTop_toTopOf="@+id/developmentImage"
+                app:tint="@color/colorPrimary"
                 tools:text="Kodak XTOL asdasd asdasd asd asdasd" />
 
             <TextView
@@ -213,7 +215,8 @@
                 android:contentDescription="@string/label_date"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/underDeveloper"
-                app:srcCompat="@drawable/ic_kolba_24dp" />
+                app:srcCompat="@drawable/ic_kolba_24dp"
+                app:tint="@color/colorPrimary"/>
 
             <TextView
                 android:id="@+id/stopBathText"
@@ -292,7 +295,8 @@
                 android:contentDescription="@string/label_date"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/underFixer"
-                app:srcCompat="@drawable/ic_wash_24dp" />
+                app:srcCompat="@drawable/ic_wash_24dp"
+                app:tint="@color/colorPrimary"/>
 
             <TextView
                 android:id="@+id/fixRemovalText"
@@ -378,7 +382,8 @@
                 android:contentDescription="@string/label_date"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/underWash"
-                app:srcCompat="@drawable/ic_reload_24" />
+                app:srcCompat="@drawable/ic_reload_24"
+                app:tint="@color/colorPrimary"/>
 
             <TextView
                 android:id="@+id/textView13"

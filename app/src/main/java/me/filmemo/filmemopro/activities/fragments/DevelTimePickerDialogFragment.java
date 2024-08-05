@@ -4,7 +4,6 @@ package me.filmemo.filmemopro.activities.fragments;
  */
 
 import android.app.Dialog;
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -56,10 +55,14 @@ public class DevelTimePickerDialogFragment extends DialogFragment {
         return instance;
     }
 
+    public void setListener(DevelTimePickerDialogListener listener) {
+        this.listener = listener;
+    }
+
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+        AlertDialog.Builder builder = new AlertDialog.Builder(requireActivity());
         LayoutInflater inflater = requireActivity().getLayoutInflater();
         View view = inflater.inflate(R.layout.dialog_devel_time_picker, null);
 
@@ -80,21 +83,28 @@ public class DevelTimePickerDialogFragment extends DialogFragment {
 
 //        final DevelTimePickerDialogFragment tthis = this;
         builder.setView(view)
-                .setPositiveButton(R.string.select, (dialog, id) -> listener.onTimeSelected(selectedTime(), buttonId))
+                .setPositiveButton(R.string.select, (dialog, id) -> {
+                    if (listener != null)
+                        listener.onTimeSelected(selectedTime(), buttonId);
+                })
                 .setNegativeButton(android.R.string.cancel, (dialog, id) -> dismiss());
         return builder.create();
     }
 
-    @Override
-    public void onAttach(Context context) {
-        super.onAttach(context);
-        try {
-            listener = (DevelTimePickerDialogListener) context;
-        } catch (ClassCastException e) {
-            throw new ClassCastException(getActivity().toString()
-                    + " must implement DevelTimePickerDialogListener");
-        }
-    }
+//    /**
+//     * @deprecated Use {@link #setListener(DevelTimePickerDialogListener)}
+//     * @param context
+//     */
+//    @Override
+//    public void onAttach(@NonNull Context context) {
+//        super.onAttach(context);
+////        try {
+////            listener = (DevelTimePickerDialogListener) context;
+////        } catch (ClassCastException e) {
+////            throw new ClassCastException(requireActivity()
+////                    + " must implement DevelTimePickerDialogListener");
+////        }
+//    }
 
     /**
      * Returns selected time.

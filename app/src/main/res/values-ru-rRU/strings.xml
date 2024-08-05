@@ -119,6 +119,7 @@
     <string name="accord_head_fixing">Стоп-ванна / Фиксирование</string>
     <string name="accord_head_wash">Финальная промывка</string>
     <string name="accord_head_agitation">Схема агитации</string>
+    <string name="accord_head_notes">Заметки</string>
     <string name="label_developer">Проявитель:</string>
     <string name="label_dilution">Разведение:</string>
     <string name="label_time">Время:</string>

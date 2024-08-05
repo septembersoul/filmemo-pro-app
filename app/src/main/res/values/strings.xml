@@ -143,6 +143,7 @@
     <string name="accord_head_fixing">Stop Bath / Fixing</string>
     <string name="accord_head_wash">Final Wash</string>
     <string name="accord_head_agitation">Agitation Scheme</string>
+    <string name="accord_head_notes">Notes</string>
     <string name="title_activity_development_view">Development Info</string>
     <string name="default_developer">Developer</string>
     <string name="default_fixer">Fixer</string>
