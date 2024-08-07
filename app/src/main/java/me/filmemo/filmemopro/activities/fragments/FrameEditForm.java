@@ -5,18 +5,21 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.ArrayAdapter;
-import android.widget.Spinner;
+import android.widget.AutoCompleteTextView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.vectordrawable.graphics.drawable.ArgbEvaluator;
 
+import com.google.android.material.textfield.TextInputLayout;
 import com.wdullaer.materialdatetimepicker.date.DatePickerDialog;
 import com.wdullaer.materialdatetimepicker.time.TimePickerDialog;
 
@@ -33,21 +36,22 @@ import me.filmemo.filmemopro.db.Lens;
 import me.filmemo.filmemopro.model.FrameEditViewModel;
 import me.filmemo.filmemopro.util.DataUtil;
 import me.filmemo.filmemopro.util.DateUtil;
+import me.filmemo.filmemopro.util.NoFilterArrayAdapter;
 import me.filmemo.filmemopro.util.StringUtil;
 
 /**
  * Fragment with frame edit form.
  */
-public class FrameEditForm extends FragmentWithDatePicker
-        implements FrameEditViewModel.OnLensSelectedListener
-{
+public class FrameEditForm extends FragmentWithDatePicker {
 
     private FrameEditViewModel viewModel;
-    private TextView shutterSpeed;
-    private TextView focalLength;
-    private Spinner cameraSelect;
-    private Spinner lensSelect;
+    private TextInputLayout shutterSpeed;
+    private TextInputLayout focalLength;
+    private TextInputLayout cameraSelect;
+    private TextInputLayout lensSelect;
     private View root;
+    private FragmentFrameEditFormBinding binding;
+    private List<AutoCompleteTextView> filters;
     private boolean bgAnimationRunning = false;
 
 //    private OnFragmentInteractionListener mListener;
@@ -71,16 +75,16 @@ public class FrameEditForm extends FragmentWithDatePicker
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        FragmentFrameEditFormBinding binding = DataBindingUtil.inflate(
+        binding = DataBindingUtil.inflate(
                 inflater, R.layout.fragment_frame_edit_form, container, false
         );
         // Required to updateCurrentFilm UI with LiveData
-        binding.setLifecycleOwner(getActivity());
-        // Set model only when object is loaded.
-        // Otherwise spinner selection is not properly populated.
-        viewModel.getLiveFrame().observe(getViewLifecycleOwner(), object -> binding.setModel(viewModel));
+        binding.setLifecycleOwner(getViewLifecycleOwner());
+
+        filters = Arrays.asList(binding.filter1Auto, binding.filter2Auto,
+                binding.filter3Auto, binding.filter4Auto);
 
         root = binding.getRoot();
         shutterSpeed = root.findViewById(R.id.textShutter);
@@ -88,39 +92,58 @@ public class FrameEditForm extends FragmentWithDatePicker
         cameraSelect = root.findViewById(R.id.selectCamera);
         lensSelect = root.findViewById(R.id.selectLens);
 
-        TextView dateText = root.findViewById(R.id.dateTimeText);
-        dateText.setOnClickListener(viewObj -> openDatePicker());
+        // Set model only when object is loaded.
+        // Otherwise spinner selection is not properly populated.
+        viewModel.getLiveFrame().observe(getViewLifecycleOwner(), object -> {
+            binding.setModel(viewModel);
+            updateFilterSelection();
+        });
+
+        //setOnItemSelectedListener() does not work. Thanks, Google.
+        binding.lensAuto.setOnItemClickListener(
+                (adapterView, view, position, id) -> {
+                    List<Lens> lenses = viewModel.getLenses().getValue();
+                    if (lenses != null) {
+                        Lens lensObject = lenses.get(position);
+                        onLensSelected(lensObject);
+                    }
+                }
+        );
+
+        for (AutoCompleteTextView filter : filters) {
+            filter.setOnItemClickListener((adapterView, view, position, id) -> updateFilterProperty());
+        }
+
+        binding.dateTimeButton.setOnClickListener(viewObj -> openDatePicker());
 
         viewModel.getCameras().observe(getViewLifecycleOwner(), cameraList -> {
-            viewModel.setCamerasAdapter(createSpinnerAdapter(cameraList));
-            viewModel.updateCameraSelection();
+            applyAdapter(cameraList, binding.cameraAuto, false);
         });
         viewModel.getLenses().observe(getViewLifecycleOwner(), lenses -> {
-            viewModel.setLensesAdapter(createSpinnerAdapter(lenses));
-            viewModel.updateLensSelection();
+            applyAdapter(lenses, binding.lensAuto, false);
         });
 
-        ArrayAdapter<CharSequence> adapterApert = ArrayAdapter.createFromResource(getContext(),
-                R.array.apertures, android.R.layout.simple_spinner_item);
-        adapterApert.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        viewModel.setApertureAdapter(adapterApert);
+        ArrayAdapter<CharSequence> apertureAdapter = ArrayAdapter.createFromResource(requireContext(),
+                R.array.apertures, R.layout.spinner_text_view);
+        binding.apertureAuto.setAdapter(apertureAdapter);
 
         viewModel.getFilters().observe(getViewLifecycleOwner(), filters -> {
-            viewModel.setFilter1Adapter(createSpinnerAdapter(filters));
-            viewModel.setFilter2Adapter(createSpinnerAdapter(filters));
-            viewModel.setFilter3Adapter(createSpinnerAdapter(filters));
-            viewModel.setFilter4Adapter(createSpinnerAdapter(filters));
-            viewModel.updateFilterSelection();
+            applyAdapter(filters, binding.filter1Auto, true);
+            applyAdapter(filters, binding.filter2Auto, true);
+            applyAdapter(filters, binding.filter3Auto, true);
+            applyAdapter(filters, binding.filter4Auto, true);
         });
 
-        viewModel.setOnLensSelectedListener(this);
-
-        root.findViewById(R.id.buttonShutterShort).setOnClickListener(v -> {
-            ShutterShortDialogFragment newFragment = ShutterShortDialogFragment.getInstance(shutterSpeed.getText().toString());
+        binding.buttonShutterShort.setOnClickListener(v -> {
+            ShutterShortDialogFragment newFragment = ShutterShortDialogFragment.getInstance(
+                    shutterSpeed.getEditText().getText().toString()
+            );
             newFragment.show(getChildFragmentManager(), "shutterShort");
         });
-        root.findViewById(R.id.buttonShutterLong).setOnClickListener(v -> {
-            ShutterLongDialogFragment newFragment = ShutterLongDialogFragment.getInstance(shutterSpeed.getText().toString());
+        binding.buttonShutterLong.setOnClickListener(v -> {
+            ShutterLongDialogFragment newFragment = ShutterLongDialogFragment.getInstance(
+                    shutterSpeed.getEditText().getText().toString()
+            );
             newFragment.show(getChildFragmentManager(), "shutterLong");
         });
 
@@ -133,34 +156,27 @@ public class FrameEditForm extends FragmentWithDatePicker
 //        mListener = null;
     }
 
-    @Override
+    //@Override
     public void onLensSelected(Lens lens) {
-        if(lens != null && lens.getZoom() == 0) {
+        if (lens != null && lens.getZoom() == 0) {
+            // Set default focal length if the lens is not zoom.
             String f = !StringUtil.isBlank(lens.getFocus1()) ? lens.getFocus1() : lens.getFocus2();
-            focalLength.setText(f);
+            focalLength.getEditText().setText(f);
             focalLength.setError(null);
         }
     }
 
     public void setShutterSpeed(String newValue) {
         shutterSpeed.setError(null);
-        shutterSpeed.setText(newValue);
+        shutterSpeed.getEditText().setText(newValue);
     }
 
     public boolean validateFields() {
         boolean valid = true;
-        List<TextView> requiredText = Arrays.asList(shutterSpeed, focalLength);
-        for (TextView view : requiredText) {
-            if (StringUtil.isBlank(view.getText())) {
+        List<TextInputLayout> requiredText = Arrays.asList(shutterSpeed, focalLength, cameraSelect, lensSelect);
+        for (TextInputLayout view : requiredText) {
+            if (StringUtil.isBlank(view.getEditText().getText())) {
                 view.setError(getString(R.string.error_empty_field));
-                valid = false;
-            }
-        }
-        List<Spinner> spinners = Arrays.asList(cameraSelect, lensSelect);
-        for (Spinner view : spinners) {
-            String text = view.getSelectedItem().toString();
-            if (StringUtil.isBlank(text)) {
-                ((TextView)view.getSelectedView()).setError(getString(R.string.error_empty_field));
                 valid = false;
             }
         }
@@ -168,7 +184,7 @@ public class FrameEditForm extends FragmentWithDatePicker
     }
 
     public void startColorAnimation(boolean error) {
-        if(!bgAnimationRunning) {
+        if (!bgAnimationRunning) {
             bgAnimationRunning = true;
             int startColor = root.getSolidColor();
             int endColor = !error ? getResources().getColor(R.color.bgSuccess) : getResources().getColor(R.color.bgError);
@@ -191,22 +207,60 @@ public class FrameEditForm extends FragmentWithDatePicker
 
     ///////////////////////////////////////////
 
-    private ArrayAdapter<CharSequence> createSpinnerAdapter(List<? extends HasTitle> options) {
-        List<String> values = new ArrayList<>();
-        values.add("");
-        values.addAll(DataUtil.collectTitles(options));
-        ArrayAdapter<CharSequence> adapter =
-                new ArrayAdapter(getContext(), android.R.layout.simple_spinner_item, values);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        return adapter;
+    /**
+     * Updates selected item for all filter select boxes.
+     */
+    private void updateFilterSelection() {
+        if(getFrame() != null) {
+            List<String> filterList = new ArrayList<>(0);
+            String filtersStr = getFrame().getFilters();
+            if(filtersStr != null) {
+                // If filtersStr is empty split array will contain single element with empty string
+                String[] split = filtersStr.split(Frame.FILTER_DELIMITER_REGEX, -1);
+                filterList = Arrays.asList(split);
+            }
+
+            for (int i=0; i < filters.size(); i++) {
+                if (filterList.size() >= i+1) {
+                    filters.get(i).setText(filterList.get(i));
+                } else {
+                    filters.get(i).setText("");
+                }
+            }
+        }
+    }
+
+    /**
+     * Updates "filters" property in the frame object.
+     */
+    private void updateFilterProperty() {
+        if(getFrame() != null) {
+            List<String> selectedFilters = new ArrayList<>();
+            for (AutoCompleteTextView filter : filters) {
+                selectedFilters.add(filter.getText().toString());
+            }
+            String value = TextUtils.join(Frame.FILTER_DELIMITER, selectedFilters);
+            if(!getFrame().getFilters().equals(value)) {
+                getFrame().setFilters(value);
+            }
+        }
+    }
+
+    private void applyAdapter(List<? extends HasTitle> options, AutoCompleteTextView input, boolean withEmptyValue) {
+        List<String> strings = DataUtil.collectTitles(options);
+        if (withEmptyValue) strings.add(0, "");
+        ArrayAdapter<String> adapter = new NoFilterArrayAdapter<>(
+                requireContext(), R.layout.spinner_text_view, strings
+        );
+        input.setAdapter(adapter);
     }
 
     private void openDatePicker() {
         Frame frame = viewModel.getLiveFrame().getValue();
-        if(frame != null) {
+        if (frame != null) {
             Calendar date = DateUtil.calendarFromTimeMillis(frame.getCreated());
             DatePickerDialog dpd = getDatePickerManager().createDatePicker(date);
-            dpd.show(getActivity().getSupportFragmentManager(), "DatePickerDialog");
+            dpd.show(requireActivity().getSupportFragmentManager(), "DatePickerDialog");
         }
     }
 
@@ -214,13 +268,13 @@ public class FrameEditForm extends FragmentWithDatePicker
         Frame frame = viewModel.getLiveFrame().getValue();
         Calendar date = DateUtil.calendarFromTimeMillis(frame.getCreated());
         TimePickerDialog dpd = getDatePickerManager().createTimePicker(date);
-        dpd.show(getActivity().getSupportFragmentManager(), "TimePickerDialog");
+        dpd.show(requireActivity().getSupportFragmentManager(), "TimePickerDialog");
     }
 
     @Override
     public void onDateSet(DatePickerDialog view, int year, int monthOfYear, int dayOfMonth) {
         Frame frame = viewModel.getLiveFrame().getValue();
-        if(frame!=null) {
+        if (frame != null) {
             Calendar date = DateUtil.calendarFromTimeMillis(frame.getCreated());
             date.set(Calendar.YEAR, year);
             date.set(Calendar.MONTH, monthOfYear);
@@ -233,7 +287,7 @@ public class FrameEditForm extends FragmentWithDatePicker
     @Override
     public void onTimeSet(TimePickerDialog view, int hourOfDay, int minute, int second) {
         Frame frame = viewModel.getLiveFrame().getValue();
-        if(frame!=null) {
+        if (frame != null) {
             Calendar date = DateUtil.calendarFromTimeMillis(frame.getCreated());
             date.set(Calendar.HOUR_OF_DAY, hourOfDay);
             date.set(Calendar.MINUTE, minute);
@@ -244,17 +298,7 @@ public class FrameEditForm extends FragmentWithDatePicker
 
     @Override
     protected TextView getDateTextField() {
-        return null;
-    }
-
-
-    @Override
-    protected void updateDateTimeText(Calendar date, String timeZone) {
-        Frame frame = viewModel.getLiveFrame().getValue();
-        if(frame != null) {
-            frame.setCreated(date.getTimeInMillis());
-            viewModel.getLiveFrame().postValue(frame);
-        }
+        return binding.dateTimeButton;
     }
 
 }

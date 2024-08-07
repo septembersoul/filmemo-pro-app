@@ -91,6 +91,12 @@ public class ShutterShortDialogFragment extends AbstractShutterPickerDialogFragm
     }
 
     @Override
+    public void onDetach() {
+        super.onDetach();
+        listener = null;
+    }
+
+    @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putString(ARG_SHUTTER, selectedShutterSpeed());

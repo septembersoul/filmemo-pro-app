@@ -94,6 +94,12 @@ public class ShutterLongDialogFragment extends AbstractShutterPickerDialogFragme
         }
     }
 
+    @Override
+    public void onDetach() {
+        super.onDetach();
+        listener = null;
+    }
+
     /**
      * {@inheritDoc}
      */

@@ -7,6 +7,9 @@ import android.content.res.Resources;
 import android.text.TextUtils;
 import android.widget.ArrayAdapter;
 
+import androidx.annotation.NonNull;
+import androidx.lifecycle.LiveData;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -145,6 +148,19 @@ public class DataUtil {
             return (String) adapter.getItem(index);
         }
         return "";
+    }
+
+    /**
+     * Retrieves string value from {@link LiveData}
+     * or returns empty string if it has no value.
+     *
+     * @param liveData Live data
+     * @return String value or empty string
+     */
+    public static String getStringOrEmpty(@NonNull LiveData<String> liveData) {
+        if (liveData.getValue() == null)
+            return "";
+        return liveData.getValue();
     }
 
 //    public static List<String> collectSavedCameras(List<Frame> frames) {
