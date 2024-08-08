@@ -9,8 +9,9 @@ import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.List;
 
@@ -52,7 +53,7 @@ public class PredefinedFilmsDialogFragment extends DialogFragment {
 //        if(savedInstanceState != null) {
 //            selectedBrandPosition = (int) savedInstanceState.get(STATE_KEY_BRAND_POSITION);
 //        }
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+        var builder = new MaterialAlertDialogBuilder(requireActivity());
         LayoutInflater inflater = requireActivity().getLayoutInflater();
         View view = inflater.inflate(R.layout.dialog_predefined_films, null);
 
@@ -63,15 +64,9 @@ public class PredefinedFilmsDialogFragment extends DialogFragment {
 
         List<String> brands = filmLib.brands();
         ArrayAdapter<CharSequence> adapter =
-                new ArrayAdapter(getContext(), android.R.layout.simple_spinner_item, brands);
+                new ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, brands);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         brandSpinner.setAdapter(adapter);
-
-//        String firstBrand = brands.get(0);
-//        int position = brandSpinner.getSelectedItemPosition();
-//        String selectedBrand = brands.get(position);
-//        List<PredefinedFilmItem> films = filmLib.filmsForBrand(selectedBrand);
-//        filmSpinner.setAdapter(createFilmAdapter(films));
 
         builder.setView(view)
                 .setPositiveButton(R.string.select, (dialog, id) -> listener.onFilmSelected(getSelectedBrand(), getSelectedFilm()))

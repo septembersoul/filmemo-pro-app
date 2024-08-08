@@ -12,9 +12,10 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.exception.StorageException;
@@ -104,11 +105,11 @@ public abstract class BaseActivity extends AppCompatActivity {
         Resources resources = getResources();
         int icon;
         if(status == STATUS_ERROR) {
-            icon = android.R.drawable.ic_dialog_alert;
+            icon = R.drawable.mat_warning_24dp;
         } else {
-            icon = android.R.drawable.ic_dialog_info;
+            icon = R.drawable.mat_info_24dp;
         }
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(resources.getString(R.string.dlg_error))
                 .setMessage(message)
                 .setIcon(icon)
@@ -120,10 +121,10 @@ public abstract class BaseActivity extends AppCompatActivity {
     protected void showStorageWarnDialog(final DialogInterface.OnClickListener okListener) {
         Resources resources = getResources();
         //todo Set up correct message strings
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(resources.getString(R.string.error_storage_dir_undefined))
                 .setMessage("You will be prompted to select a folder to store application data.")
-                .setIcon(android.R.drawable.ic_dialog_info)
+                .setIcon(R.drawable.mat_info_24dp)
                 .setPositiveButton(android.R.string.ok, okListener).show();
                 //.setNegativeButton(android.R.string.no, null).show();
     }

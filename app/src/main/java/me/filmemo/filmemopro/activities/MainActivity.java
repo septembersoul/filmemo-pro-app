@@ -18,7 +18,6 @@ import android.widget.PopupMenu;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.SearchView;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
@@ -28,6 +27,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.codemybrainsout.ratingdialog.RatingDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 
@@ -303,10 +303,10 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
 
     private void confirmAndRemove(FilmRoll film) {
         Resources resources = getResources();
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(resources.getString(R.string.dlg_remove_film))
                 .setMessage(resources.getString(R.string.dlg_remove_film_msg))
-                .setIcon(android.R.drawable.ic_dialog_alert)
+                .setIcon(R.drawable.mat_warning_24dp)
                 .setPositiveButton(android.R.string.yes, (dialog, whichButton)
                         -> viewModel.delete(film, new DefaultDataRemoveTaskListener(getApplicationContext())))
                 .setNegativeButton(android.R.string.no, null).show();

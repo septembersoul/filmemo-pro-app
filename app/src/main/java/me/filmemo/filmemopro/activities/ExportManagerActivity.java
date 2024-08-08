@@ -12,11 +12,12 @@ import android.widget.ImageView;
 import android.widget.PopupMenu;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.documentfile.provider.DocumentFile;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 
@@ -138,20 +139,20 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
 
     private void confirmFlushFiles() {
         Resources resources = getResources();
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(resources.getString(R.string.dlg_remove_all_files))
 //                .setMessage(resources.getString(R.string.dlg_remove_film_msg))
-                .setIcon(android.R.drawable.ic_dialog_alert)
+                .setIcon(R.drawable.mat_warning_24dp)
                 .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> flushFiles())
                 .setNegativeButton(android.R.string.no, null).show();
     }
 
     private void confirmRemoveFile(DocumentFile file) {
         Resources resources = getResources();
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(resources.getString(R.string.dlg_remove_file))
 //                .setMessage(resources.getString(R.string.dlg_remove_film_msg))
-                .setIcon(android.R.drawable.ic_dialog_alert)
+                .setIcon(R.drawable.mat_warning_24dp)
                 .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> removeFile(file))
                 .setNegativeButton(android.R.string.no, null).show();
     }

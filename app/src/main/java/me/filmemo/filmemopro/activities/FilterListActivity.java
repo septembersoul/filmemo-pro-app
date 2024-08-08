@@ -7,10 +7,11 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.PopupMenu;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 
@@ -124,10 +125,10 @@ public class FilterListActivity extends AbstractTogglePlaceholderActivity implem
 
     private void confirmAndRemove(Filter filter) {
         Resources resources = getResources();
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(resources.getString(R.string.dlg_remove_filter))
                 .setMessage("")
-                .setIcon(android.R.drawable.ic_dialog_alert)
+                .setIcon(R.drawable.mat_warning_24dp)
                 .setPositiveButton(android.R.string.yes, (dialog, whichButton)
                         -> viewModel.delete(filter, new DefaultDataRemoveTaskListener(getApplicationContext())))
                 .setNegativeButton(android.R.string.no, null).show();

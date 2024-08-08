@@ -13,8 +13,9 @@ import android.widget.NumberPicker;
 import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -65,7 +66,7 @@ public class FilmFilterDialogFragment extends DialogFragment {
 //            filmFilterData = new FilmFilterData();
 //        }
 
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+        var builder = new MaterialAlertDialogBuilder(requireActivity());
         LayoutInflater inflater = requireActivity().getLayoutInflater();
         View view = inflater.inflate(R.layout.dialog_film_filter, null);
 
@@ -84,7 +85,7 @@ public class FilmFilterDialogFragment extends DialogFragment {
         );
         relevanceSpinner = view.findViewById(R.id.relevance);
         ArrayAdapter<String> adapter =
-                new ArrayAdapter<>(getContext(), android.R.layout.simple_spinner_item, relevanceValues);
+                new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_item, relevanceValues);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         relevanceSpinner.setAdapter(adapter);
 
@@ -107,7 +108,7 @@ public class FilmFilterDialogFragment extends DialogFragment {
         try {
             listener = (FilmFilterDialogListener) context;
         } catch (ClassCastException e) {
-            throw new ClassCastException(getActivity().toString()
+            throw new ClassCastException(requireActivity()
                     + " must implement FilmFilterDialogListener");
         }
     }

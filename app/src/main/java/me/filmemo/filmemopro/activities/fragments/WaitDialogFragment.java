@@ -7,13 +7,15 @@ import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import me.filmemo.filmemopro.R;
 
 /**
  * @author Taras Kortunov 2019-03-06
+ * @deprecated
  */
 public class WaitDialogFragment extends DialogFragment {
 
@@ -22,8 +24,8 @@ public class WaitDialogFragment extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
-        LayoutInflater inflater = getActivity().getLayoutInflater();
+        var builder = new MaterialAlertDialogBuilder(requireContext());
+        LayoutInflater inflater = requireActivity().getLayoutInflater();
         View view = inflater.inflate(R.layout.fragment_dialog_wait, null);
         builder.setView(view)
                 .setCancelable(false);

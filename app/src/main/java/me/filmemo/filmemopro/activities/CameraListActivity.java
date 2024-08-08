@@ -8,10 +8,11 @@ import android.widget.ImageView;
 import android.widget.PopupMenu;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 
@@ -105,10 +106,10 @@ public class CameraListActivity extends AbstractTogglePlaceholderActivity implem
 
     private void confirmAndRemove(Camera camera) {
         Resources resources = getResources();
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(resources.getString(R.string.dlg_remove_camera))
                 .setMessage("")
-                .setIcon(android.R.drawable.ic_dialog_alert)
+                .setIcon(R.drawable.mat_warning_24dp)
                 .setPositiveButton(android.R.string.yes, (dialog, whichButton)
                         -> viewModel.deleteCamera(camera, new DefaultDataRemoveTaskListener(getApplicationContext())))
                 .setNegativeButton(android.R.string.no, null).show();

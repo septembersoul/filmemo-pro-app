@@ -9,10 +9,11 @@ import android.widget.ImageView;
 import android.widget.PopupMenu;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 
@@ -148,10 +149,10 @@ public class LensListActivity extends AbstractTogglePlaceholderActivity implemen
 
     private void confirmAndRemove(Lens lens) {
         Resources resources = getResources();
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(resources.getString(R.string.dlg_remove_lens))
                 .setMessage("")
-                .setIcon(android.R.drawable.ic_dialog_alert)
+                .setIcon(R.drawable.mat_warning_24dp)
                 .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
                     viewModel.delete(lens, new DefaultDataRemoveTaskListener(getApplicationContext()));
                 })

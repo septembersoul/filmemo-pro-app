@@ -8,11 +8,12 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.PreferenceManager;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.async.DefaultDataRemoveTaskListener;
@@ -90,10 +91,10 @@ public class DevelopmentViewActivity extends SecondaryDrawerActivity {
         LiveData<DevelopmentInfo> developmentInfoLiveData = viewModel.getDevelopmentInfoLiveData();
         if(developmentInfoLiveData != null && developmentInfoLiveData.getValue() != null) {
             Resources resources = getResources();
-            new AlertDialog.Builder(this)
+            new MaterialAlertDialogBuilder(this)
                     .setTitle(resources.getString(R.string.dlg_remove_dev_info))
                     .setMessage("")
-                    .setIcon(android.R.drawable.ic_dialog_alert)
+                    .setIcon(R.drawable.mat_warning_24dp)
                     .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
                         viewModel.delete(
                                 developmentInfoLiveData.getValue(),

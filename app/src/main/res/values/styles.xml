@@ -12,6 +12,8 @@
         <item name="colorNavigationItem">@color/menu_item_color_state</item>
         <item name="colorNavigationItemSelected">@color/colorWhite</item>
         <item name="drawableNavigationItemBackground">@drawable/menu_background_color_state</item>
+
+<!--        <item name="alertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog</item>-->
     </style>
 
     <style name="AppTheme.NoActionBar">
@@ -22,6 +24,16 @@
     <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.MaterialComponents.Dark.ActionBar" />
 
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.MaterialComponents.Light" />
+
+    <style name="CustomMaterialAlertDialog" parent="@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="materialAlertDialogTitleIconStyle">@style/CustomAlertDialogIconStyle</item>
+    </style>
+
+    <style name="CustomAlertDialogIconStyle" parent="@style/MaterialAlertDialog.MaterialComponents.Title.Icon">
+        <item name="android:tint">@color/colorPrimary</item>
+        <item name="android:width">56dp</item>
+        <item name="android:height">56dp</item>
+    </style>
 
     <!--<style name="AppTheme.labelDefault">-->
     <!--<item name="android:textSize">@dimen/txt_normal</item>-->

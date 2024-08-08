@@ -50,13 +50,13 @@ public class SettingsActivity extends SecondaryDrawerActivity {
         @Override
         public void onCreate(@Nullable Bundle savedInstanceState) {
             super.onCreate(savedInstanceState);
-            storageManager = new StorageManager(getActivity().getApplicationContext());
+            storageManager = new StorageManager(requireContext());
             storagePickerLauncher = registerForActivityResult(new ActivityResultContracts.OpenDocumentTree(),
                     uri -> {
                         if(uri != null) {
                             storageManager.saveRootDir(uri);
                             Toast.makeText(
-                                    getActivity().getApplicationContext(),
+                                    requireContext(),
                                     R.string.mess_data_saved,
                                     Toast.LENGTH_LONG).show();
                         }
