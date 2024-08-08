@@ -15,7 +15,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import me.filmemo.filmemopro.R;
-import me.filmemo.filmemopro.databinding.ContentLensViewBinding;
+import me.filmemo.filmemopro.databinding.FragmentLensViewBinding;
 import me.filmemo.filmemopro.model.LensViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
 
@@ -27,8 +27,8 @@ public class LensViewSheetFragment extends BottomSheetDialogFragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
     {
-        ContentLensViewBinding binding = DataBindingUtil.inflate(inflater, R.layout.content_lens_view, container, false);
-        binding.setLifecycleOwner(this);
+        FragmentLensViewBinding binding = DataBindingUtil.inflate(inflater, R.layout.fragment_lens_view, container, false);
+        binding.setLifecycleOwner(getViewLifecycleOwner());
 
         viewModel = new ViewModelProvider(this).get(LensViewModel.class);
         String lensId = getArguments() != null ? getArguments().getString(ARG_LENS_ID) : "";

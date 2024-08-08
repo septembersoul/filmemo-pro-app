@@ -55,7 +55,7 @@ public class LensEditSheetFragment extends BottomSheetDialogFragment {
     {
         //super.onCreateView(inflater, container, savedInstanceState);
 
-        View view = inflater.inflate(R.layout.content_edit_lens, container, false);
+        View view = inflater.inflate(R.layout.fragment_edit_lens_form, container, false);
 
         lensBrand = view.findViewById(R.id.lensModel);
         lensDesc = view.findViewById(R.id.lensDesc);

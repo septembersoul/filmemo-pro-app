@@ -31,10 +31,6 @@
             android:name=".activities.EditDevelopmentActivity"
             android:label="@string/title_activity_edit_development"
             android:theme="@style/AppTheme.NoActionBar" />
-<!--        <activity-->
-<!--            android:name=".activities.EditChemistryActivity"-->
-<!--            android:label="@string/title_activity_edit_chemistry"-->
-<!--            android:theme="@style/AppTheme.NoActionBar" />-->
         <activity
             android:name=".activities.MainActivity"
             android:theme="@style/AppTheme.NoActionBar"
@@ -44,10 +40,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".activities.FrameViewActivity"
-            android:label="@string/title_activity_frame_view"
-            android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.CameraListActivity"
             android:label="@string/my_cameras"
@@ -60,42 +52,10 @@
             android:name=".activities.FilterListActivity"
             android:label="@string/my_filters"
             android:theme="@style/AppTheme.NoActionBar" />
-<!--        <activity-->
-<!--            android:name=".activities.EditCameraActivity"-->
-<!--            android:label="@string/add_camera"-->
-<!--            android:theme="@style/AppTheme.NoActionBar" />-->
-<!--        <activity-->
-<!--            android:name=".activities.EditLensActivity"-->
-<!--            android:label="@string/add_lens"-->
-<!--            android:theme="@style/AppTheme.NoActionBar" />-->
-<!--        <activity-->
-<!--            android:name=".activities.EditFilterActivity"-->
-<!--            android:label="@string/add_filter"-->
-<!--            android:theme="@style/AppTheme.NoActionBar" />-->
         <activity
             android:name=".activities.EditFramesActivity"
             android:label="@string/edit_frame"
             android:theme="@style/AppTheme.NoActionBar" />
-<!--        <activity-->
-<!--            android:name=".activities.EditFilmRollActivity"-->
-<!--            android:label="@string/title_activity_edit_film_roll"-->
-<!--            android:theme="@style/AppTheme.NoActionBar" />-->
-<!--        <activity-->
-<!--            android:name=".activities.CameraViewActivity"-->
-<!--            android:label="@string/title_activity_camera_view"-->
-<!--            android:theme="@style/AppTheme.NoActionBar" />-->
-<!--        <activity-->
-<!--            android:name=".activities.FilmViewActivity"-->
-<!--            android:label="@string/title_activity_film_view"-->
-<!--            android:theme="@style/AppTheme.NoActionBar" />-->
-<!--        <activity-->
-<!--            android:name=".activities.FilterViewActivity"-->
-<!--            android:label="@string/title_activity_filter_view"-->
-<!--            android:theme="@style/AppTheme.NoActionBar" />-->
-<!--        <activity-->
-<!--            android:name=".activities.LensViewActivity"-->
-<!--            android:label="@string/title_activity_lens_view"-->
-<!--            android:theme="@style/AppTheme.NoActionBar" />-->
         <activity
             android:name=".activities.FrameListActivity"
             android:label="@string/title_activity_frame_list"
@@ -120,29 +80,6 @@
             android:name=".activities.SettingsActivity"
             android:label="@string/title_activity_settings"
             android:theme="@style/AppTheme.NoActionBar"/>
-        
-<!--        <service-->
-<!--            android:name=".service.BackupService"-->
-<!--            android:exported="false"-->
-<!--            android:permission="android.permission.BIND_JOB_SERVICE" />-->
-<!--        <service-->
-<!--            android:name=".service.BackupRestoreService"-->
-<!--            android:exported="false"-->
-<!--            android:permission="android.permission.BIND_JOB_SERVICE" />-->
-<!--        <service-->
-<!--            android:name=".service.PdfExportService"-->
-<!--            android:exported="false"-->
-<!--            android:permission="android.permission.BIND_JOB_SERVICE" />-->
-
-<!--        <provider-->
-<!--            android:name=".FileProvider"-->
-<!--            android:authorities="${applicationId}.fileprovider"-->
-<!--            android:exported="false"-->
-<!--            android:grantUriPermissions="true">-->
-<!--            <meta-data-->
-<!--                android:name="android.support.FILE_PROVIDER_PATHS"-->
-<!--                android:resource="@xml/filepaths" />-->
-<!--        </provider>-->
     </application>
 
 </manifest>

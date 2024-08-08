@@ -102,7 +102,7 @@ public class BackupCreateWorker extends AbstractBackupWorker {
             try (JsonWriter writer = new JsonWriter(new OutputStreamWriter(outputStream, StandardCharsets.UTF_8))) {
                 writer.beginObject();
                 /////////////////////////////////
-                writer.name(AbstractBackupService.JsonProperties.FILMS);
+                writer.name(AbstractBackupWorker.JsonProperties.FILMS);
                 writer.beginArray();
                 List<FilmRoll> films = database.filmRollDao().loadAllSync();
                 for (FilmRoll film : films) {

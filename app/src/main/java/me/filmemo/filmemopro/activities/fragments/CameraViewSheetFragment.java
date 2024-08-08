@@ -26,15 +26,13 @@ public class CameraViewSheetFragment extends BottomSheetDialogFragment {
 
     public static final String ARG_ID = "id";
 
-    private CameraModel model;
-
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
     {
         View view = inflater.inflate(R.layout.fragment_name_desc_view_dialog, container, false);
         TextView title = view.findViewById(R.id.textTitle);
         TextView description = view.findViewById(R.id.textDescription);
-        model = new ViewModelProvider(this).get(CameraModel.class);
+        CameraModel model = new ViewModelProvider(this).get(CameraModel.class);
         String cameraId = getArguments() != null ? getArguments().getString(ARG_ID) : "";
         model.init(cameraId);
         model.getCamera().observe(this, camera -> {

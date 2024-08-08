@@ -57,6 +57,7 @@
     <string name="title_activity_about_app">О приложении</string>
     <string name="no_notes">Без заметок</string>
     <string name="no_brand">Без бренда</string>
+    <string name="no_data">Нет данных</string>
     <string name="unkown">неизвестно</string>
     <string name="dlg_please_wait">Подождите пожалуйста</string>
     <string name="label_lens">Объектив:</string>

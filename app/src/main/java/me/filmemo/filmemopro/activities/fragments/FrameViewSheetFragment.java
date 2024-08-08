@@ -16,7 +16,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import me.filmemo.filmemopro.R;
-import me.filmemo.filmemopro.databinding.ContentFrameViewBinding;
+import me.filmemo.filmemopro.databinding.FragmentFrameViewBinding;
 import me.filmemo.filmemopro.model.FrameViewModel;
 import me.filmemo.filmemopro.util.StringUtil;
 
@@ -47,8 +47,8 @@ public class FrameViewSheetFragment extends BottomSheetDialogFragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState)
     {
-        ContentFrameViewBinding binding = DataBindingUtil.inflate(getLayoutInflater(), R.layout.content_frame_view, container, true);
-        binding.setLifecycleOwner(this);
+        FragmentFrameViewBinding binding = DataBindingUtil.inflate(getLayoutInflater(), R.layout.fragment_frame_view, container, true);
+        binding.setLifecycleOwner(getViewLifecycleOwner());
         binding.setModel(viewModel);
         return binding.getRoot();
     }

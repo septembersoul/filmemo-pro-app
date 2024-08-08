@@ -5,7 +5,6 @@ package me.filmemo.filmemopro.model;
 
 import android.app.Application;
 import android.content.SharedPreferences;
-import android.widget.ArrayAdapter;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
@@ -21,7 +20,6 @@ import me.filmemo.filmemopro.db.Chemistry;
 import me.filmemo.filmemopro.db.DevelopmentInfo;
 import me.filmemo.filmemopro.db.DevelopmentInfoTask;
 import me.filmemo.filmemopro.db.PrimaryKeyGenerator;
-import me.filmemo.filmemopro.util.DataUtil;
 import me.filmemo.filmemopro.util.PreferencesConstants;
 import me.filmemo.filmemopro.util.StringUtil;
 
@@ -31,9 +29,9 @@ public class DevelopmentEditViewModel extends BaseViewModelWithDatabase {
     private LiveData<List<Chemistry>> fixerList;
     private LiveData<List<Chemistry>> stopBathList;
 
-    private ArrayAdapter<CharSequence> developerAdapter;
-    private ArrayAdapter<CharSequence> fixerAdapter;
-    private ArrayAdapter<CharSequence> stopBathAdapter;
+//    private ArrayAdapter<CharSequence> developerAdapter;
+//    private ArrayAdapter<CharSequence> fixerAdapter;
+//    private ArrayAdapter<CharSequence> stopBathAdapter;
 
     private MediatorLiveData<DevelopmentInfo> liveDevelopmentInfo;
 
@@ -92,143 +90,6 @@ public class DevelopmentEditViewModel extends BaseViewModelWithDatabase {
         return stopBathList;
     }
 
-    /**
-     *
-     * @return
-     * @deprecated
-     */
-    public int getDeveloperSelection() {
-        DevelopmentInfo info = liveDevelopmentInfo.getValue();
-        if(info != null) {
-            return DataUtil.getSelectedIndexFromAdapter(developerAdapter, info.getDeveloper());
-        }
-//        List<String> titles = DataUtil.collectTitles(developerList.getValue());
-//        if(info != null && !titles.isEmpty() && !StringUtil.isBlank(info.getDeveloper()) ) {
-//            int index = titles.indexOf(info.getDeveloper());
-//            return index > -1 ? index : 0;
-//        }
-        return 0;
-    }
-
-    /**
-     *
-     * @return
-     * @deprecated
-     */
-    public void setDeveloperSelection(int index) {
-        DevelopmentInfo info = liveDevelopmentInfo.getValue();
-        String selected  = DataUtil.getSelectedValueFromAdapter(developerAdapter, index);
-//        List<String> titles = DataUtil.collectTitles(developerList.getValue());
-//        String selected = titles.get(index);
-        if(info != null) {
-            if (info.getDeveloper().equals(selected)) {
-                return;
-            }
-            info.setDeveloper(selected);
-        }
-    }
-
-    /**
-     *
-     * @return
-     * @deprecated
-     */
-    public int getDilutionSelection() {
-//        DevelopmentInfo info = liveDevelopmentInfo.getValue();
-//        if(info != null && !dilutionList.isEmpty() && !StringUtil.isBlank(info.getDilution()) ) {
-//            int index = dilutionList.indexOf(info.getDilution());
-//            return index > -1 ? index : 0;
-//        }
-        return 0;
-    }
-
-    /**
-     *
-     * @return
-     * @deprecated
-     */
-    public void setDilutionSelection(int index) {
-//        DevelopmentInfo info = liveDevelopmentInfo.getValue();
-//        String selected = dilutionList.get(index);
-//        if(info != null) {
-//            if (info.getDilution().equals(selected)) {
-//                return;
-//            }
-//            info.setDilution(selected);
-//        }
-    }
-
-    /**
-     *
-     * @return
-     * @deprecated
-     */
-    public int getFixerSelection() {
-        DevelopmentInfo info = liveDevelopmentInfo.getValue();
-        if(info != null) {
-            return DataUtil.getSelectedIndexFromAdapter(fixerAdapter, info.getFixer());
-        }
-//        List<String> titles = DataUtil.collectTitles(fixerList.getValue());
-//        if(info != null && !titles.isEmpty() && !StringUtil.isBlank(info.getFixer()) ) {
-//            int index = titles.indexOf(info.getFixer());
-//            return index > -1 ? index : 0;
-//        }
-        return 0;
-    }
-
-    /**
-     *
-     * @return
-     * @deprecated
-     */
-    public void setFixerSelection(int index) {
-        DevelopmentInfo info = liveDevelopmentInfo.getValue();
-        String selected  = DataUtil.getSelectedValueFromAdapter(fixerAdapter, index);
-//        List<String> titles = DataUtil.collectTitles(fixerList.getValue());
-//        String selected = titles.get(index);
-        if(info != null) {
-            if (info.getFixer().equals(selected)) {
-                return;
-            }
-            info.setFixer(selected);
-        }
-    }
-
-    /**
-     *
-     * @return
-     * @deprecated
-     */
-    public int getStopBathSelection() {
-        DevelopmentInfo info = liveDevelopmentInfo.getValue();
-        if(info != null) {
-            return DataUtil.getSelectedIndexFromAdapter(stopBathAdapter, info.getStopBath());
-        }
-//        List<String> titles = DataUtil.collectTitles(stopBathList.getValue());
-//        if(info != null && !titles.isEmpty() && !StringUtil.isBlank(info.getStopBath()) ) {
-//            int index = titles.indexOf(info.getStopBath());
-//            return index > -1 ? index : 0;
-//        }
-        return 0;
-    }
-
-    /**
-     *
-     * @return
-     * @deprecated
-     */
-    public void setStopBathSelection(int index) {
-        DevelopmentInfo info = liveDevelopmentInfo.getValue();
-        String selected  = DataUtil.getSelectedValueFromAdapter(stopBathAdapter, index);
-//        List<String> titles = DataUtil.collectTitles(stopBathList.getValue());
-//        String selected = titles.get(index);
-        if(info != null) {
-            if (info.getStopBath().equals(selected)) {
-                return;
-            }
-            info.setStopBath(selected);
-        }
-    }
 
     public void save(TaskRunner.TaskListener<Void> listener) {
         DevelopmentInfo info = liveDevelopmentInfo.getValue();
@@ -241,29 +102,29 @@ public class DevelopmentEditViewModel extends BaseViewModelWithDatabase {
         }
     }
 
-    public ArrayAdapter<CharSequence> getDeveloperAdapter() {
-        return developerAdapter;
-    }
-
-    public void setDeveloperAdapter(ArrayAdapter<CharSequence> developerAdapter) {
-        this.developerAdapter = developerAdapter;
-    }
-
-    public ArrayAdapter<CharSequence> getFixerAdapter() {
-        return fixerAdapter;
-    }
-
-    public void setFixerAdapter(ArrayAdapter<CharSequence> fixerAdapter) {
-        this.fixerAdapter = fixerAdapter;
-    }
-
-    public ArrayAdapter<CharSequence> getStopBathAdapter() {
-        return stopBathAdapter;
-    }
-
-    public void setStopBathAdapter(ArrayAdapter<CharSequence> stopBathAdapter) {
-        this.stopBathAdapter = stopBathAdapter;
-    }
+//    public ArrayAdapter<CharSequence> getDeveloperAdapter() {
+//        return developerAdapter;
+//    }
+//
+//    public void setDeveloperAdapter(ArrayAdapter<CharSequence> developerAdapter) {
+//        this.developerAdapter = developerAdapter;
+//    }
+//
+//    public ArrayAdapter<CharSequence> getFixerAdapter() {
+//        return fixerAdapter;
+//    }
+//
+//    public void setFixerAdapter(ArrayAdapter<CharSequence> fixerAdapter) {
+//        this.fixerAdapter = fixerAdapter;
+//    }
+//
+//    public ArrayAdapter<CharSequence> getStopBathAdapter() {
+//        return stopBathAdapter;
+//    }
+//
+//    public void setStopBathAdapter(ArrayAdapter<CharSequence> stopBathAdapter) {
+//        this.stopBathAdapter = stopBathAdapter;
+//    }
 
     //////////////////////////////////////////
 
