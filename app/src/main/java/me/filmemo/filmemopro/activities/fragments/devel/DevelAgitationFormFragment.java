@@ -19,7 +19,8 @@ import me.filmemo.filmemopro.model.DevelopmentEditViewModel;
 /*
  * Created by taraskortunov on 02.08.2024.
  */
-public class DevelAgitationFormFragment extends Fragment {
+public class DevelAgitationFormFragment extends Fragment
+        implements DevelTimePickerDialogFragment.DevelTimePickerDialogListener {
 
     private DevelopmentEditViewModel viewModel;
     private FragmentDevelAgitationFormBinding binding;
@@ -43,23 +44,33 @@ public class DevelAgitationFormFragment extends Fragment {
         binding.startTimeButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
                     DevelTimePickerDialogFragment.getInstance(binding.startTime.getEditText().getText().toString(), R.id.stopTimeButton);
-            dialog.setListener( (val, id) -> binding.startTime.getEditText().setText(val));
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
         binding.furtherTimeButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
                     DevelTimePickerDialogFragment.getInstance(binding.furtherTime.getEditText().getText().toString(), R.id.fixerTimeAButton);
-            dialog.setListener( (val, id) -> binding.furtherTime.getEditText().setText(val));
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
         binding.repeatTimeButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
                     DevelTimePickerDialogFragment.getInstance(binding.repeatTime.getEditText().getText().toString(), R.id.fixerTimeBButton);
-            dialog.setListener( (val, id) -> binding.repeatTime.getEditText().setText(val));
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
 
         return binding.getRoot();
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void onTimeSelected(String time, int buttonId) {
+        if (buttonId == R.id.startTimeButton) {
+            binding.startTime.getEditText().setText(time);
+        } else if (buttonId == R.id.furtherTimeButton) {
+            binding.furtherTime.getEditText().setText(time);
+        } else if (buttonId == R.id.repeatTimeButton) {
+            binding.repeatTime.getEditText().setText(time);
+        }
+    }
 }

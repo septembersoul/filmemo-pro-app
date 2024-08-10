@@ -64,25 +64,6 @@ public class CameraListActivity extends AbstractTogglePlaceholderActivity implem
         getNavigationView().setCheckedItem(R.id.nav_cameras);
     }
 
-//    /**
-//     * Dispatch incoming result to the correct fragment.
-//     *
-//     * @param requestCode
-//     * @param resultCode
-//     * @param data
-//     */
-//    @Deprecated
-//    @Override
-//    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-//        super.onActivityResult(requestCode, resultCode, data);
-//        if (resultCode == RESULT_OK) {
-//            Toast.makeText(
-//                    getApplicationContext(),
-//                    R.string.mess_data_saved,
-//                    Toast.LENGTH_LONG).show();
-//        }
-//    }
-
     /**
      * Called when a view has been clicked.
      *

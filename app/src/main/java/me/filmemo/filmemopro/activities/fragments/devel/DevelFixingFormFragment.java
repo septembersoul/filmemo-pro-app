@@ -27,7 +27,8 @@ import me.filmemo.filmemopro.util.NoFilterArrayAdapter;
 /**
  * Form fragment with stop bath / fixer information
  */
-public class DevelFixingFormFragment extends Fragment {
+public class DevelFixingFormFragment extends Fragment
+        implements DevelTimePickerDialogFragment.DevelTimePickerDialogListener {
 
     private DevelopmentEditViewModel viewModel;
     private FragmentDevelFixingFormBinding binding;
@@ -53,19 +54,16 @@ public class DevelFixingFormFragment extends Fragment {
         binding.stopTimeButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
                     DevelTimePickerDialogFragment.getInstance(binding.stopTime.getEditText().getText().toString(), R.id.stopTimeButton);
-            dialog.setListener( (val, id) -> binding.stopTime.getEditText().setText(val));
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
         binding.fixerTimeAButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
                     DevelTimePickerDialogFragment.getInstance(binding.fixerTimeA.getEditText().getText().toString(), R.id.fixerTimeAButton);
-            dialog.setListener( (val, id) -> binding.fixerTimeA.getEditText().setText(val));
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
         binding.fixerTimeBButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
                     DevelTimePickerDialogFragment.getInstance(binding.fixerTimeB.getEditText().getText().toString(), R.id.fixerTimeBButton);
-            dialog.setListener( (val, id) -> binding.fixerTimeB.getEditText().setText(val));
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
 
@@ -100,4 +98,19 @@ public class DevelFixingFormFragment extends Fragment {
             }
         });
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void onTimeSelected(String time, int buttonId) {
+        if (buttonId == R.id.stopTimeButton) {
+            binding.stopTime.getEditText().setText(time);
+        } else if (buttonId == R.id.fixerTimeAButton) {
+            binding.fixerTimeA.getEditText().setText(time);
+        } else if (buttonId == R.id.fixerTimeBButton) {
+            binding.fixerTimeB.getEditText().setText(time);
+        }
+    }
+
 }

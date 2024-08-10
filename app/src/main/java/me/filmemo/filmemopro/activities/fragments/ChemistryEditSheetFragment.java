@@ -63,11 +63,6 @@ public class ChemistryEditSheetFragment extends BottomSheetDialogFragment {
         var typeList = (AutoCompleteTextView)binding.typeSelect.getEditText();
         if (typeList != null) {
             typeList.setAdapter(typeSpinAdapter);
-            // This is required to disable filter in AutoCompleteTextView
-//            viewModel.getChemistry().observe(requireActivity(),
-//                    chemistry -> typeList.setText(
-//                            DataUtil.chemistryTypeToTranslatedString(chemistry.getType(), getResources()),
-//                            false));
         }
 
         return view;

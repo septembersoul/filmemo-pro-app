@@ -4,6 +4,7 @@ package me.filmemo.filmemopro.activities.fragments;
  */
 
 import android.app.Dialog;
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -50,10 +51,9 @@ public class DevelTemperatureDialogFragment extends DialogFragment {
         return instance;
     }
 
-    public void setListener(TemperatureSelectedListener listener) {
-        this.listener = listener;
-    }
-
+    /**
+     * {@inheritDoc}
+     */
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
@@ -85,16 +85,38 @@ public class DevelTemperatureDialogFragment extends DialogFragment {
         return builder.create();
     }
 
-//    @Override
-//    public void onAttach(@NonNull Context context) {
-//        super.onAttach(context);
-//        try {
-//            listener = (TemperatureSelectedListener) context;
-//        } catch (ClassCastException e) {
-//            throw new ClassCastException(getActivity().toString()
-//                    + " must implement TemperatureSelectedListener");
-//        }
-//    }
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString(ARG_TEMPERATURE, selectedValue());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        if (context instanceof TemperatureSelectedListener) {
+            listener = (TemperatureSelectedListener) context;
+        } else if (getParentFragment() instanceof TemperatureSelectedListener) {
+            listener = (TemperatureSelectedListener) getParentFragment();
+        } else {
+            throw new ClassCastException("Calling context must implement TemperatureSelectedListener");
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void onDetach() {
+        super.onDetach();
+        listener = null;
+    }
 
     /**
      * Returns formatted selected value.

@@ -4,10 +4,12 @@ import androidx.annotation.NonNull;
 
 import com.google.gson.annotations.SerializedName;
 
+import java.io.Serializable;
+
 /**
  * @author Taras Kortunov 2019-08-15
  */
-public class PredefinedFilmItem {
+public class PredefinedFilmItem implements Serializable {
 
     @SerializedName("name")
     private String name = "";

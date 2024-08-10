@@ -83,6 +83,8 @@
     <string name="action_import_backup">Импорт из файла</string>
     <string name="dlg_new_backup">Создать новую копию?</string>
     <string name="dlg_flush_backups">Удалить все резерв. копии?</string>
+    <string name="dlg_select_film_brand">Бренд плёнки</string>
+    <string name="dlg_select_film_type">Тип плёнки</string>
     <string name="menu_import_backup">Импортировать</string>
     <string name="dlg_failed_load_file_list">Неудалось загрузить список файлов</string>
     <string name="notif_backup_failed">Резерв. копирование не удалось</string>
@@ -181,4 +183,5 @@
     <string name="error_storage_dir_undefined">Не указан путь к хранилищу</string>
     <string name="pref_change_storage">Изменить путь к хранилищу файлов</string>
     <string name="label_pick">Выбрать</string>
+    <string name="description_used_iso">Для пуш/пул процессов</string>
 </resources>

@@ -64,13 +64,11 @@ public class DevelFormFragment extends FragmentWithDatePicker
         binding.timeButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
                     DevelTimePickerDialogFragment.getInstance(binding.time.getEditText().getText().toString(), R.id.timeButton);
-            dialog.setListener(this);
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
         binding.temperatureButton.setOnClickListener(v -> {
             DevelTemperatureDialogFragment dialog =
                     DevelTemperatureDialogFragment.getInstance(binding.temperature.getEditText().getText().toString());
-            dialog.setListener(this);
             dialog.show(getChildFragmentManager(), "temperaturePicker");
         });
         binding.dateButton.setOnClickListener(viewObj -> openDatePicker());

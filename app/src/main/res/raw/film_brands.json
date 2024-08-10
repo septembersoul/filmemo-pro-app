@@ -9,7 +9,15 @@
       "iso": 20
     },
     {
+      "name": "CMS 20 II PRO",
+      "iso": 20
+    },
+    {
       "name": "HR-50",
+      "iso": 50
+    },
+    {
+      "name": "SCALA 50",
       "iso": 50
     },
     {
@@ -117,6 +125,14 @@
     {
       "name": "P30",
       "iso": 80
+    },
+    {
+      "name": "P33",
+      "iso": 160
+    },
+    {
+      "name": "Orto",
+      "iso": 50
     }
   ],
   "Film Washi": [

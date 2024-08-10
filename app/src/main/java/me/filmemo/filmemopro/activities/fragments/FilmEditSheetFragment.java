@@ -95,7 +95,6 @@ public class FilmEditSheetFragment extends BottomSheetDialogFragmentWithDatePick
 
         view.findViewById(R.id.buttonPredefFilms).setOnClickListener(v -> {
             var filmSelectFragment = PredefinedFilmsDialogFragment.getInstance();
-            filmSelectFragment.setListener(this);
             filmSelectFragment.show(getChildFragmentManager(), "filmSelect");
         });
 

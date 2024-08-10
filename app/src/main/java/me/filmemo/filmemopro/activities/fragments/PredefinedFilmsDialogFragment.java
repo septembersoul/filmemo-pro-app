@@ -1,19 +1,21 @@
 package me.filmemo.filmemopro.activities.fragments;
 
 import android.app.Dialog;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
+import androidx.fragment.app.Fragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.List;
+import java.util.Objects;
 
 import me.filmemo.filmemopro.R;
 import me.filmemo.filmemopro.util.PredefinedFilmItem;
@@ -33,92 +35,129 @@ public class PredefinedFilmsDialogFragment extends DialogFragment {
         void onFilmSelected(String brand, PredefinedFilmItem film);
     }
 
-//    private static final String STATE_KEY_BRAND_POSITION = "bp";
-    private PredefinedFilmsDialogListener listener;
-    private Spinner filmSpinner;
-    private Spinner brandSpinner;
+    public static final String STATE_BRAND = "brand";
+    public static final String STATE_FILM = "film";
+
+    //    private static final String STATE_KEY_BRAND_POSITION = "bp";
+    private PredefinedFilmsDialogListener onSelectedListener;
+    private TextInputLayout filmInput;
+    private TextInputLayout brandInput;
+
+    private String selectedBrand = "";
+    private PredefinedFilmItem selectedFilm;
+    private PredefinedFilms filmLib;
 
     public static PredefinedFilmsDialogFragment getInstance() {
         return new PredefinedFilmsDialogFragment();
-    }
-
-    public void setListener(PredefinedFilmsDialogListener listener) {
-        this.listener = listener;
     }
 
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         super.onCreateDialog(savedInstanceState);
-//        if(savedInstanceState != null) {
-//            selectedBrandPosition = (int) savedInstanceState.get(STATE_KEY_BRAND_POSITION);
-//        }
         var builder = new MaterialAlertDialogBuilder(requireActivity());
+
         LayoutInflater inflater = requireActivity().getLayoutInflater();
         View view = inflater.inflate(R.layout.dialog_predefined_films, null);
 
-        filmSpinner = view.findViewById(R.id.selectFilm);
-        brandSpinner = view.findViewById(R.id.selectBrand);
+        filmInput = view.findViewById(R.id.selectFilm);
+        brandInput = view.findViewById(R.id.selectBrand);
+        filmLib = PredefinedFilms.getInstance(getResources());
 
-        PredefinedFilms filmLib = PredefinedFilms.getInstance(getResources());
-
+        restoreState(savedInstanceState);
         List<String> brands = filmLib.brands();
-        ArrayAdapter<CharSequence> adapter =
-                new ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, brands);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        brandSpinner.setAdapter(adapter);
+
+        ArrayAdapter<String> brandAdapter =
+                new ArrayAdapter<>(requireContext(), R.layout.spinner_text_view_dialog, brands);
+        Objects.requireNonNull(brandInput.getEditText()).setOnClickListener(view1 ->
+                new MaterialAlertDialogBuilder(requireContext())
+                        //.setTitle(getResources().getString(R.string.dlg_select_film_brand))
+                        .setNeutralButton(android.R.string.no, null)
+                        .setSingleChoiceItems(brandAdapter, 0, (dialog, position) -> {
+                            var brand = brandAdapter.getItem(position);
+                            selectBrand(brand);
+                            selectFirstFilmForBrand(brand);
+                            dialog.dismiss();
+                        })
+                        .show());
+
+        Objects.requireNonNull(filmInput.getEditText()).setOnClickListener(view1 -> {
+                ArrayAdapter<PredefinedFilmItem> typeAdapter =
+                        new ArrayAdapter<>(requireContext(), R.layout.spinner_text_view_dialog,
+                                filmLib.filmsForBrand(selectedBrand));
+                new MaterialAlertDialogBuilder(requireContext())
+                        //.setTitle(getResources().getString(R.string.dlg_select_film_type))
+                        .setNeutralButton(android.R.string.no, null)
+                        .setSingleChoiceItems(typeAdapter, 0, (dialog, position) -> {
+                            selectFilm(Objects.requireNonNull(typeAdapter.getItem(position)));
+                            dialog.dismiss();
+                        })
+                        .show();
+        });
 
         builder.setView(view)
-                .setPositiveButton(R.string.select, (dialog, id) -> listener.onFilmSelected(getSelectedBrand(), getSelectedFilm()))
+                .setPositiveButton(R.string.select, (dialog, id) -> {
+                    if (onSelectedListener != null)
+                        onSelectedListener.onFilmSelected(selectedBrand, selectedFilm);
+                })
                 .setNegativeButton(android.R.string.cancel, (dialog, id) -> dismiss());
-
-        brandSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                String b = brands.get(position);
-                List<PredefinedFilmItem> f = filmLib.filmsForBrand(b);
-                filmSpinner.setAdapter(createFilmAdapter(f));
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-
-            }
-        });
 
         return builder.create();
     }
 
-//    @Override
-//    public void onAttach(Context context) {
-//        super.onAttach(context);
-//        try {
-//            listener = (PredefinedFilmsDialogListener) context;
-//        } catch (ClassCastException e) {
-//            throw new ClassCastException(getActivity().toString()
-//                    + " must implement PredefinedFilmsDialogListener");
-//        }
-//    }
-//
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString(STATE_BRAND, selectedBrand);
+        outState.putSerializable(STATE_FILM, selectedFilm);
+    }
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        Fragment parentFragment = getParentFragment();
+        if (context instanceof PredefinedFilmsDialogListener) {
+            onSelectedListener = (PredefinedFilmsDialogListener) context;
+        } else if (parentFragment instanceof PredefinedFilmsDialogListener) {
+            onSelectedListener = (PredefinedFilmsDialogListener) parentFragment;
+        } else {
+            throw new ClassCastException("Calling context must implement "+PredefinedFilmsDialogListener.class+" interface");
+        }
+    }
+
     @Override
     public void onDetach() {
         super.onDetach();
-        listener = null;
+        onSelectedListener = null;
     }
 
-    private ArrayAdapter<CharSequence> createFilmAdapter(List<PredefinedFilmItem> films) {
-        ArrayAdapter<CharSequence> adapter2 =
-                new ArrayAdapter(getContext(), android.R.layout.simple_spinner_item, films);
-        adapter2.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        return adapter2;
+    //////////////////////////////////////////
+
+    private void restoreState(Bundle state) {
+        if (state != null) {
+            selectBrand(state.getString(STATE_BRAND));
+            selectFilm((PredefinedFilmItem) Objects.requireNonNull(state.getSerializable(STATE_FILM)));
+        } else {
+            List<String> brands = filmLib.brands();
+            selectBrand(brands.get(0));
+            selectFirstFilmForBrand(brands.get(0));
+        }
     }
 
-    private String getSelectedBrand() {
-        return brandSpinner.getSelectedItem().toString();
+    private void selectFirstFilmForBrand(String brand) {
+        var defaultFilm = filmLib.filmsForBrand(brand).get(0);
+        filmInput.getEditText().setText(defaultFilm.toString());
+        selectedFilm = defaultFilm;
     }
 
-    private PredefinedFilmItem getSelectedFilm() {
-        return (PredefinedFilmItem) filmSpinner.getSelectedItem();
+    private void selectBrand(String brand) {
+        brandInput.getEditText().setText(brand);
+        selectedBrand = brand;
+    }
+
+    private void selectFilm(PredefinedFilmItem filmItem) {
+        filmInput.getEditText().setText(filmItem.toString());
+        selectedFilm = filmItem;
     }
 
 }

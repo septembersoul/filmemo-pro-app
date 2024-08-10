@@ -4,6 +4,7 @@ package me.filmemo.filmemopro.activities.fragments;
  */
 
 import android.app.Dialog;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -23,8 +24,8 @@ import me.filmemo.filmemopro.util.StringUtil;
 
 public class DevelTimePickerDialogFragment extends DialogFragment {
 
-    private static String ARG_TIME = "time";
-    private static String ARG_BUTTON = "buttonId";
+    private static final String ARG_TIME = "time";
+    private static final String ARG_BUTTON = "buttonId";
     private static final String TIME_DELIMITER = ":";
 
     private NumberPicker minutePicker;
@@ -56,10 +57,9 @@ public class DevelTimePickerDialogFragment extends DialogFragment {
         return instance;
     }
 
-    public void setListener(DevelTimePickerDialogListener listener) {
-        this.listener = listener;
-    }
-
+    /**
+     * {@inheritDoc}
+     */
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
@@ -82,7 +82,6 @@ public class DevelTimePickerDialogFragment extends DialogFragment {
 
         initUi(savedInstanceState);
 
-//        final DevelTimePickerDialogFragment tthis = this;
         builder.setView(view)
                 .setPositiveButton(R.string.select, (dialog, id) -> {
                     if (listener != null)
@@ -92,20 +91,36 @@ public class DevelTimePickerDialogFragment extends DialogFragment {
         return builder.create();
     }
 
-//    /**
-//     * @deprecated Use {@link #setListener(DevelTimePickerDialogListener)}
-//     * @param context
-//     */
-//    @Override
-//    public void onAttach(@NonNull Context context) {
-//        super.onAttach(context);
-////        try {
-////            listener = (DevelTimePickerDialogListener) context;
-////        } catch (ClassCastException e) {
-////            throw new ClassCastException(requireActivity()
-////                    + " must implement DevelTimePickerDialogListener");
-////        }
-//    }
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(ARG_BUTTON, buttonId);
+        outState.putString(ARG_TIME, selectedTime());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        if (context instanceof DevelTimePickerDialogListener) {
+            listener = (DevelTimePickerDialogListener) context;
+        } else if (getParentFragment() instanceof DevelTimePickerDialogListener) {
+            listener = (DevelTimePickerDialogListener) getParentFragment();
+        } else {
+            throw new ClassCastException("Calling context must implement DevelTimePickerDialogListener");
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void onDetach() {
+        super.onDetach();
+        listener = null;
+    }
 
     /**
      * Returns selected time.

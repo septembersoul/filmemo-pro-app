@@ -22,7 +22,7 @@ public class PredefinedFilms {
 
     private static PredefinedFilms INSTANCE;
 
-    private static Gson gson = new Gson();
+    private static final Gson gson = new Gson();
     private final Map<String, List<PredefinedFilmItem>> lib;
     private List<String> brands = new ArrayList<>();
 

@@ -23,7 +23,8 @@ import me.filmemo.filmemopro.model.DevelopmentEditViewModel;
 /**
  * Form fragment with final wash process info.
  */
-public class DevelWashFormFragment extends Fragment {
+public class DevelWashFormFragment extends Fragment
+        implements DevelTimePickerDialogFragment.DevelTimePickerDialogListener {
 
     private DevelopmentEditViewModel viewModel;
     private FragmentDevelWashFormBinding binding;
@@ -48,23 +49,34 @@ public class DevelWashFormFragment extends Fragment {
         binding.finalWashButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
                     DevelTimePickerDialogFragment.getInstance(binding.finalWash.getEditText().getText().toString(), R.id.stopTimeButton);
-            dialog.setListener( (val, id) -> binding.finalWash.getEditText().setText(val));
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
         binding.fixRemovalButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
                     DevelTimePickerDialogFragment.getInstance(binding.fixRemoval.getEditText().getText().toString(), R.id.fixerTimeAButton);
-            dialog.setListener( (val, id) -> binding.fixRemoval.getEditText().setText(val));
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
         binding.rinseAidButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
                     DevelTimePickerDialogFragment.getInstance(binding.rinseAid.getEditText().getText().toString(), R.id.fixerTimeBButton);
-            dialog.setListener( (val, id) -> binding.rinseAid.getEditText().setText(val));
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
 
         return binding.getRoot();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void onTimeSelected(String time, int buttonId) {
+        if (buttonId == R.id.finalWashButton) {
+            binding.finalWash.getEditText().setText(time);
+        } else if (buttonId == R.id.fixRemovalButton) {
+            binding.fixRemoval.getEditText().setText(time);
+        } else if (buttonId == R.id.rinseAidButton) {
+            binding.rinseAid.getEditText().setText(time);
+        }
     }
 
 }
