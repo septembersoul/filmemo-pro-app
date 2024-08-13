@@ -58,7 +58,7 @@
 
                 <Button
                     android:id="@+id/startTimeButton"
-                    style="@style/Widget.MaterialComponents.Button"
+                    style="@style/CustomButtonStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="0dp"
                     android:layout_marginStart="8dp"
@@ -91,7 +91,7 @@
 
                 <Button
                     android:id="@+id/furtherTimeButton"
-                    style="@style/Widget.MaterialComponents.Button"
+                    style="@style/CustomButtonStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="0dp"
                     android:layout_marginStart="8dp"
@@ -126,7 +126,7 @@
 
                 <Button
                     android:id="@+id/repeatTimeButton"
-                    style="@style/Widget.MaterialComponents.Button"
+                    style="@style/CustomButtonStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="0dp"
                     android:layout_marginStart="8dp"

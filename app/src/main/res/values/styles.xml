@@ -1,30 +1,5 @@
 <resources>
 
-    <!-- Base application theme. -->
-    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight">
-        <!--<style name="AppTheme" parent="android:Theme.Material.Light.DarkActionBar">-->
-        <!-- Customize your theme here. -->
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="coordinatorLayoutStyle">@style/Widget.Support.CoordinatorLayout</item>
-
-        <item name="colorNavigationItem">@color/menu_item_color_state</item>
-        <item name="colorNavigationItemSelected">@color/colorWhite</item>
-        <item name="drawableNavigationItemBackground">@drawable/menu_background_color_state</item>
-
-<!--        <item name="alertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog</item>-->
-    </style>
-
-    <style name="AppTheme.NoActionBar">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
-    </style>
-
-    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.MaterialComponents.Dark.ActionBar" />
-
-    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.MaterialComponents.Light" />
-
     <style name="CustomMaterialAlertDialog" parent="@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog">
         <item name="materialAlertDialogTitleIconStyle">@style/CustomAlertDialogIconStyle</item>
     </style>
@@ -41,9 +16,10 @@
     <!--<item name="android:textColor">@color/colorPrimary</item>-->
     <!--</style>-->
 
-<!--    <style name="SplashTheme" parent="Theme.AppCompat.Light.NoActionBar">-->
-<!--        <item name="android:windowBackground">@drawable/splash</item>-->
-<!--    </style>-->
+    <style name="CustomButtonStyle" parent="Widget.MaterialComponents.Button">
+        <item name="android:textColor">@color/colorOnPrimary</item>
+        <item name="iconTint">@color/colorOnPrimary</item>
+    </style>
 
     <style name="FormLabel">
         <item name="android:textSize">@dimen/txt_normal</item>

@@ -32,7 +32,7 @@ public class DatePickerManager {
                 defaultDate.get(Calendar.MONTH),
                 defaultDate.get(Calendar.DAY_OF_MONTH)
         );
-        picker.setAccentColor(resources.getColor(R.color.colorPrimaryDark));
+        picker.setAccentColor(resources.getColor(R.color.colorPrimary));
         return picker;
     }
 
@@ -43,7 +43,7 @@ public class DatePickerManager {
                 defaultDate.get(Calendar.MINUTE),
                 true
         );
-        picker.setAccentColor(resources.getColor(R.color.colorPrimaryDark));
+        picker.setAccentColor(resources.getColor(R.color.colorPrimary));
         return picker;
     }
 

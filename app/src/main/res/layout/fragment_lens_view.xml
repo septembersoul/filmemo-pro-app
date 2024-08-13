@@ -84,7 +84,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:srcCompat="@drawable/ic_focal_len_24dp"
-                    app:tint="@color/colorPrimaryDark" />
+                    app:tint="@color/colorPrimary" />
 
                 <TextView
                     android:id="@+id/textFocus1"
@@ -109,7 +109,7 @@
                     app:layout_constraintStart_toEndOf="@+id/barrier6"
                     app:layout_constraintTop_toTopOf="parent"
                     app:srcCompat="@drawable/ic_apert_24dp"
-                    app:tint="@color/colorPrimaryDark" />
+                    app:tint="@color/colorPrimary" />
 
                 <TextView
                     android:id="@+id/textApert1"
@@ -150,7 +150,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/barrier"
                     app:srcCompat="@drawable/ic_focal_len_24dp"
-                    app:tint="@color/colorPrimaryDark" />
+                    app:tint="@color/colorPrimary" />
 
                 <TextView
                     android:id="@+id/textFocus2"
@@ -175,7 +175,7 @@
                     app:layout_constraintStart_toEndOf="@+id/barrier6"
                     app:layout_constraintTop_toTopOf="@+id/barrier"
                     app:srcCompat="@drawable/ic_apert_24dp"
-                    app:tint="@color/colorPrimaryDark" />
+                    app:tint="@color/colorPrimary" />
 
                 <TextView
                     android:id="@+id/textApert2"

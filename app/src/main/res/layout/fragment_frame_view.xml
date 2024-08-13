@@ -92,7 +92,7 @@
                     app:layout_constraintStart_toEndOf="@+id/apertureText"
                     app:layout_constraintTop_toTopOf="parent"
                     app:srcCompat="@drawable/ic_timer_24dp"
-                    app:tint="@color/colorPrimaryDark" />
+                    app:tint="@color/colorPrimary" />
 
                 <TextView
                     android:id="@+id/shutterSpeedText"
@@ -117,7 +117,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:srcCompat="@drawable/ic_apert_24dp"
-                    app:tint="@color/colorPrimaryDark" />
+                    app:tint="@color/colorPrimary" />
 
                 <TextView
                     android:id="@+id/apertureText"
@@ -142,7 +142,7 @@
                     app:layout_constraintStart_toEndOf="@+id/shutterSpeedText"
                     app:layout_constraintTop_toTopOf="parent"
                     app:srcCompat="@drawable/ic_focal_len_24dp"
-                    app:tint="@color/colorPrimaryDark" />
+                    app:tint="@color/colorPrimary" />
 
                 <TextView
                     android:id="@+id/focalLengthText"
@@ -175,7 +175,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/underShutter"
                     app:srcCompat="@drawable/ic_camera_24dp"
-                    app:tint="@color/colorPrimaryDark" />
+                    app:tint="@color/colorPrimary" />
 
                 <TextView
                     android:id="@+id/cameraNameText"
@@ -213,7 +213,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/underCamera"
                     app:srcCompat="@drawable/ic_focal_len_24dp"
-                    app:tint="@color/colorPrimaryDark" />
+                    app:tint="@color/colorPrimary" />
 
                 <TextView
                     android:id="@+id/lensNameText"
@@ -250,7 +250,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/underLens"
                     app:srcCompat="@drawable/ic_photo_filter_24dp"
-                    app:tint="@color/colorPrimaryDark" />
+                    app:tint="@color/colorPrimary" />
 
                 <TextView
                     android:id="@+id/filter1Text"
@@ -293,7 +293,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/underFilter1"
                     app:srcCompat="@drawable/ic_photo_filter_24dp"
-                    app:tint="@color/colorPrimaryDark" />
+                    app:tint="@color/colorPrimary" />
 
                 <TextView
                     android:id="@+id/filter2Text"
@@ -337,7 +337,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/underFilter2"
                     app:srcCompat="@drawable/ic_photo_filter_24dp"
-                    app:tint="@color/colorPrimaryDark" />
+                    app:tint="@color/colorPrimary" />
 
                 <TextView
                     android:id="@+id/filter3Text"
@@ -381,7 +381,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/underFilter3"
                     app:srcCompat="@drawable/ic_photo_filter_24dp"
-                    app:tint="@color/colorPrimaryDark" />
+                    app:tint="@color/colorPrimary" />
 
                 <TextView
                     android:id="@+id/filter4Text"

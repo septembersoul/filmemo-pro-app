@@ -2,18 +2,18 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-<!--    <uses-permission-->
-<!--        android:name="android.permission.WRITE_EXTERNAL_STORAGE"-->
-<!--        tools:remove="android:maxSdkVersion" />-->
-<!--    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"-->
-<!--        android:maxSdkVersion="32" />-->
-<!--    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"-->
-<!--        android:maxSdkVersion="29" />-->
+    <!--    <uses-permission-->
+    <!--        android:name="android.permission.WRITE_EXTERNAL_STORAGE"-->
+    <!--        tools:remove="android:maxSdkVersion" />-->
+    <!--    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"-->
+    <!--        android:maxSdkVersion="32" />-->
+    <!--    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"-->
+    <!--        android:maxSdkVersion="29" />-->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-<!--    <uses-permission android:name="com.android.vending.CHECK_LICENSE" />-->
+    <!--    <uses-permission android:name="com.android.vending.CHECK_LICENSE" />-->
 
-<!--    android:requestLegacyExternalStorage="true"-->
+    <!--    android:requestLegacyExternalStorage="true"-->
 
     <application
         android:allowBackup="true"
@@ -25,15 +25,12 @@
         tools:ignore="GoogleAppIndexingWarning">
         <activity
             android:name=".activities.DevelopmentViewActivity"
-            android:label="@string/title_activity_development_view"
-            android:theme="@style/AppTheme.NoActionBar"/>
+            android:label="@string/title_activity_development_view" />
         <activity
             android:name=".activities.EditDevelopmentActivity"
-            android:label="@string/title_activity_edit_development"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:label="@string/title_activity_edit_development" />
         <activity
             android:name=".activities.MainActivity"
-            android:theme="@style/AppTheme.NoActionBar"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -42,44 +39,34 @@
         </activity>
         <activity
             android:name=".activities.CameraListActivity"
-            android:label="@string/my_cameras"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:label="@string/my_cameras" />
         <activity
             android:name=".activities.LensListActivity"
-            android:label="@string/my_lenses"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:label="@string/my_lenses" />
         <activity
             android:name=".activities.FilterListActivity"
-            android:label="@string/my_filters"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:label="@string/my_filters" />
         <activity
             android:name=".activities.EditFramesActivity"
-            android:label="@string/edit_frame"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:label="@string/edit_frame" />
         <activity
             android:name=".activities.FrameListActivity"
-            android:label="@string/title_activity_frame_list"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:label="@string/title_activity_frame_list" />
         <activity
             android:name=".activities.ChemistryListActivity"
-            android:label="@string/title_activity_chemistry_list"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:label="@string/title_activity_chemistry_list" />
         <activity
             android:name=".activities.AboutApp"
-            android:label="@string/title_activity_about_app"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:label="@string/title_activity_about_app" />
         <activity
             android:name=".activities.BackupManagerActivity"
-            android:label="@string/title_activity_backup"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:label="@string/title_activity_backup" />
         <activity
             android:name=".activities.ExportManagerActivity"
-            android:label="@string/title_activity_export_manager"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:label="@string/title_activity_export_manager" />
         <activity
             android:name=".activities.SettingsActivity"
-            android:label="@string/title_activity_settings"
-            android:theme="@style/AppTheme.NoActionBar"/>
+            android:label="@string/title_activity_settings" />
     </application>
 
 </manifest>

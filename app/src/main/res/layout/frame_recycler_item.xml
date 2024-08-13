@@ -56,7 +56,7 @@
             app:layout_constraintStart_toEndOf="@+id/valShutter"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_focal_len_24dp"
-            app:tint="@color/colorPrimaryDark" />
+            app:tint="@color/colorPrimary" />
         <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -79,7 +79,7 @@
             app:layout_constraintStart_toEndOf="@+id/valApert"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_timer_24dp"
-            app:tint="@color/colorPrimaryDark" />
+            app:tint="@color/colorPrimary" />
         <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -100,7 +100,7 @@
             app:layout_constraintStart_toEndOf="@+id/frameNumber"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_apert_24dp"
-            app:tint="@color/colorPrimaryDark" />
+            app:tint="@color/colorPrimary" />
         <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
