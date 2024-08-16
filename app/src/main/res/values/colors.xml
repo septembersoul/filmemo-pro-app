@@ -1,23 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-<!--    <color name="colorPrimary">#a54e4e</color>-->
-<!--    <color name="colorPrimaryDark">#8B4141</color>-->
-<!--    <color name="colorAccent">#da4175</color>-->
-    <color name="colorPrimary">#c12830</color>
-    <color name="colorPrimaryVariant">#ce363d</color>
+
+    <color name="colorPrimary">#ce363d</color>
+    <color name="colorPrimaryVariant">#C04E5B</color>
     <color name="colorOnPrimary">#ffffff</color>
-    <color name="colorSecondary">#4ea573</color>
-    <color name="colorSecondaryVariant">#399560</color>
+    <color name="colorSecondary">#694547</color>
+    <color name="colorSecondaryVariant">#9C484C</color>
     <color name="colorOnSecondary">#ffffff</color>
-    <color name="colorAccent">#da4175</color>
+    <color name="colorAccent">#3698CF</color>
+
+<!--    <color name="colorPrimary">#c12830</color>-->
+<!--    <color name="colorPrimaryVariant">#ce363d</color>-->
+<!--    <color name="colorOnPrimary">#ffffff</color>-->
+<!--    <color name="colorSecondary">#4ea573</color>-->
+<!--    <color name="colorSecondaryVariant">#399560</color>-->
+<!--    <color name="colorOnSecondary">#ffffff</color>-->
+<!--    <color name="colorAccent">#da4175</color>-->
 
     <color name="colorPrimaryNight">#FF5C64</color>
-    <color name="colorPrimaryVariantNight">#D14C52</color>
+    <color name="colorPrimaryVariantNight">#CC7277</color>
     <color name="colorOnPrimaryNight">#ffffff</color>
-    <color name="colorSecondaryNight">#4BC67F</color>
-    <color name="colorSecondaryVariantNight">#33B56A</color>
-    <color name="colorOnSecondaryNight">#ffffff</color>
-    <color name="colorAccentNight">#da4175</color>
+    <color name="colorSecondaryNight">#705E5F</color>
+    <color name="colorSecondaryVariantNight">#997476</color>
+    <color name="colorOnSecondaryNight">#D3D3D3</color>
+    <color name="colorAccentNight">#5CC4FF</color>
+
+<!--    <color name="colorPrimaryNight">#FF5C64</color>-->
+<!--    <color name="colorPrimaryVariantNight">#D14C52</color>-->
+<!--    <color name="colorOnPrimaryNight">#ffffff</color>-->
+<!--    <color name="colorSecondaryNight">#4BC67F</color>-->
+<!--    <color name="colorSecondaryVariantNight">#33B56A</color>-->
+<!--    <color name="colorOnSecondaryNight">#ffffff</color>-->
+<!--    <color name="colorAccentNight">#da4175</color>-->
 
 
 

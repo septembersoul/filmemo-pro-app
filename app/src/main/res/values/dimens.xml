@@ -3,20 +3,21 @@
     <dimen name="activity_horizontal_margin">16dp</dimen>
     <dimen name="activity_vertical_margin">16dp</dimen>
     <dimen name="nav_header_vertical_spacing">8dp</dimen>
-    <dimen name="nav_header_height">146dp</dimen>
+    <dimen name="nav_header_height">160dp</dimen>
     <dimen name="fab_margin">16dp</dimen>
     <dimen name="fab_small_margin">21dp</dimen>
 
     <dimen name="img_button_width">60dp</dimen>
 
-    <dimen name="icon_large">44dp</dimen>
-    <dimen name="icon_std">34dp</dimen>
+    <dimen name="icon_large">40dp</dimen>
+    <dimen name="icon_std">32dp</dimen>
     <dimen name="icon_small">24dp</dimen>
+    <dimen name="icon_xsmall">16dp</dimen>
 
     <dimen name="dialog_manual_height">400dp</dimen>
 
-    <dimen name="card_list_margin_horiz">-3dp</dimen>
-    <dimen name="card_list_margin_vert">3dp</dimen>
+    <dimen name="card_list_margin_horiz">0dp</dimen>
+    <dimen name="card_list_margin_vert">8dp</dimen>
 
     <dimen name="card_accord_margin_horiz">8dp</dimen>
     <dimen name="card_accord_margin_vert">16dp</dimen>

@@ -1,14 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <item android:title="@string/menu_view" android:id="@+id/view"/>
-    <item android:title="@string/menu_edit" android:id="@+id/edit"/>
-    <item android:title="@string/menu_remove" android:id="@+id/remove"/>
-    <item android:title="@string/menu_view_frames" android:id="@+id/viewFrames"/>
-    <item android:title="@string/menu_edit_frames" android:id="@+id/editFrames"/>
-    <item android:title="@string/menu_development" android:id="@+id/editDevelopment"/>
-    <item android:title="@string/menu_pdf_exp" android:id="@+id/pdf_export"/>
-    <item android:title="@string/menu_move_to_archive" android:id="@+id/to_archive"/>
-    <item android:title="@string/menu_move_from_archive" android:id="@+id/from_archive"/>
+    <item
+        android:id="@+id/view"
+        android:title="@string/menu_view" />
+    <item
+        android:id="@+id/edit"
+        android:title="@string/menu_edit" />
+    <item
+        android:id="@+id/remove"
+        android:title="@string/menu_remove" />
+    <item
+        android:id="@+id/viewFrames"
+        android:title="@string/menu_view_frames" />
+    <item
+        android:id="@+id/editFrames"
+        android:title="@string/menu_edit_frames" />
+    <item
+        android:id="@+id/editDevelopment"
+        android:title="@string/menu_development" />
+    <item
+        android:id="@+id/pdf_export"
+        android:title="@string/menu_pdf_exp" />
+    <item
+        android:id="@+id/to_archive"
+        android:title="@string/menu_move_to_archive" />
+    <item
+        android:id="@+id/from_archive"
+        android:title="@string/menu_move_from_archive" />
 
 </menu>

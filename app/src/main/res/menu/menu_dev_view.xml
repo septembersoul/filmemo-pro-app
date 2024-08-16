@@ -8,13 +8,13 @@
         android:checkable="false"
         android:title="@string/menu_edit"
         app:showAsAction="ifRoom"
-        android:icon="@drawable/ic_edit_white_24dp"/>
+        android:icon="@drawable/mat_edit_square_24dp"/>
 
     <item
         android:id="@+id/remove"
         android:name="@string/menu_remove"
         android:checkable="false"
-        android:icon="@drawable/ic_trash_can"
+        android:icon="@drawable/mat_delete_24dp"
         android:orderInCategory="100"
         android:title="@string/menu_remove"
         app:iconTint="@color/white"

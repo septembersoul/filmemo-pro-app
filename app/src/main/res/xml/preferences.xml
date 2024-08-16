@@ -1,23 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <PreferenceCategory
         app:key="general_category"
         app:title="@string/pref_category_general">
 
         <me.filmemo.filmemopro.activities.preferences.StorageDirectoryPreference
-            app:key="@string/PREF_KEY_STORAGE_PATH"
             android:layout="@layout/preference_change_storage"
-            android:selectable="true"/>
+            android:selectable="true"
+            app:key="@string/PREF_KEY_STORAGE_PATH" />
 
         <ListPreference
-            app:key="temperature_scale"
-            app:title="@string/pref_temperature_scale"
-            app:icon="@drawable/ic_temperature"
+            android:layout="@layout/preference_item_layout"
+            app:defaultValue="c"
             app:entries="@array/temperature_scale"
             app:entryValues="@array/temperature_units_values"
-            app:defaultValue="c"/>
+            app:icon="@drawable/ic_temperature"
+            app:key="temperature_scale"
+            app:title="@string/pref_temperature_scale" />
 
     </PreferenceCategory>
 
@@ -26,36 +27,42 @@
         app:title="@string/pref_category_devel">
 
         <EditTextPreference
-            app:key="@string/PREF_KEY_FIX_TIME"
-            app:title="@string/pref_fix_time"
-            app:icon="@drawable/ic_kolba_24dp"
             android:inputType="time"
-            app:defaultValue="05:00"/>
+            android:layout="@layout/preference_item_layout"
+            app:defaultValue="05:00"
+            app:icon="@drawable/ic_kolba_24dp"
+            app:key="@string/PREF_KEY_FIX_TIME"
+            app:title="@string/pref_fix_time" />
         <EditTextPreference
+            android:layout="@layout/preference_item_layout"
+            app:defaultValue="10:00"
+            app:icon="@drawable/ic_wash_24dp"
             app:key="@string/PREF_KEY_WASH_TIME"
-            app:title="@string/pref_wash_time"
-            app:icon="@drawable/ic_wash_24dp"
-            app:defaultValue="10:00"/>
+            app:title="@string/pref_wash_time" />
         <EditTextPreference
+            android:layout="@layout/preference_item_layout"
+            app:defaultValue="00:30"
+            app:icon="@drawable/ic_wash_24dp"
             app:key="@string/PREF_KEY_RINSE_TIME"
-            app:title="@string/pref_rinse_time"
-            app:icon="@drawable/ic_wash_24dp"
-            app:defaultValue="00:30"/>
+            app:title="@string/pref_rinse_time" />
         <EditTextPreference
+            android:layout="@layout/preference_item_layout"
+            app:defaultValue="01:00"
+            app:icon="@drawable/ic_reload_24"
             app:key="@string/PREF_KEY_AGITATION_START"
-            app:title="@string/pref_agitation_start"
-            app:icon="@drawable/ic_reload_24"
-            app:defaultValue="01:00"/>
+            app:title="@string/pref_agitation_start" />
         <EditTextPreference
+            android:layout="@layout/preference_item_layout"
+            app:defaultValue="00:10"
+            app:icon="@drawable/ic_reload_24"
             app:key="@string/PREF_KEY_AGITATION_FURTHER"
-            app:title="@string/pref_agitation_further"
-            app:icon="@drawable/ic_reload_24"
-            app:defaultValue="00:10"/>
+            app:title="@string/pref_agitation_further" />
         <EditTextPreference
-            app:key="@string/PREF_KEY_AGITATION_REPEAT"
-            app:title="@string/pref_agitation_repeat"
+            android:layout="@layout/preference_item_layout"
+            app:defaultValue="01:00"
             app:icon="@drawable/ic_reload_24"
-            app:defaultValue="01:00"/>
+            app:key="@string/PREF_KEY_AGITATION_REPEAT"
+            app:title="@string/pref_agitation_repeat" />
 
     </PreferenceCategory>
 

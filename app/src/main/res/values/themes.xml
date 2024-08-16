@@ -9,7 +9,7 @@
         <item name="colorPrimaryVariant">@color/colorPrimaryVariant</item>
         <!-- This is required to set color for the Android status bar background -->
         <item name="colorPrimaryDark">@color/colorPrimary</item>
-        <item name="colorOnPrimary">@color/colorPrimary</item>
+        <item name="colorOnPrimary">@color/colorOnPrimary</item>
         <item name="colorSecondary">@color/colorSecondary</item>
         <item name="colorSecondaryVariant">@color/colorSecondaryVariant</item>
         <item name="colorOnSecondary">@color/colorOnSecondary</item>
@@ -19,8 +19,11 @@
         <item name="colorNavigationItem">@color/menu_item_color_state</item>
         <item name="colorNavigationItemSelected">@color/colorWhite</item>
         <item name="drawableNavigationItemBackground">@drawable/menu_background_color_state</item>
+        <item name="preferenceIconTint">@color/colorPrimaryVariant</item>
 
         <item name="materialButtonStyle">@style/CustomButtonStyle</item>
+
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.App.MediumComponent</item>
 
         <!--        <item name="alertDialogTheme">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog</item>-->
     </style>

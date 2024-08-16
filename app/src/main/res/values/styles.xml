@@ -1,5 +1,21 @@
 <resources>
 
+    <style name="ShapeAppearance.App.MediumComponent" parent="ShapeAppearance.MaterialComponents.MediumComponent">
+<!--        <item name="cornerFamily">cut</item>-->
+<!--        <item name="cornerSize">8dp</item>-->
+<!--        card_view:cardBackgroundColor="@android:color/white"-->
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardElevation">4dp</item>
+        <item name="contentPaddingLeft">8dp</item>
+        <item name="contentPaddingTop">8dp</item>
+        <item name="contentPaddingRight">0dp</item>
+        <item name="contentPaddingBottom">8dp</item>
+        <item name="android:layout_marginStart">@dimen/card_list_margin_horiz</item>
+        <item name="android:layout_marginTop">@dimen/card_list_margin_vert</item>
+        <item name="android:layout_marginEnd">@dimen/card_list_margin_horiz</item>
+        <item name="android:layout_marginBottom">@dimen/card_list_margin_vert</item>
+    </style>
+
     <style name="CustomMaterialAlertDialog" parent="@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog">
         <item name="materialAlertDialogTitleIconStyle">@style/CustomAlertDialogIconStyle</item>
     </style>
@@ -31,6 +47,33 @@
         <item name="itemIconTint">?attr/colorNavigationItem</item>
         <item name="itemTextColor">?attr/colorNavigationItem</item>
         <item name="itemBackground">?attr/drawableNavigationItemBackground</item>
+    </style>
+
+    <style name="NoDataIcon">
+        <item name="android:layout_width">256dp</item>
+        <item name="android:layout_height">256dp</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:layout_marginEnd">16dp</item>
+        <item name="android:layout_marginBottom">16dp</item>
+        <item name="android:alpha">0.2</item>
+        <item name="tint">?attr/colorPrimary</item>
+    </style>
+
+    <style name="BaseIconWithTint">
+        <item name="android:layout_width">@dimen/icon_std</item>
+        <item name="android:layout_height">@dimen/icon_std</item>
+        <item name="tint">?attr/colorSecondaryVariant</item>
+    </style>
+
+    <style name="LargeIconWithTint" parent="BaseIconWithTint">
+        <item name="android:layout_width">@dimen/icon_large</item>
+        <item name="android:layout_height">@dimen/icon_large</item>
+    </style>
+
+    <style name="PreferenceIconWithTint" parent="BaseIconWithTint">
+        <item name="android:layout_width">@dimen/icon_small</item>
+        <item name="android:layout_height">@dimen/icon_small</item>
     </style>
 
 </resources>

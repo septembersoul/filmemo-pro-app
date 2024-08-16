@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="model"
             type="me.filmemo.filmemopro.model.DevelopmentInfoViewModel" />
@@ -68,15 +69,13 @@
 
             <ImageView
                 android:id="@+id/dateImage"
-                android:layout_width="@dimen/icon_std"
-                android:layout_height="@dimen/icon_std"
+                style="@style/BaseIconWithTint"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="24dp"
                 android:contentDescription="@string/label_date"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/underFilmData"
-                app:srcCompat="@drawable/ic_calendar1_24dp"
-                app:tint="@color/colorPrimary" />
+                app:srcCompat="@drawable/ic_calendar1_24dp" />
 
             <TextView
                 android:id="@+id/dateTimeText"
@@ -101,15 +100,13 @@
 
             <ImageView
                 android:id="@+id/developmentImage"
-                android:layout_width="@dimen/icon_std"
-                android:layout_height="@dimen/icon_std"
+                style="@style/BaseIconWithTint"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="24dp"
                 android:contentDescription="@string/label_date"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/underDate"
-                app:srcCompat="@drawable/ic_chemistry_jar_24dp"
-                app:tint="@color/colorPrimary"/>
+                app:srcCompat="@drawable/ic_chemistry_jar_24dp" />
 
             <TextView
                 android:id="@+id/developerText"
@@ -208,15 +205,13 @@
 
             <ImageView
                 android:id="@+id/fixerImage"
-                android:layout_width="@dimen/icon_std"
-                android:layout_height="@dimen/icon_std"
+                style="@style/BaseIconWithTint"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="24dp"
                 android:contentDescription="@string/label_date"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/underDeveloper"
-                app:srcCompat="@drawable/ic_kolba_24dp"
-                app:tint="@color/colorPrimary"/>
+                app:srcCompat="@drawable/ic_kolba_24dp" />
 
             <TextView
                 android:id="@+id/stopBathText"
@@ -288,15 +283,13 @@
 
             <ImageView
                 android:id="@+id/washImage"
-                android:layout_width="@dimen/icon_std"
-                android:layout_height="@dimen/icon_std"
+                style="@style/BaseIconWithTint"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="24dp"
                 android:contentDescription="@string/label_date"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/underFixer"
-                app:srcCompat="@drawable/ic_wash_24dp"
-                app:tint="@color/colorPrimary"/>
+                app:srcCompat="@drawable/ic_wash_24dp" />
 
             <TextView
                 android:id="@+id/fixRemovalText"
@@ -375,15 +368,13 @@
 
             <ImageView
                 android:id="@+id/agitationImage"
-                android:layout_width="@dimen/icon_std"
-                android:layout_height="@dimen/icon_std"
+                style="@style/BaseIconWithTint"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="24dp"
                 android:contentDescription="@string/label_date"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/underWash"
-                app:srcCompat="@drawable/ic_reload_24"
-                app:tint="@color/colorPrimary"/>
+                app:srcCompat="@drawable/ic_reload_24" />
 
             <TextView
                 android:id="@+id/textView13"
