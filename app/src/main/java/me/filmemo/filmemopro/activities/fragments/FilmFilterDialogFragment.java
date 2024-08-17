@@ -9,8 +9,8 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.NumberPicker;
-import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Locale;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.util.NoFilterArrayAdapter;
 import me.filmemo.filmemopro.util.StringUtil;
 import me.filmemo.filmemopro.vo.FilmFilterData;
 
@@ -38,7 +39,7 @@ public class FilmFilterDialogFragment extends DialogFragment {
     private final List<String> yearPickerValues = new ArrayList<>();
 
     private NumberPicker yearPicker;
-    private Spinner relevanceSpinner;
+    private AutoCompleteTextView relevanceSpinner;
 
     public interface FilmFilterDialogListener {
         void onFilterApplied(FilmFilterData.Relevance relevance, String year);
@@ -60,12 +61,6 @@ public class FilmFilterDialogFragment extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
-//        if(savedInstanceState != null) {
-//            filmFilterData = (FilmFilterData) savedInstanceState.getSerializable(ARG_FILTER_DATA);
-//        } else {
-//            filmFilterData = new FilmFilterData();
-//        }
-
         var builder = new MaterialAlertDialogBuilder(requireActivity());
         LayoutInflater inflater = requireActivity().getLayoutInflater();
         View view = inflater.inflate(R.layout.dialog_film_filter, null);
@@ -83,10 +78,9 @@ public class FilmFilterDialogFragment extends DialogFragment {
                 getResources().getString(R.string.film_relevance_active),
                 getResources().getString(R.string.film_relevance_archive)
         );
-        relevanceSpinner = view.findViewById(R.id.relevance);
+        relevanceSpinner = view.findViewById(R.id.relevanceAuto);
         ArrayAdapter<String> adapter =
-                new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_item, relevanceValues);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                new NoFilterArrayAdapter<>(requireContext(), R.layout.spinner_text_view, relevanceValues);
         relevanceSpinner.setAdapter(adapter);
 
         initUi(savedInstanceState);
@@ -143,7 +137,8 @@ public class FilmFilterDialogFragment extends DialogFragment {
             FilmFilterData.Relevance relevance = (FilmFilterData.Relevance) bundle.getSerializable(ARG_RELEVANCE);
             String year = bundle.getString(ARG_YEAR);
             if(relevance != null) {
-                relevanceSpinner.setSelection(relevanceToPosition(relevance));
+                //relevanceSpinner.setSelection(relevanceToPosition(relevance));
+                relevanceSpinner.setText(relevanceToString(relevance));
             }
             if(!StringUtil.isBlank(year)) {
                 setSelectedYear(year);
@@ -153,7 +148,7 @@ public class FilmFilterDialogFragment extends DialogFragment {
 
     private void reset() {
         yearPicker.setValue(0);
-        relevanceSpinner.setSelection(1);
+        relevanceSpinner.setText(relevanceToString(FilmFilterData.Relevance.ACTIVE));
     }
 
     private void setSelectedYear(String year) {
@@ -167,26 +162,43 @@ public class FilmFilterDialogFragment extends DialogFragment {
         return yearPickerValues.get(value);
     }
 
-    private int relevanceToPosition(FilmFilterData.Relevance relevance) {
+//    private int relevanceToPosition(FilmFilterData.Relevance relevance) {
+//        switch (relevance) {
+//            case ACTIVE:
+//                return 1;
+//            case ARCHIVE:
+//                return 2;
+//            default:
+//                return 0;
+//        }
+//    }
+
+    private String relevanceToString(FilmFilterData.Relevance relevance) {
+        var resources = getResources();
         switch (relevance) {
             case ACTIVE:
-                return 1;
+                return resources.getString(R.string.film_relevance_active);
             case ARCHIVE:
-                return 2;
+                return resources.getString(R.string.film_relevance_archive);
             default:
-                return 0;
+                return resources.getString(R.string.film_relevance_all);
         }
     }
 
-    private FilmFilterData.Relevance selectedRelevance() {
-        switch (relevanceSpinner.getSelectedItemPosition()) {
-            case 1:
-                return FilmFilterData.Relevance.ACTIVE;
-            case 2:
-                return FilmFilterData.Relevance.ARCHIVE;
-            default:
-                return FilmFilterData.Relevance.ALL;
+    private FilmFilterData.Relevance stringToRelevance(String string) {
+        var resources = getResources();
+        if (resources.getString(R.string.film_relevance_active).equals(string)) {
+            return FilmFilterData.Relevance.ACTIVE;
+        } else if (resources.getString(R.string.film_relevance_archive).equals(string)) {
+            return FilmFilterData.Relevance.ARCHIVE;
+        } else if (resources.getString(R.string.film_relevance_all).equals(string)) {
+            return FilmFilterData.Relevance.ALL;
         }
+        throw new IllegalArgumentException("Unknown string value");
+    }
+
+    private FilmFilterData.Relevance selectedRelevance() {
+        return stringToRelevance(relevanceSpinner.getText().toString());
     }
 
 }

@@ -61,18 +61,40 @@
       "iso": 400
     }
   ],
-  "Arista": [
+  "Amber": [
     {
-      "name": "ULTRA 100",
-      "iso": 100
-    },
-    {
-      "name": "ULTRA 200",
+      "name": "T200",
       "iso": 200
     },
     {
-      "name": "ULTRA 400",
+      "name": "T800",
+      "iso": 800
+    },
+    {
+      "name": "D100",
+      "iso": 100
+    },
+    {
+      "name": "D400",
       "iso": 400
+    }
+  ],
+  "Arista": [
+    {
+      "name": "EDU Ultra 100",
+      "iso": 100
+    },
+    {
+      "name": "EDU Ultra 200",
+      "iso": 200
+    },
+    {
+      "name": "EDU Ultra 400",
+      "iso": 400
+    },
+    {
+      "name": "AristaPan 100",
+      "iso": 100
     }
   ],
   "Bergger": [
@@ -81,10 +103,24 @@
       "iso": 400
     }
   ],
+  "CatLABS": [
+    {
+      "name": "X Film 100",
+      "iso": 100
+    },
+    {
+      "name": "X Film 320",
+      "iso": 320
+    }
+  ],
   "CineStill": [
     {
       "name": "50D",
       "iso": 50
+    },
+    {
+      "name": "400D",
+      "iso": 400
     },
     {
       "name": "800T",
@@ -95,30 +131,70 @@
       "iso": 250
     }
   ],
-  "Dubblefilm": [
+  "dubblefilm": [
     {
-      "name": "APOLLO",
+      "name": "Apollo 200",
       "iso": 200
     },
     {
-      "name": "BUBBLEGUM",
+      "name": "Apollo 400",
+      "iso": 400
+    },
+    {
+      "name": "Bubblegum 200",
       "iso": 200
     },
     {
-      "name": "JELLY",
+      "name": "Bubblegum 400",
+      "iso": 400
+    },
+    {
+      "name": "Cinema 800",
+      "iso": 800
+    },
+    {
+      "name": "Daily 400",
+      "iso": 400
+    },
+    {
+      "name": "Glitch 200",
       "iso": 200
     },
     {
-      "name": "PACIFIC",
+      "name": "Jelly 200",
       "iso": 200
     },
     {
-      "name": "SOLAR",
+      "name": "Jelly 400",
+      "iso": 400
+    },
+    {
+      "name": "Pacific 200",
       "iso": 200
     },
     {
-      "name": "STEREO",
+      "name": "Pacific 400",
+      "iso": 400
+    },
+    {
+      "name": "Solar 200",
       "iso": 200
+    },
+    {
+      "name": "Solar 400",
+      "iso": 400
+    },
+    {
+      "name": "Stereo 200",
+      "iso": 200
+    },
+    {
+      "name": "Stereo 400",
+      "iso": 400
+    },
+    {
+      "name": "Treat 400",
+      "iso": 400
     }
   ],
   "Ferrania": [
@@ -163,6 +239,72 @@
     {
       "name": "Z",
       "iso": 400
+    }
+  ],
+  "Flic Film": [
+    {
+      "name": "ATM 400",
+      "iso": 400
+    },
+    {
+      "name": "Aurora 800",
+      "iso": 800
+    },
+    {
+      "name": "Cine Colour 200T",
+      "iso": 200
+    },
+    {
+      "name": "Cine Colour 500T",
+      "iso": 500
+    },
+    {
+      "name": "Cine Colour 50D",
+      "iso": 50
+    },
+    {
+      "name": "Cine Colour 250D",
+      "iso": 250
+    },
+    {
+      "name": "Chrome 100",
+      "iso": 100
+    },
+    {
+      "name": "Elektra 100",
+      "iso": 100
+    },
+    {
+      "name": "MTN 100",
+      "iso": 100
+    },
+    {
+      "name": "Psychedelic 400",
+      "iso": 400
+    },
+    {
+      "name": "UltraPan 18",
+      "iso": 400
+    },
+    {
+      "name": "UltraPan 100",
+      "iso": 100
+    },
+    {
+      "name": "UltraPan 200",
+      "iso": 200
+    },
+    {
+      "name": "UltraPan 400",
+      "iso": 400
+    },
+    {
+      "name": "Wolfen 100",
+      "iso": 100
+    },
+    {
+      "name": "XX-250",
+      "iso": 250
     }
   ],
   "Foma": [

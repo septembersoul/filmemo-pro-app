@@ -92,6 +92,7 @@
                     <com.google.android.material.textfield.TextInputEditText
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:inputType="textCapSentences"
                         android:text="@={model.liveFilm.description}"/>
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -123,6 +124,7 @@
                     <com.google.android.material.textfield.TextInputEditText
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:inputType="textCapSentences"
                         android:text="@={model.liveFilm.name}"/>
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -283,6 +285,7 @@
                     <com.google.android.material.textfield.TextInputEditText
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:inputType="textCapSentences|textMultiLine"
                         android:text="@={model.liveFilm.notes}"/>
 
                 </com.google.android.material.textfield.TextInputLayout>
