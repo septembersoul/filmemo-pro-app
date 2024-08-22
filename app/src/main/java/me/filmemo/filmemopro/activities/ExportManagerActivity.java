@@ -189,7 +189,12 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
         if(file.exists()) {
             intent.setType("application/pdf");
             intent.putExtra(Intent.EXTRA_STREAM, selectedUri);
-            startActivity(intent);
+            try {
+                startActivity(Intent.createChooser(intent, getResources().getString(R.string.chooser_send_file)));
+            } catch (android.content.ActivityNotFoundException ex) {
+                Toast.makeText(ExportManagerActivity.this, getResources().getString(R.string.error_no_matching_apps), Toast.LENGTH_SHORT)
+                        .show();
+            }
         }
     }
 
@@ -220,17 +225,18 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 //        intent.putExtra("org.openintents.extra.ABSOLUTE_PATH", StorageUtil.getExportDirPath());
 
-            if (intent.resolveActivity(getPackageManager()) != null)
-            {
-                startActivity(intent);
-            } else {
-                intent.setDataAndType(selectedUri, "application/zip");
-                if (intent.resolveActivity(getPackageManager()) != null) {
-                    startActivity(intent);
-                } else {
-                    Toast.makeText(getApplicationContext(), R.string.error_file_explorer_not_found, Toast.LENGTH_LONG).show();
-                }
-            }
+            startActivity(Intent.createChooser(intent, getResources().getString(R.string.chooser_open_file)));
+//            if (intent.resolveActivity(getPackageManager()) != null)
+//            {
+//                startActivity(intent);
+//            } else {
+//                intent.setDataAndType(selectedUri, "application/zip");
+//                if (intent.resolveActivity(getPackageManager()) != null) {
+//                    startActivity(intent);
+//                } else {
+//                    Toast.makeText(getApplicationContext(), R.string.error_file_explorer_not_found, Toast.LENGTH_LONG).show();
+//                }
+//            }
         } catch (StorageException ex) {
             Toast.makeText(getApplicationContext(), R.string.error_storage_dir_undefined, Toast.LENGTH_LONG).show();
         }
@@ -241,12 +247,18 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
         Intent intent = new Intent(Intent.ACTION_VIEW);
         intent.setDataAndType(file.getUri(), file.getType());
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        startActivity(intent);
 //        if (intent.resolveActivity(getPackageManager()) != null) {
 //            startActivity(intent);
 //        } else {
 //            Toast.makeText(getApplicationContext(), R.string.error_cannot_open_file, Toast.LENGTH_LONG).show();
 //        }
+
+        try {
+            startActivity(Intent.createChooser(intent, getResources().getString(R.string.chooser_open_file)));
+        } catch (android.content.ActivityNotFoundException ex) {
+            Toast.makeText(ExportManagerActivity.this, getResources().getString(R.string.error_no_matching_apps), Toast.LENGTH_SHORT)
+                    .show();
+        }
     }
 
 }

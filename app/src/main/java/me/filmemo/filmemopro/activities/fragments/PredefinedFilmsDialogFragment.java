@@ -69,7 +69,9 @@ public class PredefinedFilmsDialogFragment extends DialogFragment {
 
         ArrayAdapter<String> brandAdapter =
                 new ArrayAdapter<>(requireContext(), R.layout.spinner_text_view_dialog, brands);
-        Objects.requireNonNull(brandInput.getEditText()).setOnClickListener(view1 ->
+        var brandClickListener = new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
                 new MaterialAlertDialogBuilder(requireContext())
                         //.setTitle(getResources().getString(R.string.dlg_select_film_brand))
                         .setNeutralButton(android.R.string.no, null)
@@ -79,9 +81,15 @@ public class PredefinedFilmsDialogFragment extends DialogFragment {
                             selectFirstFilmForBrand(brand);
                             dialog.dismiss();
                         })
-                        .show());
+                        .show();
+            }
+        };
+        Objects.requireNonNull(brandInput.getEditText()).setOnClickListener(brandClickListener);
+        brandInput.setEndIconOnClickListener(brandClickListener);
 
-        Objects.requireNonNull(filmInput.getEditText()).setOnClickListener(view1 -> {
+        var filmClickListener = new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
                 ArrayAdapter<PredefinedFilmItem> typeAdapter =
                         new ArrayAdapter<>(requireContext(), R.layout.spinner_text_view_dialog,
                                 filmLib.filmsForBrand(selectedBrand));
@@ -93,7 +101,10 @@ public class PredefinedFilmsDialogFragment extends DialogFragment {
                             dialog.dismiss();
                         })
                         .show();
-        });
+            }
+        };
+        Objects.requireNonNull(filmInput.getEditText()).setOnClickListener(filmClickListener);
+        filmInput.setEndIconOnClickListener(filmClickListener);
 
         builder.setView(view)
                 .setPositiveButton(R.string.select, (dialog, id) -> {
@@ -121,7 +132,7 @@ public class PredefinedFilmsDialogFragment extends DialogFragment {
         } else if (parentFragment instanceof PredefinedFilmsDialogListener) {
             onSelectedListener = (PredefinedFilmsDialogListener) parentFragment;
         } else {
-            throw new ClassCastException("Calling context must implement "+PredefinedFilmsDialogListener.class+" interface");
+            throw new ClassCastException("Calling context must implement " + PredefinedFilmsDialogListener.class + " interface");
         }
     }
 

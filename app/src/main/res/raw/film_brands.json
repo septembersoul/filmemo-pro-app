@@ -309,6 +309,14 @@
   ],
   "Foma": [
     {
+      "name": "Cine 100",
+      "iso": 100
+    },
+    {
+      "name": "Cine Ortho 100",
+      "iso": 100
+    },
+    {
       "name": "FOMAPAN 100",
       "iso": 100
     },
@@ -325,13 +333,17 @@
       "iso": 100
     },
     {
+      "name": "Ortho 400",
+      "iso": 400
+    },
+    {
       "name": "RETROPAN 320",
       "iso": 320
     }
   ],
   "Fuji": [
     {
-      "name": "ACROS 100II",
+      "name": "Neopan 100 Acros II",
       "iso": 100
     },
     {
@@ -355,27 +367,29 @@
       "iso": 200
     },
     {
+      "name": "FUJIFILM 200",
+      "iso": 200
+    },
+    {
+      "name": "FUJIFILM 400",
+      "iso": 400
+    },
+    {
+      "name": "FUJICOLOR C200",
+      "iso": 200
+    },
+    {
       "name": "SUPERIA X-TRA 400",
       "iso": 400
     }
   ],
+  "Harman": [
+    {
+      "name": "Phoenix",
+      "iso": 200
+    }
+  ],
   "Ilford": [
-    {
-      "name": "FP4",
-      "iso": 125
-    },
-    {
-      "name": "HP5",
-      "iso": 400
-    },
-    {
-      "name": "ORTHO+",
-      "iso": 80
-    },
-    {
-      "name": "PAN F",
-      "iso": 50
-    },
     {
       "name": "DELTA 100",
       "iso": 100
@@ -387,6 +401,22 @@
     {
       "name": "DELTA 3200",
       "iso": 1000
+    },
+    {
+      "name": "FP4+",
+      "iso": 125
+    },
+    {
+      "name": "HP5",
+      "iso": 400
+    },
+    {
+      "name": "ORTHO+",
+      "iso": 80
+    },
+    {
+      "name": "PAN F+",
+      "iso": 50
     },
     {
       "name": "SFX",
@@ -471,8 +501,28 @@
       "iso": 200
     },
     {
-      "name": "DONAU",
+      "name": "Color 400",
+      "iso": 400
+    },
+    {
+      "name": "Delight ART 100",
+      "iso": 100
+    },
+    {
+      "name": "Delight ART 400",
+      "iso": 400
+    },
+    {
+      "name": "Delight ART II 400",
+      "iso": 400
+    },
+    {
+      "name": "Donau",
       "iso": 6
+    },
+    {
+      "name": "Donau II",
+      "iso": 8
     },
     {
       "name": "GALAXY",
@@ -489,6 +539,10 @@
     {
       "name": "MONOLIT 64",
       "iso": 64
+    },
+    {
+      "name": "MONOLIT 100",
+      "iso": 100
     },
     {
       "name": "MONOLIT 400",
@@ -517,33 +571,111 @@
     {
       "name": "SUNSTROKE",
       "iso": 200
+    },
+    {
+      "name": "Wintermarchen",
+      "iso": 200
     }
   ],
-  "Kosmo Photo": [
+  "Kosmo Foto": [
     {
-      "name": "Mono 100",
+      "name": "Mono",
+      "iso": 100
+    },
+    {
+      "name": "Agent Shadow",
+      "iso": 400
+    }
+  ],
+  "Lomography": [
+    {
+      "name": "100",
+      "iso": 100
+    },
+    {
+      "name": "400",
+      "iso": 400
+    },
+    {
+      "name": "800",
+      "iso": 800
+    },
+    {
+      "name": "Babylon Kino 13",
+      "iso": 13
+    },
+    {
+      "name": "Berlin Kino 400",
+      "iso": 400
+    },
+    {
+      "name": "Earl Grey",
+      "iso": 100
+    },
+    {
+      "name": "Fantome Kino 8",
+      "iso": 8
+    },
+    {
+      "name": "LomoChrome Metropolis XR 100-400",
+      "iso": 200
+    },
+    {
+      "name": "LomoChrome Purple Petillant XR 100-400",
+      "iso": 200
+    },
+    {
+      "name": "LomoChrome Turquoise XR 100-400",
+      "iso": 200
+    },
+    {
+      "name": "Potsdam Kino 100",
+      "iso": 100
+    },
+    {
+      "name": "Redscale XR 50-200",
       "iso": 100
     }
   ],
   "ORWO": [
     {
-      "name": "N74+",
+      "name": "DN21",
+      "iso": 13
+    },
+    {
+      "name": "DP31",
+      "iso": 8
+    },
+    {
+      "name": "WOLFEN NC400",
       "iso": 400
     },
     {
-      "name": "UN54",
+      "name": "WOLFEN NC500",
+      "iso": 400
+    },
+    {
+      "name": "WOLFEN NP100",
       "iso": 100
     },
     {
-      "name": "PF2",
-      "iso": 50
+      "name": "WOLFEN P400",
+      "iso": 400
     },
     {
-      "name": "TF12D",
-      "iso": 50
+      "name": "WOLFEN PF2",
+      "iso": 3
+    },
+    {
+      "name": "WOLFEN UN54",
+      "iso": 100
     }
   ],
   "Rollei": [
+    {
+      "name": "BLACKBIRD",
+      "iso": 64
+    },
     {
       "name": "CROSSBIRD",
       "iso": 200
@@ -553,8 +685,16 @@
       "iso": 400
     },
     {
-      "name": "ORTHO 25",
+      "name": "ORTHO 25 plus",
       "iso": 25
+    },
+    {
+      "name": "PAUL & REINHOLD",
+      "iso": 640
+    },
+    {
+      "name": "REDBIRD",
+      "iso": 400
     },
     {
       "name": "RETRO 80S",
@@ -595,7 +735,15 @@
       "iso": 200
     },
     {
-      "name": "COLOR100",
+      "name": "COLOR 50",
+      "iso": 100
+    },
+    {
+      "name": "COLOR 100",
+      "iso": 100
+    },
+    {
+      "name": "COLOR 160",
       "iso": 100
     },
     {

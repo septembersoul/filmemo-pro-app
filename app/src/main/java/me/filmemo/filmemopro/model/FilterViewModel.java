@@ -16,7 +16,7 @@ import me.filmemo.filmemopro.util.StringUtil;
 /**
  * @author Taras Kortunov 2019-05-29
  */
-public class FilterViewModel extends BaseViewModelWithDatabase {
+public class FilterViewModel extends BaseViewModelWithDatabase implements INameDescriptionModel {
 
     private LiveData<Filter> filter;
 
@@ -54,6 +54,40 @@ public class FilterViewModel extends BaseViewModelWithDatabase {
                     new FilterTask(getDatabase(), action, new Filter[]{val}),
                     listener
             );
+        }
+    }
+
+    @Override
+    public String getName() {
+        var filter = getFilter().getValue();
+        if (filter != null) {
+            return filter.getTitle();
+        }
+        return "";
+    }
+
+    @Override
+    public void setName(String name) {
+        var filter = getFilter().getValue();
+        if (filter != null) {
+            filter.setTitle(name);
+        }
+    }
+
+    @Override
+    public String getDescription() {
+        var filter = getFilter().getValue();
+        if (filter != null) {
+            return filter.getDescription();
+        }
+        return "";
+    }
+
+    @Override
+    public void setDescription(String description) {
+        var filter = getFilter().getValue();
+        if (filter != null) {
+            filter.setDescription(description);
         }
     }
 }

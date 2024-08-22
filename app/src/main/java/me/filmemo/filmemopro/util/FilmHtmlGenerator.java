@@ -53,7 +53,6 @@ public class FilmHtmlGenerator {
             addDevelopmentInfo();
         }
         end();
-
         return sb.toString();
     }
 
@@ -311,7 +310,8 @@ public class FilmHtmlGenerator {
         if(StringUtil.isBlank(filtersStr)) return "";
         String[] split = filtersStr.split(Frame.FILTER_DELIMITER_REGEX, -1);
         for (String filter: split) {
-            builder.append(Html.escapeHtml(filter)).append("<br/>");
+            if (!StringUtil.isBlank(filter))
+                builder.append(Html.escapeHtml(filter)).append("<br/>");
         }
         return builder.toString();
     }

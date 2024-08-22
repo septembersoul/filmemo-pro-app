@@ -110,7 +110,7 @@
                     android:text="@string/label_camera"
                     android:textSize="@dimen/txt_large"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/labelFilmType" />
+                    app:layout_constraintTop_toBottomOf="@+id/filmTypeText" />
 
                 <TextView
                     android:id="@+id/cameraText"
@@ -123,7 +123,7 @@
                     android:textSize="@dimen/txt_large"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/labelCamera"
-                    app:layout_constraintTop_toBottomOf="@+id/labelFilmType"
+                    app:layout_constraintTop_toBottomOf="@+id/filmTypeText"
                     tools:text="Minolta" />
 
                 <TextView
@@ -136,7 +136,7 @@
                     android:text="@string/label_iso"
                     android:textSize="@dimen/txt_large"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/labelBrand" />
+                    app:layout_constraintTop_toBottomOf="@+id/filmNameText" />
 
                 <TextView
                     android:id="@+id/isoText"
@@ -149,7 +149,7 @@
                     android:textSize="@dimen/txt_large"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/labelIso"
-                    app:layout_constraintTop_toBottomOf="@+id/labelBrand"
+                    app:layout_constraintTop_toBottomOf="@+id/filmNameText"
                     tools:text="200" />
 
                 <TextView
@@ -162,7 +162,7 @@
                     android:text="@string/label_exposed_as"
                     android:textSize="@dimen/txt_large"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/labelIso" />
+                    app:layout_constraintTop_toBottomOf="@+id/isoText" />
 
                 <TextView
                     android:id="@+id/isoExpText"
@@ -175,7 +175,7 @@
                     android:textSize="@dimen/txt_large"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/labelIsoExp"
-                    app:layout_constraintTop_toBottomOf="@+id/labelIso"
+                    app:layout_constraintTop_toBottomOf="@+id/isoText"
                     tools:text="200" />
 
                 <TextView
@@ -188,7 +188,7 @@
                     android:text="@string/label_type"
                     android:textSize="@dimen/txt_large"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/labelIsoExp" />
+                    app:layout_constraintTop_toBottomOf="@+id/isoExpText" />
 
                 <TextView
                     android:id="@+id/filmTypeText"
@@ -201,7 +201,7 @@
                     android:textSize="@dimen/txt_large"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/labelFilmType"
-                    app:layout_constraintTop_toBottomOf="@+id/labelIsoExp"
+                    app:layout_constraintTop_toBottomOf="@+id/isoExpText"
                     tools:text="135" />
 
                 <TextView
@@ -214,7 +214,7 @@
                     android:text="@string/label_notes"
                     android:textSize="@dimen/txt_large"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/labelCamera" />
+                    app:layout_constraintTop_toBottomOf="@+id/cameraText" />
 
 
                 <TextView

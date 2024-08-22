@@ -103,16 +103,16 @@ public abstract class BaseActivity extends AppCompatActivity {
 
     protected void showStatusMessage(String message, int status) {
         Resources resources = getResources();
-        int icon;
+        MaterialAlertDialogBuilder builder;
         if(status == STATUS_ERROR) {
-            icon = R.drawable.mat_warning_24dp;
+            builder = new MaterialAlertDialogBuilder(this)
+                    .setIcon(R.drawable.mat_warning_24dp);
         } else {
-            icon = R.drawable.mat_info_24dp;
+            builder = new MaterialAlertDialogBuilder(this, R.style.CustomMaterialInfoDialog)
+                    .setIcon(R.drawable.mat_info_24dp);
         }
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(resources.getString(R.string.dlg_error))
+        builder.setTitle(resources.getString(R.string.dlg_error))
                 .setMessage(message)
-                .setIcon(icon)
                 .setCancelable(false)
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
@@ -121,7 +121,7 @@ public abstract class BaseActivity extends AppCompatActivity {
     protected void showStorageWarnDialog(final DialogInterface.OnClickListener okListener) {
         Resources resources = getResources();
         //todo Set up correct message strings
-        new MaterialAlertDialogBuilder(this)
+        new MaterialAlertDialogBuilder(this, R.style.CustomMaterialInfoDialog)
                 .setTitle(resources.getString(R.string.error_storage_dir_undefined))
                 .setMessage("You will be prompted to select a folder to store application data.")
                 .setIcon(R.drawable.mat_info_24dp)

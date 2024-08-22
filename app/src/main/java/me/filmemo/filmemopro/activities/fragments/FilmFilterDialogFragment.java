@@ -90,7 +90,7 @@ public class FilmFilterDialogFragment extends DialogFragment {
                     reset();
                     listener.onFilterApplied(selectedRelevance(), getSelectedYear());
                 })
-                .setPositiveButton(R.string.apply, (dialog, id) ->
+                .setPositiveButton(android.R.string.yes, (dialog, id) ->
                         listener.onFilterApplied(selectedRelevance(), getSelectedYear()))
                 .setNegativeButton(android.R.string.cancel, (dialog, id) -> dismiss());
         return builder.create();

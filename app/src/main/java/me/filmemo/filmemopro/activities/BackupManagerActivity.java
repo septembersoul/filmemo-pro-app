@@ -174,7 +174,7 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
 
     private void confirmImport(DocumentFile file) {
         Resources resources = getResources();
-        new MaterialAlertDialogBuilder(this)
+        new MaterialAlertDialogBuilder(this, R.style.CustomMaterialInfoDialog)
                 .setTitle(resources.getString(R.string.dlg_restore_backup))
                 .setMessage(resources.getString(R.string.dlg_restore_backup_msg))
                 .setIcon(R.drawable.mat_info_24dp)
@@ -198,7 +198,7 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
 
     private void showConfirmBackupDialog() {
         Resources resources = getResources();
-        new MaterialAlertDialogBuilder(this)
+        new MaterialAlertDialogBuilder(this, R.style.CustomMaterialInfoDialog)
                 .setTitle(resources.getString(R.string.dlg_new_backup))
 //                .setMessage(resources.getString(R.string.dlg_remove_film_msg))
                 .setIcon(R.drawable.mat_info_24dp)

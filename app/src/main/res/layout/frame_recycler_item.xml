@@ -96,7 +96,7 @@
         <ImageView
             android:id="@+id/imageView5"
             style="@style/BaseIconWithTint"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="16dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             android:contentDescription="@string/label_aperture"

@@ -20,6 +20,7 @@
         <item name="preferenceIconTint">@color/colorPrimaryVariantNight</item>
 
         <item name="materialButtonStyle">@style/CustomButtonStyle</item>
+        <item name="materialAlertDialogTheme">@style/CustomMaterialAlertDialog</item>
 
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.App.MediumComponent</item>
 

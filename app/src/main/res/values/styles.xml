@@ -19,11 +19,18 @@
     <style name="CustomMaterialAlertDialog" parent="@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog">
         <item name="materialAlertDialogTitleIconStyle">@style/CustomAlertDialogIconStyle</item>
     </style>
+    <style name="CustomMaterialInfoDialog" parent="@style/CustomMaterialAlertDialog">
+        <item name="materialAlertDialogTitleIconStyle">@style/CustomAlertDialogInfoIconStyle</item>
+    </style>
 
     <style name="CustomAlertDialogIconStyle" parent="@style/MaterialAlertDialog.MaterialComponents.Title.Icon">
-        <item name="android:tint">@color/colorPrimary</item>
+        <item name="android:tint">?android:attr/colorPrimary</item>
         <item name="android:width">56dp</item>
         <item name="android:height">56dp</item>
+    </style>
+
+    <style name="CustomAlertDialogInfoIconStyle" parent="@style/CustomAlertDialogIconStyle">
+        <item name="android:tint">?android:attr/colorAccent</item>
     </style>
 
     <!--<style name="AppTheme.labelDefault">-->

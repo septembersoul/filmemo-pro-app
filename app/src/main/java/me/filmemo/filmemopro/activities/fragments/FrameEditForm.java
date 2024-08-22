@@ -123,8 +123,11 @@ public class FrameEditForm extends FragmentWithDatePicker {
             applyAdapter(lenses, binding.lensAuto, false);
         });
 
-        ArrayAdapter<CharSequence> apertureAdapter = ArrayAdapter.createFromResource(requireContext(),
-                R.array.apertures, R.layout.spinner_text_view);
+        var apertureAdapter = new NoFilterArrayAdapter<>(
+                requireContext(),
+                R.layout.spinner_text_view,
+                Arrays.asList(getResources().getStringArray(R.array.apertures))
+        );
         binding.apertureAuto.setAdapter(apertureAdapter);
 
         viewModel.getFilters().observe(getViewLifecycleOwner(), filters -> {

@@ -6,6 +6,7 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
@@ -39,15 +40,20 @@ public class AboutApp extends BaseActivity {
 
     private void sendEmail() {
         String[] addresses = {EMAIL};
-        Intent intent = new Intent(Intent.ACTION_SENDTO);
-        intent.setData(Uri.parse("mailto:"));
+        Intent intent = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"));
+//        intent.setData(Uri.parse("mailto:"));
 //        intent.setType("*/*");
+//        intent.setType("message/rfc822");
         intent.putExtra(Intent.EXTRA_EMAIL, addresses);
         intent.putExtra(Intent.EXTRA_SUBJECT, "FilmemoPRO App");
-//        intent.putExtra(Intent.EXTRA_STREAM, attachment);
-        if (intent.resolveActivity(getPackageManager()) != null) {
-            startActivity(intent);
+
+        try {
+            startActivity(Intent.createChooser(intent, getResources().getString(R.string.chooser_email_to_devel)));
+        } catch (android.content.ActivityNotFoundException ex) {
+            Toast.makeText(AboutApp.this, getResources().getString(R.string.error_no_matching_apps), Toast.LENGTH_SHORT)
+                    .show();
         }
+
     }
 
 }

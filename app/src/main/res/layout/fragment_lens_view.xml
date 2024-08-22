@@ -78,13 +78,11 @@
 
                 <ImageView
                     android:id="@+id/imageLens1"
-                    android:layout_width="@dimen/icon_std"
-                    android:layout_height="@dimen/icon_std"
+                    style="@style/BaseIconWithTint"
                     android:layout_marginTop="8dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:srcCompat="@drawable/ic_focal_len_24dp"
-                    app:tint="@color/colorPrimary" />
+                    app:srcCompat="@drawable/ic_focal_len_24dp" />
 
                 <TextView
                     android:id="@+id/textFocus1"
@@ -102,14 +100,12 @@
 
                 <ImageView
                     android:id="@+id/imageApert1"
-                    android:layout_width="@dimen/icon_std"
-                    android:layout_height="@dimen/icon_std"
+                    style="@style/BaseIconWithTint"
                     android:layout_marginStart="24dp"
                     android:layout_marginTop="8dp"
                     app:layout_constraintStart_toEndOf="@+id/barrier6"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:srcCompat="@drawable/ic_apert_24dp"
-                    app:tint="@color/colorPrimary" />
+                    app:srcCompat="@drawable/ic_apert_24dp" />
 
                 <TextView
                     android:id="@+id/textApert1"
@@ -144,13 +140,11 @@
 
                 <ImageView
                     android:id="@+id/imageView7"
-                    android:layout_width="@dimen/icon_std"
-                    android:layout_height="@dimen/icon_std"
+                    style="@style/BaseIconWithTint"
                     android:layout_marginTop="8dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/barrier"
-                    app:srcCompat="@drawable/ic_focal_len_24dp"
-                    app:tint="@color/colorPrimary" />
+                    app:srcCompat="@drawable/ic_focal_len_24dp" />
 
                 <TextView
                     android:id="@+id/textFocus2"
@@ -168,14 +162,12 @@
 
                 <ImageView
                     android:id="@+id/imageView8"
-                    android:layout_width="@dimen/icon_std"
-                    android:layout_height="@dimen/icon_std"
+                    style="@style/BaseIconWithTint"
                     android:layout_marginStart="24dp"
                     android:layout_marginTop="8dp"
                     app:layout_constraintStart_toEndOf="@+id/barrier6"
                     app:layout_constraintTop_toTopOf="@+id/barrier"
-                    app:srcCompat="@drawable/ic_apert_24dp"
-                    app:tint="@color/colorPrimary" />
+                    app:srcCompat="@drawable/ic_apert_24dp" />
 
                 <TextView
                     android:id="@+id/textApert2"
@@ -214,12 +206,12 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:textSize="@dimen/txt_large"
                     android:text="@string/label_description"
+                    android:textSize="@dimen/txt_large"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_bias="0.0"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/labelBrand" />
+                    app:layout_constraintTop_toBottomOf="@+id/brandText" />
 
                 <androidx.constraintlayout.widget.Barrier
                     android:id="@+id/barrier6"

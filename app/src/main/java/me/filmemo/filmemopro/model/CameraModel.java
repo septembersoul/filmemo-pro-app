@@ -16,7 +16,7 @@ import me.filmemo.filmemopro.util.StringUtil;
 /**
  * @author Taras Kortunov 2019-05-28
  */
-public class CameraModel extends BaseViewModelWithDatabase {
+public class CameraModel extends BaseViewModelWithDatabase implements INameDescriptionModel {
 
     private LiveData<Camera> camera;
 
@@ -57,4 +57,37 @@ public class CameraModel extends BaseViewModelWithDatabase {
         }
     }
 
+    @Override
+    public String getName() {
+        Camera camera = getCamera().getValue();
+        if (camera != null) {
+            return camera.getTitle();
+        }
+        return "";
+    }
+
+    @Override
+    public void setName(String name) {
+        Camera camera = getCamera().getValue();
+        if (camera != null) {
+            camera.setTitle(name);
+        }
+    }
+
+    @Override
+    public String getDescription() {
+        Camera camera = getCamera().getValue();
+        if (camera != null) {
+            return camera.getDescription();
+        }
+        return "";
+    }
+
+    @Override
+    public void setDescription(String description) {
+        Camera camera = getCamera().getValue();
+        if (camera != null) {
+            camera.setDescription(description);
+        }
+    }
 }

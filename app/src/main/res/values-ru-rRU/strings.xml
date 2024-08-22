@@ -185,4 +185,8 @@
     <string name="pref_change_storage">Изменить путь к хранилищу файлов</string>
     <string name="label_pick">Выбрать</string>
     <string name="description_used_iso">Для пуш/пул процессов</string>
+    <string name="chooser_email_to_devel">Написать разработчикам</string>
+    <string name="chooser_open_file">Открыть файл с помощью</string>
+    <string name="error_no_matching_apps">Нет подходящих приложений</string>
+    <string name="chooser_send_file">Отправить файл в</string>
 </resources>
