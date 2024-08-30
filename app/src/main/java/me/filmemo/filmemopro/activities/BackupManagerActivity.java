@@ -260,16 +260,13 @@ public class BackupManagerActivity extends AbstractTogglePlaceholderActivity imp
         Intent intent = new Intent(Intent.ACTION_SEND);
         if (file.exists()) {
             intent.setType(file.getType());
-            intent.putExtra(
-                    Intent.EXTRA_STREAM,
-                    file.getUri()
-//                    FileProvider.getUriForFile(this, "me.filmemo.filmemopro.fileprovider", file)
-            );
-//            startActivity(Intent.createChooser(
-//                    inetnt,
-//                    getResources().getString(R.string.dlg_title_send_file))
-//            );
-            startActivity(intent);
+            intent.putExtra(Intent.EXTRA_STREAM, file.getUri());
+            try {
+                startActivity(Intent.createChooser(intent, getResources().getString(R.string.chooser_send_file)));
+            } catch (android.content.ActivityNotFoundException ex) {
+                Toast.makeText(BackupManagerActivity.this, getResources().getString(R.string.error_no_matching_apps), Toast.LENGTH_SHORT)
+                        .show();
+            }
         }
     }
 

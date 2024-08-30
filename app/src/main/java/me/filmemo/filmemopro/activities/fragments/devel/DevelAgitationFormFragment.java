@@ -43,17 +43,17 @@ public class DevelAgitationFormFragment extends Fragment
 
         binding.startTimeButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
-                    DevelTimePickerDialogFragment.getInstance(binding.startTime.getEditText().getText().toString(), R.id.stopTimeButton);
+                    DevelTimePickerDialogFragment.getInstance(binding.startTime.getEditText().getText().toString(), R.id.startTimeButton);
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
         binding.furtherTimeButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
-                    DevelTimePickerDialogFragment.getInstance(binding.furtherTime.getEditText().getText().toString(), R.id.fixerTimeAButton);
+                    DevelTimePickerDialogFragment.getInstance(binding.furtherTime.getEditText().getText().toString(), R.id.furtherTimeButton);
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
         binding.repeatTimeButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
-                    DevelTimePickerDialogFragment.getInstance(binding.repeatTime.getEditText().getText().toString(), R.id.fixerTimeBButton);
+                    DevelTimePickerDialogFragment.getInstance(binding.repeatTime.getEditText().getText().toString(), R.id.repeatTimeButton);
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
 

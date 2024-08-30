@@ -22,7 +22,6 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
 
 import me.filmemo.filmemopro.R;
-import me.filmemo.filmemopro.exception.StorageException;
 import me.filmemo.filmemopro.model.AbstractFileListViewModel;
 import me.filmemo.filmemopro.model.ExportFileListViewModel;
 import me.filmemo.filmemopro.util.StorageManager;
@@ -116,10 +115,10 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
                 confirmRemoveFile(tag);
                 return true;
             }
-            if(itemId == R.id.show_folder) {
-                showInFolder();
-                return true;
-            }
+//            if(itemId == R.id.show_folder) {
+//                showInFolder();
+//                return true;
+//            }
             return false;
         });
         MenuInflater inflater = popup.getMenuInflater();
@@ -217,33 +216,32 @@ public class ExportManagerActivity extends AbstractTogglePlaceholderActivity imp
 //        }
 //    }
 
-    private void showInFolder() {
-        try {
-            Uri selectedUri = storageManager.getExportDir().getUri();
-            Intent intent = new Intent(Intent.ACTION_PICK);
-            intent.setDataAndType(selectedUri, "*/*");
-            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-//        intent.putExtra("org.openintents.extra.ABSOLUTE_PATH", StorageUtil.getExportDirPath());
-
-            startActivity(Intent.createChooser(intent, getResources().getString(R.string.chooser_open_file)));
-//            if (intent.resolveActivity(getPackageManager()) != null)
-//            {
-//                startActivity(intent);
-//            } else {
-//                intent.setDataAndType(selectedUri, "application/zip");
-//                if (intent.resolveActivity(getPackageManager()) != null) {
-//                    startActivity(intent);
-//                } else {
-//                    Toast.makeText(getApplicationContext(), R.string.error_file_explorer_not_found, Toast.LENGTH_LONG).show();
-//                }
-//            }
-        } catch (StorageException ex) {
-            Toast.makeText(getApplicationContext(), R.string.error_storage_dir_undefined, Toast.LENGTH_LONG).show();
-        }
-    }
+//    private void showInFolder() {
+//        try {
+//            Uri selectedUri = storageManager.getExportDir().getUri();
+//            Intent intent = new Intent(Intent.ACTION_PICK);
+//            intent.setDataAndType(selectedUri, "*/*");
+//            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+////        intent.putExtra("org.openintents.extra.ABSOLUTE_PATH", StorageUtil.getExportDirPath());
+//
+//            startActivity(Intent.createChooser(intent, getResources().getString(R.string.chooser_open_file)));
+////            if (intent.resolveActivity(getPackageManager()) != null)
+////            {
+////                startActivity(intent);
+////            } else {
+////                intent.setDataAndType(selectedUri, "application/zip");
+////                if (intent.resolveActivity(getPackageManager()) != null) {
+////                    startActivity(intent);
+////                } else {
+////                    Toast.makeText(getApplicationContext(), R.string.error_file_explorer_not_found, Toast.LENGTH_LONG).show();
+////                }
+////            }
+//        } catch (StorageException ex) {
+//            Toast.makeText(getApplicationContext(), R.string.error_storage_dir_undefined, Toast.LENGTH_LONG).show();
+//        }
+//    }
 
     private void openFile(DocumentFile file) {
-//        Uri selectedUri = FileProvider.getUriForFile(this, me.filmemo.filmemopro.FileProvider.AUTHORITY, file);
         Intent intent = new Intent(Intent.ACTION_VIEW);
         intent.setDataAndType(file.getUri(), file.getType());
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);

@@ -48,17 +48,17 @@ public class DevelWashFormFragment extends Fragment
 
         binding.finalWashButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
-                    DevelTimePickerDialogFragment.getInstance(binding.finalWash.getEditText().getText().toString(), R.id.stopTimeButton);
+                    DevelTimePickerDialogFragment.getInstance(binding.finalWash.getEditText().getText().toString(), R.id.finalWashButton);
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
         binding.fixRemovalButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
-                    DevelTimePickerDialogFragment.getInstance(binding.fixRemoval.getEditText().getText().toString(), R.id.fixerTimeAButton);
+                    DevelTimePickerDialogFragment.getInstance(binding.fixRemoval.getEditText().getText().toString(), R.id.fixRemovalButton);
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
         binding.rinseAidButton.setOnClickListener(v -> {
             DevelTimePickerDialogFragment dialog =
-                    DevelTimePickerDialogFragment.getInstance(binding.rinseAid.getEditText().getText().toString(), R.id.fixerTimeBButton);
+                    DevelTimePickerDialogFragment.getInstance(binding.rinseAid.getEditText().getText().toString(), R.id.rinseAidButton);
             dialog.show(getChildFragmentManager(), "develTimePicker");
         });
 

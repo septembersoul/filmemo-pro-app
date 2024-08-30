@@ -7,16 +7,16 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.databinding.DataBindingUtil;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import me.filmemo.filmemopro.R;
+import me.filmemo.filmemopro.databinding.FragmentNameDescViewDialogBinding;
 import me.filmemo.filmemopro.model.CameraModel;
-import me.filmemo.filmemopro.util.StringUtil;
 
 /**
  * Bottom sheet which shows details for the selected camera.<br/>
@@ -29,20 +29,15 @@ public class CameraViewSheetFragment extends BottomSheetDialogFragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
     {
-        View view = inflater.inflate(R.layout.fragment_name_desc_view_dialog, container, false);
-        TextView title = view.findViewById(R.id.textTitle);
-        TextView description = view.findViewById(R.id.textDescription);
+        //View view = inflater.inflate(R.layout.fragment_name_desc_view_dialog, container, false);
+        FragmentNameDescViewDialogBinding binding = DataBindingUtil.inflate(
+                inflater, R.layout.fragment_name_desc_view_dialog, container, false
+        );
         CameraModel model = new ViewModelProvider(this).get(CameraModel.class);
         String cameraId = getArguments() != null ? getArguments().getString(ARG_ID) : "";
         model.init(cameraId);
-        model.getCamera().observe(this, camera -> {
-            if(camera != null) {
-                title.setText(camera.getTitle());
-                if (!StringUtil.isBlank(camera.getDescription()))
-                    description.setText(camera.getDescription());
-            }
-        });
-        return view;
+        model.getCamera().observe(this, camera -> binding.setModel(model));
+        return binding.getRoot();
     }
 
 }

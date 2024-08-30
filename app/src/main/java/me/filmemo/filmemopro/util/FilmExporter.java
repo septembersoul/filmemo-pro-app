@@ -86,10 +86,11 @@ public class FilmExporter {
         Intent intent = new Intent(Intent.ACTION_VIEW);
         intent.setDataAndType(filePath, "application/pdf");
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        if (intent.resolveActivityInfo(context.getPackageManager(), 0) != null) {
-            context.startActivity(intent);
-        } else {
-            Toast.makeText(context, R.string.error_cannot_open_file, Toast.LENGTH_LONG).show();
+        try {
+            context.startActivity(Intent.createChooser(intent, context.getResources().getString(R.string.chooser_open_file)));
+        } catch (android.content.ActivityNotFoundException ex) {
+            Toast.makeText(context, context.getResources().getString(R.string.error_no_matching_apps), Toast.LENGTH_SHORT)
+                    .show();
         }
     }
 

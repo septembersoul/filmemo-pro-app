@@ -47,7 +47,7 @@
                     <com.google.android.material.textfield.TextInputEditText
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="textCapSentences"/>
+                        android:inputType="textCapSentences|textMultiLine"/>
 
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -195,7 +195,7 @@
                     <com.google.android.material.textfield.TextInputEditText
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="textCapSentences"/>
+                        android:inputType="textCapSentences|textMultiLine"/>
 
                 </com.google.android.material.textfield.TextInputLayout>
 

@@ -3,7 +3,7 @@
 
     <item android:title="@string/menu_view" android:id="@+id/view"/>
     <item android:title="@string/menu_send" android:id="@+id/send"/>
-    <item android:title="@string/menu_show_in_folder" android:id="@+id/show_folder"/>
+<!--    <item android:title="@string/menu_show_in_folder" android:id="@+id/show_folder"/>-->
     <item android:title="@string/menu_remove" android:id="@+id/remove"/>
 
 </menu>
