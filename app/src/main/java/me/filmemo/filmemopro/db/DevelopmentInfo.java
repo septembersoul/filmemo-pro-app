@@ -1,12 +1,12 @@
 package me.filmemo.filmemopro.db;
 
+import static androidx.room.ForeignKey.CASCADE;
+
 import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
-
-import static androidx.room.ForeignKey.CASCADE;
 
 /**
  * Represents film development information.
@@ -27,7 +27,7 @@ public class DevelopmentInfo {
 
     @PrimaryKey
     @NonNull
-    private String id;
+    private String id = "";
     /**
      * Foreign key to Films table
      */

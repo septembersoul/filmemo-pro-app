@@ -9,6 +9,7 @@ import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 import me.filmemo.filmemopro.HasTitle;
 
@@ -21,11 +22,11 @@ import me.filmemo.filmemopro.HasTitle;
 public class Camera implements HasTitle, Serializable {
 
     @PrimaryKey @NonNull
-    private String id;
+    private String id = "";
 
-    private String title;
+    private String title = "";
 
-    private String description;
+    private String description = "";
 
     public Camera() {
     }
@@ -35,12 +36,13 @@ public class Camera implements HasTitle, Serializable {
 //        this.description = description;
 //    }
 
+    @NonNull
     public String getId() {
         return id;
     }
 
     public void setId(String id) {
-        this.id = id;
+        this.id = Objects.requireNonNull(id);
     }
 
     @Override
@@ -57,6 +59,7 @@ public class Camera implements HasTitle, Serializable {
     }
 
     public void setDescription(String description) {
-        this.description = description.trim();
+        if (description != null)
+            this.description = description.trim();
     }
 }

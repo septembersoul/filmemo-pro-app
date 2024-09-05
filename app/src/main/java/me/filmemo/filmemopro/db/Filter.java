@@ -9,6 +9,7 @@ import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 import me.filmemo.filmemopro.HasTitle;
 
@@ -27,12 +28,13 @@ public class Filter implements HasTitle, Serializable {
     public Filter() {
     }
 
+    @NonNull
     public String getId() {
         return id;
     }
 
     public void setId(String id) {
-        this.id = id;
+        this.id = Objects.requireNonNull(id);
     }
 
     @Override
@@ -49,6 +51,7 @@ public class Filter implements HasTitle, Serializable {
     }
 
     public void setDescription(String description) {
-        this.description = description.trim();
+        if (description != null)
+            this.description = description.trim();
     }
 }

@@ -3,6 +3,8 @@ package me.filmemo.filmemopro.db;
  * Created by Taras Kortunov on 2018-09-09.
  */
 
+import static androidx.room.ForeignKey.CASCADE;
+
 import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
@@ -10,8 +12,6 @@ import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
 import java.io.Serializable;
-
-import static androidx.room.ForeignKey.CASCADE;
 
 /**
  * Represents single film frame.
@@ -34,7 +34,7 @@ public class Frame implements Serializable {
     public static final String FILTER_DELIMITER_REGEX = "\\~\\$\\~";
 
     @PrimaryKey @NonNull
-    private String id;
+    private String id = "";
 
     private String filmId = "";
     /**

@@ -20,7 +20,7 @@ import me.filmemo.filmemopro.HasTitle;
 public class Lens implements HasTitle, Serializable {
 
     @PrimaryKey @NonNull
-    private String id;
+    private String id = "";
     private String title = "";
     private String model = "";
     private String description = "";
@@ -32,11 +32,12 @@ public class Lens implements HasTitle, Serializable {
 
     public Lens() { }
 
+    @NonNull
     public String getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(@NonNull String id) {
         this.id = id;
     }
 

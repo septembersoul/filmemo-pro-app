@@ -26,7 +26,7 @@ public class Chemistry implements Serializable, HasTitle {
 
     @PrimaryKey
     @NonNull
-    private String id;
+    private String id = "";
     /**
      * Brand name (Kodak XTOL, Ilford ID11 etc.)
      */
