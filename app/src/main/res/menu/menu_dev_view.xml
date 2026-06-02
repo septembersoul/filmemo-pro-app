@@ -17,7 +17,7 @@
         android:icon="@drawable/mat_delete_24dp"
         android:orderInCategory="100"
         android:title="@string/menu_remove"
-        app:iconTint="@color/white"
+        app:iconTint="@android:color/white"
         app:showAsAction="ifRoom" />
 
 </menu>

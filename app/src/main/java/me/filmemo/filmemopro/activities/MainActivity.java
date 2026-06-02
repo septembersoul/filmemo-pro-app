@@ -26,7 +26,6 @@ import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.codemybrainsout.ratingdialog.RatingDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
@@ -110,7 +109,7 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
         setModelFilter(filmFilterData);
 
         filmExporter = new FilmExporter(MainActivity.this, findViewById(R.id.coordinator));
-        initRatingDialog();
+        //initRatingDialog();
         checkPermissions();
     }
 
@@ -350,29 +349,23 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
         }
     }
 
-    private void initRatingDialog() {
-        if (!RATE_DIALOG_SHOWN) {
-            final RatingDialog ratingDialog = new RatingDialog.Builder(this)
-//                .threshold(3)
-                    .session(10)
-                    .title(getResources().getString(R.string.rate_message))
-                    .positiveButtonText(getResources().getString(R.string.not_now))
-                    .negativeButtonText(getResources().getString(R.string.never))
-//                .onRatingBarFormSumbit(feedback -> { })
-                    .build();
-            ratingDialog.show();
-            RATE_DIALOG_SHOWN = true;
-        }
-    }
+//    private void initRatingDialog() {
+//        if (!RATE_DIALOG_SHOWN) {
+//            final RatingDialog ratingDialog = new RatingDialog.Builder(this)
+////                .threshold(3)
+//                    .session(10)
+//                    .title(getResources().getString(R.string.rate_message))
+//                    .positiveButtonText(getResources().getString(R.string.not_now))
+//                    .negativeButtonText(getResources().getString(R.string.never))
+////                .onRatingBarFormSumbit(feedback -> { })
+//                    .build();
+//            ratingDialog.show();
+//            RATE_DIALOG_SHOWN = true;
+//        }
+//    }
 
     private void checkPermissions() {
         if (!PERMISSIONS_CHECKED) {
-//            if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
-//                    != PackageManager.PERMISSION_GRANTED) {
-//                ActivityCompat.requestPermissions(this,
-//                        new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},
-//                        PERM_REQ_CODE_WRITE_STORAGE);
-//            }
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.WAKE_LOCK)
                     != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(this,
@@ -390,22 +383,5 @@ public class MainActivity extends AbstractTogglePlaceholderActivity
             PERMISSIONS_CHECKED = true;
         }
     }
-
-//    @Override
-//    public void onRequestPermissionsResult(int requestCode,
-//                                           String[] permissions, int[] grantResults) {
-//        switch (requestCode) {
-//            case PERM_REQ_CODE_WRITE_STORAGE: {
-//                // If request is cancelled, the result arrays are empty.
-//                if (grantResults.length > 0
-//                        && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-//
-//                } else {
-//
-//                }
-//                return;
-//            }
-//        }
-//    }
 
 }

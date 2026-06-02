@@ -18,7 +18,7 @@
         android:icon="@drawable/mat_input_24dp"
         android:orderInCategory="101"
         android:title="@string/action_import_backup"
-        app:iconTint="@color/white"
+        app:iconTint="@android:color/white"
         app:showAsAction="ifRoom" />
 
     <item
@@ -28,7 +28,7 @@
         android:icon="@drawable/mat_delete_24dp"
         android:orderInCategory="102"
         android:title="@string/action_flush_backups"
-        app:iconTint="@color/white"
+        app:iconTint="@android:color/white"
         app:showAsAction="ifRoom" />
 
 </menu>
